@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.51.1] - 2026-12-01
+
+### 🐛 Bug Fixes
+
+- *(database)* Drop the duplicate inverse index on taggables
+
+### 🚜 Refactor
+
+- *(tags)* Update taggable migration and enhance localization for tag types
+
+### 🧪 Testing
+
+- *(cms)* Align history access with the history and revert permissions
+
 ## [1.51.0] - 2026-11-27
 
 ### 🚀 Features
