@@ -25,9 +25,10 @@ uses(TestCase::class, RefreshDatabase::class);
 
 /*
  * The history of a record is editorial data: the versions hold the values before they were published, and the raw
- * attributes of the record. The history route is therefore for who may update or approve the entity; a reader who
- * may only select it, and the anonymous caller, are refused whether the record exists or not. The record it returns
- * is serialized by the model, so the hidden attributes and the media projection still apply.
+ * attributes of the record. The history route is therefore for who holds `history` on the entity, or `revert`, which
+ * implies it (D27); `update` and `approve` do not grant it. A reader who may only select the entity, and the anonymous
+ * caller, are refused whether the record exists or not. The record it returns is serialized by the model, so the
+ * hidden attributes and the media projection still apply.
  */
 
 beforeEach(function (): void {
@@ -148,7 +149,7 @@ describe('the history route', function (): void {
             ->and($existing->json('data.record'))->toBeNull();
     })->with(['comments', 'contributors', 'contents', 'media']);
 
-    it('gives the history to an editor holding update or approve', function (string $key, string $operation): void {
+    it('gives the history to a caller holding history or revert', function (string $key, string $operation): void {
         [$class, $module, $entity] = historyaccess_entities()[$key];
         $record = historyaccess_record($class);
 
@@ -157,12 +158,22 @@ describe('the history route', function (): void {
         $response->assertOk();
         expect($response->json('data'))->toHaveKeys(['record', 'history'])
             ->and($response->json('data.record.id'))->toBe($record->getKey());
+    })->with(['comments', 'contributors', 'contents', 'media'])->with(['history', 'revert']);
+
+    it('refuses an editor holding only update or approve', function (string $key, string $operation): void {
+        [$class, $module, $entity] = historyaccess_entities()[$key];
+        $record = historyaccess_record($class);
+
+        $response = $this->getJson(historyaccess_url($module, $entity, $record->getKey()), historyaccess_bearer($class, [$operation]));
+
+        expect($response->status())->toBe(403)
+            ->and($response->json('data.record'))->toBeNull();
     })->with(['comments', 'contributors', 'contents', 'media'])->with(['update', 'approve']);
 
-    it('serializes the record through the model: an approver of media gets the projection, not the raw attributes', function (): void {
+    it('serializes the record through the model: a history reader of media gets the projection, not the raw attributes', function (): void {
         $media = historyaccess_record(Media::class);
 
-        $response = $this->getJson(historyaccess_url('core', 'media', $media->getKey()), historyaccess_bearer(Media::class, ['approve']));
+        $response = $this->getJson(historyaccess_url('core', 'media', $media->getKey()), historyaccess_bearer(Media::class, ['history']));
 
         $response->assertOk();
         expect($response->json('data.record'))->not->toHaveKeys(['file_name', 'disk', 'conversions_disk', 'custom_properties'])
@@ -172,7 +183,7 @@ describe('the history route', function (): void {
     it('serializes the record through the model: the contributor record keeps its hidden columns out', function (): void {
         $contributor = historyaccess_record(Contributor::class);
 
-        $response = $this->getJson(historyaccess_url('cms', 'contributors', $contributor->getKey()), historyaccess_bearer(Contributor::class, ['update']));
+        $response = $this->getJson(historyaccess_url('cms', 'contributors', $contributor->getKey()), historyaccess_bearer(Contributor::class, ['history']));
 
         $response->assertOk();
         expect($response->json('data.record'))->not->toHaveKeys(['shared_components', 'user_id']);
