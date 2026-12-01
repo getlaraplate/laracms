@@ -105,6 +105,14 @@ return [
         'scheduled' => 'Programmato',
         'unpublished' => 'Non pubblicato',
     ],
+    'tag_types' => [
+        'events' => 'Eventi',
+        'locations' => 'Luoghi',
+        'organizations' => 'Organizzazioni',
+        'people' => 'Persone',
+        'search' => 'Ricerca',
+        'topics' => 'Argomenti',
+    ],
     'widgets' => [
         'commentsToModerate' => 'Commenti da moderare',
         'commentsToModerateHint' => 'Commenti in attesa di moderazione',
@@ -114,13 +122,5 @@ return [
         'expiringSoonHint' => 'Contenuti pubblicati in scadenza',
         'scheduled' => 'Programmati',
         'scheduledHint' => 'Contenuti in attesa di pubblicazione',
-    ],
-    'tag_types' => [
-        'search' => 'Ricerca',
-        'people' => 'Persone',
-        'locations' => 'Luoghi',
-        'organizations' => 'Organizzazioni',
-        'topics' => 'Argomenti',
-        'events' => 'Eventi',
     ],
 ];

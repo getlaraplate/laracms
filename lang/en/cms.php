@@ -105,6 +105,14 @@ return [
         'scheduled' => 'Scheduled',
         'unpublished' => 'Unpublished',
     ],
+    'tag_types' => [
+        'events' => 'Events',
+        'locations' => 'Locations',
+        'organizations' => 'Organizations',
+        'people' => 'People',
+        'search' => 'Search',
+        'topics' => 'Topics',
+    ],
     'widgets' => [
         'commentsToModerate' => 'Comments to moderate',
         'commentsToModerateHint' => 'Comments awaiting moderation',
@@ -114,13 +122,5 @@ return [
         'expiringSoonHint' => 'Published contents about to expire',
         'scheduled' => 'Scheduled',
         'scheduledHint' => 'Contents waiting to go live',
-    ],
-    'tag_types' => [
-        'search' => 'Search',
-        'people' => 'People',
-        'locations' => 'Locations',
-        'organizations' => 'Organizations',
-        'topics' => 'Topics',
-        'events' => 'Events',
     ],
 ];

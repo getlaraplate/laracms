@@ -17,8 +17,9 @@ return new class extends Migration
             $table->foreignId('tag_id')->constrained(CMSTables::Tags->value, 'id', "{$table_name}_tag_id_FK")->cascadeOnDelete()->comment('The tag that the taggable belongs to');
             $table->morphs('taggable', 'taggables_morph_idx');
 
+            // morphs() already indexes (taggable_type, taggable_id) for the inverse lookup; Oracle refuses a
+            // second index on the same column list (ORA-01408).
             $table->primary(['tag_id', 'taggable_id', 'taggable_type'], "{$table_name}_primary_idx");
-            $table->index(['taggable_type', 'taggable_id'], "{$table_name}_inverse_idx");
 
             // Records when a tag was attached to a taggable (see Pivot\Taggable).
             MigrateUtils::timestamps($table, hasCreateUpdate: true);

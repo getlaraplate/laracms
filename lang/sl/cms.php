@@ -105,6 +105,14 @@ return [
         'scheduled' => 'Načrtovano',
         'unpublished' => 'Neobjavljeno',
     ],
+    'tag_types' => [
+        'events' => 'Dogodki',
+        'locations' => 'Lokacije',
+        'organizations' => 'Organizacije',
+        'people' => 'Osebe',
+        'search' => 'Iskanje',
+        'topics' => 'Teme',
+    ],
     'widgets' => [
         'commentsToModerate' => 'Komentarji za moderiranje',
         'commentsToModerateHint' => 'Komentarji, ki čakajo na moderiranje',
@@ -114,13 +122,5 @@ return [
         'expiringSoonHint' => 'Objavljene vsebine, ki bodo kmalu potekle',
         'scheduled' => 'Načrtovane',
         'scheduledHint' => 'Vsebine, ki čakajo na objavo',
-    ],
-    'tag_types' => [
-        'search' => 'Iskanje',
-        'people' => 'Osebe',
-        'locations' => 'Lokacije',
-        'organizations' => 'Organizacije',
-        'topics' => 'Teme',
-        'events' => 'Dogodki',
     ],
 ];
