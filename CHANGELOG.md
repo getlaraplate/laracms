@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.52.0] - 2026-12-03
+
+### 🚀 Features
+
+- *(db2)* No geolocation write on Db2
+
+### 🐛 Bug Fixes
+
+- *(db2)* Portable raw SQL in tags, comments and the tag and entity lists
+
+### 🧪 Testing
+
+- *(db2)* Tag the Db2 group
+
 ## [1.51.1] - 2026-12-01
 
 ### 🐛 Bug Fixes
