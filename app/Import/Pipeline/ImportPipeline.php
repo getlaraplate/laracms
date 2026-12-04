@@ -12,6 +12,7 @@ use Modules\CMS\Import\Support\ContributorDefaults;
 use Modules\CMS\Import\Support\ImportConnectionContext;
 use Modules\CMS\Import\Support\ImportIdMap;
 use Modules\CMS\Import\Support\ImportPresetProvisioner;
+use Modules\CMS\Import\Support\ImportReferenceResolver;
 use Modules\CMS\Import\Upserters\CategoryUpserter;
 use Modules\CMS\Import\Upserters\ContentUpserter;
 use Modules\CMS\Import\Upserters\ContributorUpserter;
@@ -48,6 +49,7 @@ final class ImportPipeline
         private readonly ContributorDefaults $contributor_defaults,
         private readonly ImportIdMap $id_map,
         private readonly CacheLabelInvalidator $cache_label_invalidator,
+        private readonly ImportReferenceResolver $reference_resolver,
     ) {}
 
     public function import(
@@ -220,6 +222,13 @@ final class ImportPipeline
         );
 
         foreach ($graph->relatedGraphs as $related_graph) {
+            // A related content imported before is only linked. The parent carries a partial copy of it, and writing
+            // that would overwrite the record's own import and any local edit, and refresh its registry row so the
+            // edit could no longer be seen. Its own listing entry decides whether it is written again.
+            if ($this->isRegistered($related_graph, $context)) {
+                continue;
+            }
+
             $this->importGraph($related_graph, $context, $output);
         }
 
@@ -232,6 +241,17 @@ final class ImportPipeline
             $context,
             $output,
         );
+    }
+
+    private function isRegistered(ImportGraphDto $graph, ImportConnectionContext $context): bool
+    {
+        return $this->reference_resolver->resolve(
+            'contents',
+            Content::class,
+            $graph->content->externalId,
+            $graph->content->sourceType,
+            $context,
+        ) !== null;
     }
 
     /**

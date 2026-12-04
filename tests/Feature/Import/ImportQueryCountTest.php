@@ -21,6 +21,7 @@ use Modules\CMS\Import\Support\ImportRecordDecider;
 use Modules\CMS\Models\Content;
 use Modules\CMS\Tests\TestCase;
 use Modules\Core\Contracts\ICacheLabelIndex;
+use Modules\Core\Models\RecordOrigin;
 use Modules\Core\Services\DynamicContentsService;
 use Modules\Core\Tests\Stubs\Cache\RecordingLabelIndex;
 
@@ -249,7 +250,7 @@ function decideAndImport(ImportPipeline $pipeline, ImportGraphDto $graph): Impor
 it('costs a fixed number of queries on a first import', function (): void {
     $cost = countImportCost($this->labelIndex, static fn (): int => resolve(ImportPipeline::class)->import(queryCountGraph()));
 
-    expect($cost)->toBe(['queries' => 213, 'flushes' => 2]);
+    expect($cost)->toBe(['queries' => 214, 'flushes' => 2]);
 });
 
 it('costs a fixed number of queries when the same payload is imported again', function (): void {
@@ -258,7 +259,7 @@ it('costs a fixed number of queries when the same payload is imported again', fu
 
     $cost = countImportCost($this->labelIndex, static fn (): int => $pipeline->import(queryCountGraph()));
 
-    expect($cost)->toBe(['queries' => 132, 'flushes' => 2]);
+    expect($cost)->toBe(['queries' => 115, 'flushes' => 2]);
 });
 
 it('costs a fixed number of queries when the guard skips a registered record', function (): void {
@@ -295,7 +296,7 @@ it('costs a fixed number of queries for a newer source date on a record not edit
     });
 
     expect($decision)->toBe(ImportRecordDecision::Update)
-        ->and($cost)->toBe(['queries' => 135, 'flushes' => 2]);
+        ->and($cost)->toBe(['queries' => 118, 'flushes' => 2]);
 });
 
 it('costs a fixed number of queries for a newer source date on a record edited locally', function (): void {
@@ -318,4 +319,37 @@ it('costs a fixed number of queries for a newer source date on a record edited l
 
     expect($decision)->toBe(ImportRecordDecision::KeptLocally)
         ->and($cost)->toBe(['queries' => 3, 'flushes' => 0]);
+});
+
+it('links a related content imported before without writing it again, so its local edit survives', function (): void {
+    startNewImportRun()->import(queryCountGraph('2026-11-01 10:00:00'));
+    $origin = static fn (): ?RecordOrigin => RecordOrigin::query()->where('source_key', QUERY_COUNT_SOURCE)->where('external_id', '7002')->first();
+    $related_id = (int) $origin()?->referable_id;
+
+    expect($related_id)->toBeGreaterThan(0);
+
+    $this->travel(1)->hours();
+    $related = Content::query()->withoutGlobalScopes()->findOrFail($related_id);
+    $related->translations()->update(['title' => 'Edited by an editor', 'updated_at' => now()]);
+    $registered_before = $origin()?->only(['fingerprint', 'updated_at', 'source_updated_at']);
+    $this->travel(1)->hours();
+
+    $parent = queryCountGraph('2026-11-02 10:00:00');
+    $graph = new ImportGraphDto(
+        content: $parent->content,
+        categories: $parent->categories,
+        contributors: $parent->contributors,
+        tags: $parent->tags,
+        locations: $parent->locations,
+        relatedGraphs: [new ImportGraphDto(content: queryCountContent(7002, 'Related story rewritten', 'related-story', '2026-11-02 10:00:00'))],
+    );
+    $parent_id = startNewImportRun()->import($graph);
+
+    $titles = Content::query()->withoutGlobalScopes()->findOrFail($related_id)->translations()->pluck('title')->all();
+    $linked = Content::query()->withoutGlobalScopes()->findOrFail($parent_id)->related()->pluck((new Content)->getQualifiedKeyName())->all();
+
+    expect($titles)->toContain('Edited by an editor')
+        ->and($titles)->not->toContain('Related story rewritten')
+        ->and($origin()?->only(['fingerprint', 'updated_at', 'source_updated_at']))->toEqual($registered_before)
+        ->and($linked)->toBe([$related_id]);
 });
