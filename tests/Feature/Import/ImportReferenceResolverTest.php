@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Modules\CMS\Import\Dto\ImportContentDto;
+use Modules\CMS\Import\Dto\ImportGraphDto;
 use Modules\CMS\Import\Pipeline\ImportPipeline;
 use Modules\CMS\Import\Support\ExternalReferenceLocator;
 use Modules\CMS\Import\Support\ImportIdMap;
@@ -72,11 +75,41 @@ it('does not match unrelated business slugs before the origin registry', functio
         ->and($existing_tag_id)->toBeInt();
 });
 
-it('builds deterministic import slugs from source type and external id', function (): void {
+it('looks up a record the registry does not know with one query', function (): void {
     $locator = resolve(ExternalReferenceLocator::class);
+    $queries = 0;
+    DB::listen(static function () use (&$queries): void {
+        $queries++;
+    });
 
-    expect($locator->importSlug(1001, 'naxos'))->toBe('import-naxos-1001')
-        ->and($locator->importSlug(42, 'cms_default'))->toBe('import-cms_default-42');
+    $found = $locator->findImportedRecordId(Content::class, 9999, 'fixture');
+
+    expect($found)->toBeNull()
+        ->and($queries)->toBe(1);
+});
+
+it('tells from the run memory, without a query, which contents this run wrote, related ones included', function (): void {
+    $related = buildImportGraphFromFixture();
+    $vars = get_object_vars($related->content);
+    $vars['externalId'] = 2002;
+    $vars['slug'] = 'parent-of-the-fixture';
+    $parent = new ImportGraphDto(content: new ImportContentDto(...$vars), relatedGraphs: [$related]);
+    $pipeline = resolve(ImportPipeline::class);
+    $pipeline->import($parent);
+    $queries = 0;
+    DB::listen(static function () use (&$queries): void {
+        $queries++;
+    });
+
+    expect($pipeline->importedInThisRun('fixture', 2002))->toBeTrue()
+        ->and($pipeline->importedInThisRun('fixture', 1001))->toBeTrue()
+        ->and($pipeline->importedInThisRun('fixture', 9999))->toBeFalse()
+        ->and($pipeline->importedInThisRun('another-source', 1001))->toBeFalse()
+        ->and($queries)->toBe(0);
+
+    $pipeline->resetState();
+
+    expect($pipeline->importedInThisRun('fixture', 1001))->toBeFalse();
 });
 
 it('delegates persistent external identities to the Core registry', function (): void {

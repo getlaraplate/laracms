@@ -249,7 +249,7 @@ function decideAndImport(ImportPipeline $pipeline, ImportGraphDto $graph): Impor
 it('costs a fixed number of queries on a first import', function (): void {
     $cost = countImportCost($this->labelIndex, static fn (): int => resolve(ImportPipeline::class)->import(queryCountGraph()));
 
-    expect($cost)->toBe(['queries' => 221, 'flushes' => 2]);
+    expect($cost)->toBe(['queries' => 213, 'flushes' => 2]);
 });
 
 it('costs a fixed number of queries when the same payload is imported again', function (): void {

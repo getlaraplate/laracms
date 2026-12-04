@@ -105,6 +105,17 @@ final class ImportPipeline
         }
     }
 
+    /**
+     * Whether this run already wrote the content with this source identity, for example as the related content of
+     * another graph. Answered from the run's memory, without a query; a new run, or a failed graph, forgets it.
+     */
+    public function importedInThisRun(string $source_type, int $external_id, ?Model $root_model = null): bool
+    {
+        $context = new ImportConnectionContext($root_model ?? new Content);
+
+        return $this->id_map->resolve('contents', $external_id, $context->connectionName(), $source_type) !== null;
+    }
+
     public function resetState(): void
     {
         $this->id_map->reset();
