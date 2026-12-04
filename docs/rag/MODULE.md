@@ -467,3 +467,18 @@ Releases are cut by the maintainers with private tooling; do not bump versions o
 - What is the safest migration path for legacy CMS data imports?
 - How does CMS contribute to the Searchable Typesense schema for content?
 - How is geocoding wired and how do I plug in an alternative provider?
+
+### Assistant perspective analysis (provider support)
+
+`CmsApplicationContentRetrievalProvider` also implements the Core analysis contracts `ProvidesVariantRetrieval` (the original query plus reworded variants, fused by `AdvancedSearchService`, with the same authorization, rehydration and projection as `retrieve()`), `ProvidesEvidenceEntities` (the tags of type `people`, `locations`, `organizations` and `events` of the readable contents among the given record keys, named in the requested locale or else the default one, counted per `(type, name)`, at most 20, sorted by count then name) and `ProvidesAnalysisPerspectives`. Contents the person may not read (permission and ACL) never contribute tags.
+
+The perspectives come from the runtime setting `analysis.perspectives` (`config('cms.analysis.perspectives')`, type Json, group `cms`, seeded empty): a map of entity name to a list of `{key, label, description}`. Only entities of type contents count; malformed entries are skipped and a repeated key keeps its first entry. Empty by default: the assistant then proposes the perspectives itself.
+
+```json
+{
+  "post": [
+    {"key": "politics", "label": "Politics", "description": "Political reading of the topic"},
+    {"key": "economy", "label": "Economy", "description": "Economic and market impact"}
+  ]
+}
+```

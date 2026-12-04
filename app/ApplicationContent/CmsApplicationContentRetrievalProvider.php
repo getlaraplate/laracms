@@ -5,23 +5,35 @@ declare(strict_types=1);
 namespace Modules\CMS\ApplicationContent;
 
 use Illuminate\Database\Eloquent\Builder;
+use InvalidArgumentException;
+use Modules\CMS\Casts\EntityType;
 use Modules\CMS\Models\Content;
+use Modules\CMS\Models\Entity;
+use Modules\CMS\Models\Tag;
+use Modules\CMS\Models\Translations\TagTranslation;
 use Modules\Core\ApplicationContent\Contracts\ApplicationContentRetrievalProviderInterface;
+use Modules\Core\ApplicationContent\Contracts\ProvidesAnalysisPerspectives;
+use Modules\Core\ApplicationContent\Contracts\ProvidesEvidenceEntities;
 use Modules\Core\ApplicationContent\Contracts\ProvidesPermissionModel;
+use Modules\Core\ApplicationContent\Contracts\ProvidesVariantRetrieval;
+use Modules\Core\ApplicationContent\Data\AnalysisPerspective;
 use Modules\Core\ApplicationContent\Data\ApplicationContentAuthorization;
 use Modules\Core\ApplicationContent\Data\ApplicationContentQuery;
 use Modules\Core\ApplicationContent\Data\ApplicationContentResult;
 use Modules\Core\ApplicationContent\Data\ApplicationContentSourceDescriptor;
+use Modules\Core\ApplicationContent\Data\EvidenceEntity;
 use Modules\Core\Casts\FiltersGroup;
 use Modules\Core\Helpers\LocaleContext;
 use Modules\Core\Search\DTOs\AdvancedSearchResult;
+use Modules\Core\Search\DTOs\QueryVariant;
+use Modules\Core\Search\DTOs\VariantFusionOptions;
 use Modules\Core\Search\Services\AdvancedSearchService;
 use Modules\Core\Services\Authorization\AuthorizationService;
 use Modules\Core\Services\Crud\QueryBuilder;
 use Override;
 use Throwable;
 
-final readonly class CmsApplicationContentRetrievalProvider implements ApplicationContentRetrievalProviderInterface, ProvidesPermissionModel
+final readonly class CmsApplicationContentRetrievalProvider implements ApplicationContentRetrievalProviderInterface, ProvidesAnalysisPerspectives, ProvidesEvidenceEntities, ProvidesPermissionModel, ProvidesVariantRetrieval
 {
     public function __construct(
         private AdvancedSearchService $search,
@@ -61,9 +73,133 @@ final readonly class CmsApplicationContentRetrievalProvider implements Applicati
         ApplicationContentQuery $query,
         ApplicationContentAuthorization $authorization,
     ): ApplicationContentResult {
+        return $this->retrieveRanked($query, $authorization, null, null);
+    }
+
+    #[Override]
+    public function retrieveWithVariants(
+        ApplicationContentQuery $query,
+        array $variants,
+        VariantFusionOptions $options,
+        ApplicationContentAuthorization $authorization,
+    ): ApplicationContentResult {
+        return $this->retrieveRanked($query, $authorization, $variants, $options);
+    }
+
+    /**
+     * @return list<EvidenceEntity>
+     */
+    #[Override]
+    public function evidenceEntities(
+        array $recordKeys,
+        string $locale,
+        ApplicationContentAuthorization $authorization,
+    ): array {
+        $keys = array_values(array_unique(array_map(static fn (int|string $key): string => (string) $key, $recordKeys)));
+
+        if ($keys === []) {
+            return [];
+        }
+
+        $default_locale = LocaleContext::getDefault();
+        $counts = [];
+
+        $contents = $this->authorizedQuery($authorization)
+            ->whereKey($keys)
+            ->with('tagsAcrossLocales.translations')
+            ->get();
+
+        foreach ($contents as $content) {
+            $seen = [];
+
+            foreach ($content->tagsAcrossLocales as $tag) {
+                $type = $tag->type;
+
+                if (! in_array($type, EvidenceEntity::TYPES, true)) {
+                    continue;
+                }
+
+                $name = mb_trim($this->tagName($tag, $locale) ?? $this->tagName($tag, $default_locale) ?? '');
+                $identity = $type . "\0" . $name;
+
+                if ($name === '' || isset($seen[$identity])) {
+                    continue;
+                }
+
+                $seen[$identity] = true;
+                $counts[$identity] = ($counts[$identity] ?? 0) + 1;
+            }
+        }
+
+        $entities = [];
+
+        foreach ($counts as $identity => $count) {
+            [$type, $name] = explode("\0", $identity, 2);
+            $entities[] = new EvidenceEntity($name, $type, $count);
+        }
+
+        usort($entities, static fn (EvidenceEntity $a, EvidenceEntity $b): int => [$b->count, $a->name] <=> [$a->count, $b->name]);
+
+        return array_slice($entities, 0, 20);
+    }
+
+    /**
+     * @return list<AnalysisPerspective>
+     */
+    #[Override]
+    public function analysisPerspectives(): array
+    {
+        $configured = config('cms.analysis.perspectives');
+
+        if (! is_array($configured) || $configured === []) {
+            return [];
+        }
+
+        $content_entities = Entity::query()
+            ->where('type', EntityType::Contents->value)
+            ->pluck('name')
+            ->map(static fn (mixed $name): string => (string) $name)
+            ->all();
+        $perspectives = [];
+
+        foreach ($configured as $entity => $entries) {
+            if (! in_array((string) $entity, $content_entities, true) || ! is_array($entries)) {
+                continue;
+            }
+
+            foreach ($entries as $entry) {
+                if (! is_array($entry)
+                    || ! is_string($entry['key'] ?? null)
+                    || ! is_string($entry['label'] ?? null)
+                    || ! is_string($entry['description'] ?? null)) {
+                    continue;
+                }
+
+                try {
+                    $perspective = new AnalysisPerspective($entry['key'], $entry['label'], $entry['description']);
+                } catch (InvalidArgumentException) {
+                    continue;
+                }
+
+                $perspectives[$perspective->key] ??= $perspective;
+            }
+        }
+
+        return array_values($perspectives);
+    }
+
+    /**
+     * @param  list<QueryVariant>|null  $variants
+     */
+    private function retrieveRanked(
+        ApplicationContentQuery $query,
+        ApplicationContentAuthorization $authorization,
+        ?array $variants,
+        ?VariantFusionOptions $options,
+    ): ApplicationContentResult {
         $connection = (new Content)->getConnectionName() ?: 'default';
         $window = min(50, $query->limit + 1);
-        $search_result = $this->advancedSearch($query, $authorization->filters);
+        $search_result = $this->advancedSearch($query, $authorization->filters, $variants, $options);
         $ranked = $this->rankedHits($search_result, $window, $connection);
 
         if ($ranked === []) {
@@ -99,9 +235,14 @@ final readonly class CmsApplicationContentRetrievalProvider implements Applicati
         );
     }
 
+    /**
+     * @param  list<QueryVariant>|null  $variants
+     */
     private function advancedSearch(
         ApplicationContentQuery $query,
         ?FiltersGroup $filters,
+        ?array $variants,
+        ?VariantFusionOptions $options,
     ): AdvancedSearchResult {
         try {
             return $this->search->search(
@@ -110,6 +251,8 @@ final readonly class CmsApplicationContentRetrievalProvider implements Applicati
                 page: 1,
                 perPage: min(50, $query->limit + 1),
                 filters: $filters,
+                variants: $variants,
+                variantOptions: $options,
             );
         } catch (Throwable) {
             return AdvancedSearchResult::empty(1, min(50, $query->limit + 1), ['degraded' => ['lexical_fallback']]);
@@ -193,6 +336,13 @@ final readonly class CmsApplicationContentRetrievalProvider implements Applicati
         }
 
         return $query;
+    }
+
+    private function tagName(Tag $tag, string $locale): ?string
+    {
+        $translation = $tag->translations->firstWhere('locale', $locale);
+
+        return $translation instanceof TagTranslation && is_string($translation->name) ? $translation->name : null;
     }
 
     /**
