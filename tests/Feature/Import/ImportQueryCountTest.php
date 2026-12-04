@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Modules\CMS\Enums\ImportRecordDecision;
+use Modules\CMS\Enums\ImportUpdateMode;
 use Modules\CMS\Import\Dto\ImportCategoryDto;
 use Modules\CMS\Import\Dto\ImportContentDto;
 use Modules\CMS\Import\Dto\ImportContributorDto;
@@ -15,6 +17,7 @@ use Modules\CMS\Import\Dto\ImportTagDto;
 use Modules\CMS\Import\Pipeline\ImportPipeline;
 use Modules\CMS\Import\Support\ExternalReferenceLocator;
 use Modules\CMS\Import\Support\ImportIdMap;
+use Modules\CMS\Import\Support\ImportRecordDecider;
 use Modules\CMS\Models\Content;
 use Modules\CMS\Tests\TestCase;
 use Modules\Core\Contracts\ICacheLabelIndex;
@@ -221,6 +224,28 @@ function startNewImportRun(): ImportPipeline
     return $pipeline;
 }
 
+/**
+ * What an importer does with one listed record in the default mode: decide, then
+ * import only when the decision is to write.
+ */
+function decideAndImport(ImportPipeline $pipeline, ImportGraphDto $graph): ImportRecordDecision
+{
+    $decider = resolve(ImportRecordDecider::class);
+    $check = $decider->decide(
+        Content::class,
+        $graph->content->sourceType,
+        [$graph->content->externalId => $graph->content->updatedAt],
+        ImportUpdateMode::Changed,
+    )[$graph->content->externalId];
+    $decision = $decider->afterMapping($check, $graph->content);
+
+    if ($decision === ImportRecordDecision::Create || $decision === ImportRecordDecision::Update) {
+        $pipeline->import($graph);
+    }
+
+    return $decision;
+}
+
 it('costs a fixed number of queries on a first import', function (): void {
     $cost = countImportCost($this->labelIndex, static fn (): int => resolve(ImportPipeline::class)->import(queryCountGraph()));
 
@@ -250,9 +275,13 @@ it('costs a fixed number of queries for a registered record whose source date di
     resolve(ImportPipeline::class)->import(queryCountGraph('2026-11-01 10:00:00'));
     $pipeline = startNewImportRun();
 
-    $cost = countImportCost($this->labelIndex, static fn (): int => $pipeline->import(queryCountGraph('2026-11-01 10:00:00')));
+    $decision = null;
+    $cost = countImportCost($this->labelIndex, static function () use ($pipeline, &$decision): void {
+        $decision = decideAndImport($pipeline, queryCountGraph('2026-11-01 10:00:00'));
+    });
 
-    expect($cost)->toBe(['queries' => 132, 'flushes' => 2]);
+    expect($decision)->toBe(ImportRecordDecision::Unchanged)
+        ->and($cost)->toBe(['queries' => 3, 'flushes' => 0]);
 });
 
 it('costs a fixed number of queries for a newer source date on a record not edited locally', function (): void {
@@ -260,9 +289,13 @@ it('costs a fixed number of queries for a newer source date on a record not edit
     $pipeline = startNewImportRun();
     $this->travel(1)->hours();
 
-    $cost = countImportCost($this->labelIndex, static fn (): int => $pipeline->import(queryCountGraph('2026-11-02 10:00:00')));
+    $decision = null;
+    $cost = countImportCost($this->labelIndex, static function () use ($pipeline, &$decision): void {
+        $decision = decideAndImport($pipeline, queryCountGraph('2026-11-02 10:00:00'));
+    });
 
-    expect($cost)->toBe(['queries' => 132, 'flushes' => 2]);
+    expect($decision)->toBe(ImportRecordDecision::Update)
+        ->and($cost)->toBe(['queries' => 135, 'flushes' => 2]);
 });
 
 it('costs a fixed number of queries for a newer source date on a record edited locally', function (): void {
@@ -278,7 +311,11 @@ it('costs a fixed number of queries for a newer source date on a record edited l
     $pipeline = startNewImportRun();
     $this->travel(1)->hours();
 
-    $cost = countImportCost($this->labelIndex, static fn (): int => $pipeline->import(queryCountGraph('2026-11-02 10:00:00')));
+    $decision = null;
+    $cost = countImportCost($this->labelIndex, static function () use ($pipeline, &$decision): void {
+        $decision = decideAndImport($pipeline, queryCountGraph('2026-11-02 10:00:00'));
+    });
 
-    expect($cost)->toBe(['queries' => 134, 'flushes' => 2]);
+    expect($decision)->toBe(ImportRecordDecision::KeptLocally)
+        ->and($cost)->toBe(['queries' => 3, 'flushes' => 0]);
 });
