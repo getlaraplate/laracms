@@ -29,6 +29,14 @@ use Throwable;
 
 final class ImportPipeline
 {
+    private int $deferral_depth = 0;
+
+    /**
+     * The root model of the first graph imported inside a deferral scope, whose connection the flush at its end
+     * goes through; null while the scope has imported nothing.
+     */
+    private ?Model $deferred_flush_owner = null;
+
     public function __construct(
         private readonly ImportPresetProvisioner $preset_provisioner,
         private readonly CategoryHierarchySorter $category_sorter,
@@ -62,7 +70,38 @@ final class ImportPipeline
 
             throw $exception;
         } finally {
-            $this->flushWrittenTables($root_model);
+            if ($this->deferral_depth > 0) {
+                $this->deferred_flush_owner ??= $root_model;
+            } else {
+                $this->flushWrittenTables($root_model);
+            }
+        }
+    }
+
+    /**
+     * Runs a whole import with the flush of the written tables held back to its end: one flush for the run instead
+     * of one per graph, each of which empties the cached rows of every table an import writes. The labels of the
+     * records each graph writes are still flushed with its transaction. The flush runs when the run fails too.
+     *
+     * @template TResult
+     *
+     * @param  Closure(): TResult  $run
+     * @return TResult
+     */
+    public function deferTableFlush(Closure $run): mixed
+    {
+        $this->deferral_depth++;
+
+        try {
+            return $run();
+        } finally {
+            $this->deferral_depth--;
+
+            if ($this->deferral_depth === 0 && $this->deferred_flush_owner !== null) {
+                $owner = $this->deferred_flush_owner;
+                $this->deferred_flush_owner = null;
+                $this->flushWrittenTables($owner);
+            }
         }
     }
 
