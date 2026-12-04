@@ -26,10 +26,15 @@ use Throwable;
  * seen.
  *
  * The whole list costs one registry query, plus, for the registered records, one
- * query on the records and one on their translations.
+ * query on the records and one on their translations, each per 500 ids.
  */
 final readonly class ImportRecordDecider
 {
+    /**
+     * Record ids per lookup query: below every driver's limit on bound values in one IN list.
+     */
+    private const int LOOKUP_CHUNK = 500;
+
     public function __construct(
         private RecordOriginRegistry $registry,
     ) {}
@@ -154,12 +159,16 @@ final readonly class ImportRecordDecider
         $updated_at_column = $model->getUpdatedAtColumn();
         $last_changes = [];
 
-        $rows = $model->getConnection()->table($model->getTable())
-            ->whereIn($model->getKeyName(), array_keys($registered_at))
-            ->get([$model->getKeyName() . ' as id', $updated_at_column . ' as changed_at']);
+        $chunks = array_chunk(array_keys($registered_at), self::LOOKUP_CHUNK);
 
-        foreach ($rows as $row) {
-            $last_changes[(int) $row->id] = is_string($row->changed_at) ? CarbonImmutable::parse($row->changed_at, $timezone) : null;
+        foreach ($chunks as $chunk) {
+            $rows = $model->getConnection()->table($model->getTable())
+                ->whereIn($model->getKeyName(), $chunk)
+                ->get([$model->getKeyName() . ' as id', $updated_at_column . ' as changed_at']);
+
+            foreach ($rows as $row) {
+                $last_changes[(int) $row->id] = is_string($row->changed_at) ? CarbonImmutable::parse($row->changed_at, $timezone) : null;
+            }
         }
 
         if (method_exists($model, 'translations')) {
@@ -167,19 +176,21 @@ final readonly class ImportRecordDecider
             $translations = $model->translations();
             $translation = $translations->getRelated();
 
-            $rows = $model->getConnection()->table($translation->getTable())
-                ->whereIn($translations->getForeignKeyName(), array_keys($registered_at))
-                ->groupBy($translations->getForeignKeyName())
-                ->select([$translations->getForeignKeyName() . ' as id'])
-                ->selectRaw('max(' . $model->getConnection()->getQueryGrammar()->wrap($translation->getUpdatedAtColumn()) . ') as changed_at')
-                ->get();
+            foreach ($chunks as $chunk) {
+                $rows = $model->getConnection()->table($translation->getTable())
+                    ->whereIn($translations->getForeignKeyName(), $chunk)
+                    ->groupBy($translations->getForeignKeyName())
+                    ->select([$translations->getForeignKeyName() . ' as id'])
+                    ->selectRaw('max(' . $model->getConnection()->getQueryGrammar()->wrap($translation->getUpdatedAtColumn()) . ') as changed_at')
+                    ->get();
 
-            foreach ($rows as $row) {
-                $changed_at = is_string($row->changed_at) ? CarbonImmutable::parse($row->changed_at, $timezone) : null;
-                $current = $last_changes[(int) $row->id] ?? null;
+                foreach ($rows as $row) {
+                    $changed_at = is_string($row->changed_at) ? CarbonImmutable::parse($row->changed_at, $timezone) : null;
+                    $current = $last_changes[(int) $row->id] ?? null;
 
-                if ($changed_at !== null && ($current === null || $changed_at->greaterThan($current))) {
-                    $last_changes[(int) $row->id] = $changed_at;
+                    if ($changed_at !== null && ($current === null || $changed_at->greaterThan($current))) {
+                        $last_changes[(int) $row->id] = $changed_at;
+                    }
                 }
             }
         }

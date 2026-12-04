@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Modules\CMS\Enums\ImportRecordDecision;
@@ -13,6 +14,7 @@ use Modules\CMS\Import\Support\ImportIdMap;
 use Modules\CMS\Import\Support\ImportRecordDecider;
 use Modules\CMS\Models\Content;
 use Modules\CMS\Tests\TestCase;
+use Modules\Core\Models\RecordOrigin;
 use Modules\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -180,6 +182,35 @@ it('decides a whole list with a fixed number of queries', function (): void {
     expect($one)->toBe(3)
         ->and($many)->toBe(3)
         ->and($count([123456 => null]))->toBe(1);
+});
+
+it('keeps every IN list of a long listing below the bound value limit of every driver', function (): void {
+    $source_type = deciderGraph(null)->content->sourceType;
+    $content = new Content;
+    $ids = range(1, 1100);
+    $now = now()->toDateTimeString();
+
+    foreach (array_chunk($ids, 200) as $chunk) {
+        RecordOrigin::query()->insert(array_map(static fn (int $id): array => [
+            'referable_type' => $content->getMorphClass(),
+            'referable_id' => 100000 + $id,
+            'source_key' => $source_type,
+            'external_id' => (string) $id,
+            'source_updated_at' => '2026-11-01 10:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], $chunk));
+    }
+
+    $largest = 0;
+    DB::listen(static function (QueryExecuted $query) use (&$largest): void {
+        $largest = max($largest, count($query->bindings));
+    });
+
+    $decisions = decide(array_fill_keys($ids, '2026-11-01 10:00:00'));
+
+    expect($largest)->toBeLessThanOrEqual(510)
+        ->and(array_values(array_unique(array_map(static fn (ImportRecordDecision $decision): string => $decision->name, $decisions))))->toBe(['Unchanged']);
 });
 
 it('resolves the update mode from the importer arguments', function (?string $update, mixed $force, bool $skip_existing, ImportUpdateMode $expected): void {
