@@ -377,6 +377,25 @@ it('writes a tag again when its payload changed between two articles of the run'
         ->and($content->tags->first()?->name)->toBe('Renamed tag');
 });
 
+it('remembers what earlier graphs of the run wrote after a later graph failed', function (): void {
+    $pipeline = resolve(ImportPipeline::class);
+    $first = buildImportGraphFromFixture();
+    $pipeline->import($first);
+    $fail = true;
+    Content::saving(static function () use (&$fail): void {
+        if ($fail) {
+            $fail = false;
+
+            throw new RuntimeException('source record rejected');
+        }
+    });
+
+    expect(fn (): int => $pipeline->import(secondArticleGraph($first)))->toThrow(RuntimeException::class, 'source record rejected');
+
+    expect($pipeline->importedInThisRun($first->content->sourceType, $first->content->externalId))->toBeTrue()
+        ->and($pipeline->importedInThisRun($first->content->sourceType, secondArticleGraph($first)->content->externalId))->toBeFalse();
+});
+
 it('writes the shared entities again after a graph that failed rolled them back', function (): void {
     $pipeline = resolve(ImportPipeline::class);
     $first = buildImportGraphFromFixture();

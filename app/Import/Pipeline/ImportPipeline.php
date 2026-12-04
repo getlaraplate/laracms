@@ -61,14 +61,21 @@ final class ImportPipeline
         $context = new ImportConnectionContext($root_model);
 
         $context->preflight($this->participantModelClasses($graph));
+        $this->id_map->beginGraph();
 
         try {
-            return $context->connection()->transaction(
+            $content_id = $context->connection()->transaction(
                 fn (): int => $this->importGraph($graph, $context, $output),
             );
+            $this->id_map->commitGraph();
+
+            return $content_id;
         } catch (Throwable $exception) {
-            // The rollback may have removed rows the run state points at.
-            $this->resetState();
+            // The rollback removed the rows this graph wrote: forget them, and what the defaults and presets cached.
+            // What earlier graphs of the run wrote stays.
+            $this->id_map->rollbackGraph();
+            $this->contributor_defaults->reset();
+            $this->preset_provisioner->reset();
 
             throw $exception;
         } finally {
@@ -109,7 +116,8 @@ final class ImportPipeline
 
     /**
      * Whether this run already wrote the content with this source identity, for example as the related content of
-     * another graph. Answered from the run's memory, without a query; a new run, or a failed graph, forgets it.
+     * another graph. Answered from the run's memory, without a query; a new run forgets it, and a failed graph
+     * forgets only what it wrote itself.
      */
     public function importedInThisRun(string $source_type, int $external_id, ?Model $root_model = null): bool
     {
