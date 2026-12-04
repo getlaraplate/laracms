@@ -15,6 +15,12 @@ The command name selects CMS as the destination. `--importer` selects the source
 
 `--importer`, `--bootstrap`, repeatable `--arg`, `--dry-run`, `--limit`, `--no-search`, and `--index-batch` are inherited from Core. Imported contents are indexed in deferred bulk flushes of `--index-batch` records (default 500), embeddings included, queued on the `indexing` queue when `scout.queue` is on, with one `Search: ...` output line per flushed chunk; `--no-search` imports without indexing or embedding. Ctrl+C offers to index the contents imported so far before quitting. Concrete CMS commands declare `$name`, not `$signature`.
 
+`--fail-fast`, `--max-same-error=` (default 10) and `--failure-report=path` are inherited from Core too. A failed record is reported with resource, id, stage and error and the run goes on; the run stops after `--max-same-error` failures with the same error, at the first one with `--fail-fast`, or at once on a systemic error such as HTTP 401. The command ends with `Summary: X created, Y updated, Z unchanged, K kept because edited locally, S skipped, F failed.`, a table of the failed records, and a failure exit code when any record failed.
+
+## Re-runs: what changed is updated, what was edited locally is kept
+
+`ImportRecordDecider::decide()` takes, for a whole listing, the date the source last changed each record and an `ImportUpdateMode`, and returns one `ImportRecordDecision` per external id, in three queries whatever the list size. In mode `changed`, the default: a record the registry does not know is `Create`; a source date not newer than the stored one is `Unchanged` and nothing is fetched; a newer date is `Update`, unless the record or one of its translations has an `updated_at` later than its last import, which is `KeptLocally` and reported; a missing or unreadable date is `Verify`, and `afterMapping()` compares the payload fingerprint. Mode `skip` leaves every registered record alone. Mode `all`, also reached with `force=1` or `cms.import.skip_existing=false`, rewrites everything, local edits included. Dates are compared as UTC instants. An edit that only changes relations, such as tags, does not move `updated_at` and is not seen. The Naxos importer takes the mode from `--arg update=`.
+
 ## Which entity an import writes into
 
 An import DTO names an entity **type** — `contents`, `categories`, `contributors` — never an entity. Singular aliases (post, event, content, multimedia, category, section, folder, contributor) normalize to those three types. Which entity of that type a project uses is the project's own naming, so `EntityPresetResolver` looks it up by type and picks, in order:
@@ -29,7 +35,7 @@ An importer supplies `preferredEntityName` when the destination project told it 
 
 ## Provenance recorded per record
 
-Every upserted record gets a row in `core_record_origins`, written through `ExternalReferenceLocator::register()`. Identity is the pair source key plus external id, which is what makes a repeated import update instead of duplicate. Alongside it the row carries four descriptive fields, all optional and all supplied by the importer through the DTO:
+Every upserted record gets a row in `core_record_origins`, written through `ExternalReferenceLocator::register()`. Identity is the pair source key plus external id, which is what makes a repeated import update instead of duplicate. Only that row identifies an imported content: a slug shaped like `import-{source}-{id}` no longer does. Alongside it the row carries four descriptive fields, all optional and all supplied by the importer through the DTO:
 
 - `source_label` and `url`, from `originLabel` and `originUrl`. Every import DTO declares them: contents, categories, tags, contributors and locations.
 - `fingerprint`, a SHA-256 over the mapped payload, computed by `Modules\Core\Import\Support\ImportFingerprint` from the DTO itself. Key order never affects it, so only a changed value changes the hash.

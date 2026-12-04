@@ -34,7 +34,6 @@ final class ImportServiceProvider extends \Illuminate\Support\ServiceProvider
         $this->app->singleton(ImportReferenceResolver::class);
 
         $this->app->when([
-            ExternalReferenceLocator::class,
             CategoryUpserter::class,
             ContributorUpserter::class,
             ContributorMatcher::class,
