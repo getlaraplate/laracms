@@ -61,3 +61,68 @@ it('flushes every table a run can write in one flush call, after the run', funct
 
     expect(end($index->flushes))->toEqualCanonicalizing($expected);
 });
+
+/**
+ * The flush calls that flush every table a run can write, as opposed to the labels of the records it wrote.
+ */
+function tableFlushCount(RecordingLabelIndex $index): int
+{
+    $contents_rows = CacheLabel::rows((new Content)->getTable());
+
+    return count(array_filter($index->flushes, static fn (array $labels): bool => in_array($contents_rows, $labels, true)));
+}
+
+function recordingPipeline(): array
+{
+    $index = new RecordingLabelIndex;
+    app()->instance(ICacheLabelIndex::class, $index);
+    app()->forgetInstance(ImportPipeline::class);
+
+    return [resolve(ImportPipeline::class), $index];
+}
+
+it('flushes the written tables after each graph outside a deferral scope', function (): void {
+    [$pipeline, $index] = recordingPipeline();
+
+    $pipeline->import(buildImportGraphFromFixture());
+    $pipeline->import(buildImportGraphFromFixture());
+
+    expect(tableFlushCount($index))->toBe(2);
+});
+
+it('flushes the written tables once, at the end of a deferral scope', function (): void {
+    [$pipeline, $index] = recordingPipeline();
+    $during = null;
+
+    $result = $pipeline->deferTableFlush(static function () use ($pipeline, $index, &$during): string {
+        $pipeline->import(buildImportGraphFromFixture());
+        $pipeline->import(buildImportGraphFromFixture());
+        $during = tableFlushCount($index);
+
+        return 'done';
+    });
+
+    expect($result)->toBe('done')
+        ->and($during)->toBe(0)
+        ->and(tableFlushCount($index))->toBe(1);
+});
+
+it('still flushes the written tables when the run fails inside a deferral scope', function (): void {
+    [$pipeline, $index] = recordingPipeline();
+
+    expect(fn (): mixed => $pipeline->deferTableFlush(static function () use ($pipeline): never {
+        $pipeline->import(buildImportGraphFromFixture());
+
+        throw new RuntimeException('Source went away');
+    }))->toThrow(RuntimeException::class, 'Source went away');
+
+    expect(tableFlushCount($index))->toBe(1);
+});
+
+it('flushes nothing at the end of a deferral scope that imported nothing', function (): void {
+    [$pipeline, $index] = recordingPipeline();
+
+    $pipeline->deferTableFlush(static fn (): int => 0);
+
+    expect($index->flushes)->toBe([]);
+});

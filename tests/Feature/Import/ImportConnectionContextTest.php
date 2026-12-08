@@ -106,7 +106,7 @@ it('uses the target model connection for origin and dynamic translation lookups'
     $content->setAttribute('id', 77);
     $content->exists = true;
 
-    $locator = new ExternalReferenceLocator(app(RecordOriginRegistry::class), 'it');
+    $locator = new ExternalReferenceLocator(app(RecordOriginRegistry::class));
     $locator->register($content, 'fixture', 41);
 
     $default_connection = DB::connection(config('database.default'));
@@ -114,7 +114,8 @@ it('uses the target model connection for origin and dynamic translation lookups'
     expect($record_origin->getConnection()->table($record_origin->getTable())->count())->toBe(1)
         ->and($default_connection->getSchemaBuilder()->hasTable($record_origin->getTable()))->toBeFalse()
         ->and($locator->findImportedRecordId(Content::class, 41, 'fixture', $content))->toBe(77)
-        ->and($locator->findImportedRecordId(Content::class, 42, 'fixture', $content))->toBe(77);
+        // A slug shaped like an import no longer identifies a record: only the registry does.
+        ->and($locator->findImportedRecordId(Content::class, 42, 'fixture', $content))->toBeNull();
 });
 
 it('uses owning model connections for contributor and location matches', function (): void {

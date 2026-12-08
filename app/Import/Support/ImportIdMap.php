@@ -18,6 +18,15 @@ final class ImportIdMap
      */
     private array $upserted = [];
 
+    /**
+     * Values the open graph replaced, so a rollback restores them: key => value before, or null when unset.
+     *
+     * @var array{map: array<string, int|null>, upserted: array<string, string|null>}|null
+     */
+    private ?array $journal = null;
+
+    private int $graph_depth = 0;
+
     public function remember(
         string $entity,
         int $externalId,
@@ -25,7 +34,13 @@ final class ImportIdMap
         ?string $connectionName = null,
         ?string $sourceType = null,
     ): void {
-        $this->map[$this->key($entity, $externalId, $connectionName, $sourceType)] = $localId;
+        $key = $this->key($entity, $externalId, $connectionName, $sourceType);
+
+        if ($this->journal !== null && ! array_key_exists($key, $this->journal['map'])) {
+            $this->journal['map'][$key] = $this->map[$key] ?? null;
+        }
+
+        $this->map[$key] = $localId;
     }
 
     public function resolve(
@@ -87,7 +102,13 @@ final class ImportIdMap
         ?string $sourceType,
         string $fingerprint,
     ): void {
-        $this->upserted[$this->key($entity, $externalId, $connectionName, $sourceType)] = $fingerprint;
+        $key = $this->key($entity, $externalId, $connectionName, $sourceType);
+
+        if ($this->journal !== null && ! array_key_exists($key, $this->journal['upserted'])) {
+            $this->journal['upserted'][$key] = $this->upserted[$key] ?? null;
+        }
+
+        $this->upserted[$key] = $fingerprint;
     }
 
     /**
@@ -107,10 +128,61 @@ final class ImportIdMap
         return ($this->upserted[$key] ?? null) === $fingerprint && isset($this->map[$key]);
     }
 
+    /**
+     * Starts recording what a graph writes, so {@see self::rollbackGraph()} can forget only that. A nested call
+     * joins the open graph.
+     */
+    public function beginGraph(): void
+    {
+        if ($this->graph_depth++ === 0) {
+            $this->journal = ['map' => [], 'upserted' => []];
+        }
+    }
+
+    /**
+     * Keeps what the open graph wrote.
+     */
+    public function commitGraph(): void
+    {
+        if ($this->graph_depth > 0 && --$this->graph_depth === 0) {
+            $this->journal = null;
+        }
+    }
+
+    /**
+     * Forgets what the open graph wrote, whose rows its rollback removed, and keeps what earlier graphs wrote.
+     */
+    public function rollbackGraph(): void
+    {
+        if ($this->graph_depth === 0 || --$this->graph_depth > 0 || $this->journal === null) {
+            return;
+        }
+
+        foreach ($this->journal['map'] as $key => $value) {
+            if ($value === null) {
+                unset($this->map[$key]);
+            } else {
+                $this->map[$key] = $value;
+            }
+        }
+
+        foreach ($this->journal['upserted'] as $key => $value) {
+            if ($value === null) {
+                unset($this->upserted[$key]);
+            } else {
+                $this->upserted[$key] = $value;
+            }
+        }
+
+        $this->journal = null;
+    }
+
     public function reset(): void
     {
         $this->map = [];
         $this->upserted = [];
+        $this->journal = null;
+        $this->graph_depth = 0;
     }
 
     private function key(string $entity, int $externalId, ?string $connectionName, ?string $sourceType): string

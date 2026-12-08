@@ -12,6 +12,7 @@ use Modules\CMS\Import\Support\ContributorDefaults;
 use Modules\CMS\Import\Support\ImportConnectionContext;
 use Modules\CMS\Import\Support\ImportIdMap;
 use Modules\CMS\Import\Support\ImportPresetProvisioner;
+use Modules\CMS\Import\Support\ImportReferenceResolver;
 use Modules\CMS\Import\Upserters\CategoryUpserter;
 use Modules\CMS\Import\Upserters\ContentUpserter;
 use Modules\CMS\Import\Upserters\ContributorUpserter;
@@ -29,6 +30,14 @@ use Throwable;
 
 final class ImportPipeline
 {
+    private int $deferral_depth = 0;
+
+    /**
+     * The root model of the first graph imported inside a deferral scope, whose connection the flush at its end
+     * goes through; null while the scope has imported nothing.
+     */
+    private ?Model $deferred_flush_owner = null;
+
     public function __construct(
         private readonly ImportPresetProvisioner $preset_provisioner,
         private readonly CategoryHierarchySorter $category_sorter,
@@ -40,6 +49,7 @@ final class ImportPipeline
         private readonly ContributorDefaults $contributor_defaults,
         private readonly ImportIdMap $id_map,
         private readonly CacheLabelInvalidator $cache_label_invalidator,
+        private readonly ImportReferenceResolver $reference_resolver,
     ) {}
 
     public function import(
@@ -51,19 +61,69 @@ final class ImportPipeline
         $context = new ImportConnectionContext($root_model);
 
         $context->preflight($this->participantModelClasses($graph));
+        $this->id_map->beginGraph();
 
         try {
-            return $context->connection()->transaction(
+            $content_id = $context->connection()->transaction(
                 fn (): int => $this->importGraph($graph, $context, $output),
             );
+            $this->id_map->commitGraph();
+
+            return $content_id;
         } catch (Throwable $exception) {
-            // The rollback may have removed rows the run state points at.
-            $this->resetState();
+            // The rollback removed the rows this graph wrote: forget them, and what the defaults and presets cached.
+            // What earlier graphs of the run wrote stays.
+            $this->id_map->rollbackGraph();
+            $this->contributor_defaults->reset();
+            $this->preset_provisioner->reset();
 
             throw $exception;
         } finally {
-            $this->flushWrittenTables($root_model);
+            if ($this->deferral_depth > 0) {
+                $this->deferred_flush_owner ??= $root_model;
+            } else {
+                $this->flushWrittenTables($root_model);
+            }
         }
+    }
+
+    /**
+     * Runs a whole import with the flush of the written tables held back to its end: one flush for the run instead
+     * of one per graph, each of which empties the cached rows of every table an import writes. The labels of the
+     * records each graph writes are still flushed with its transaction. The flush runs when the run fails too.
+     *
+     * @template TResult
+     *
+     * @param  Closure(): TResult  $run
+     * @return TResult
+     */
+    public function deferTableFlush(Closure $run): mixed
+    {
+        $this->deferral_depth++;
+
+        try {
+            return $run();
+        } finally {
+            $this->deferral_depth--;
+
+            if ($this->deferral_depth === 0 && $this->deferred_flush_owner !== null) {
+                $owner = $this->deferred_flush_owner;
+                $this->deferred_flush_owner = null;
+                $this->flushWrittenTables($owner);
+            }
+        }
+    }
+
+    /**
+     * Whether this run already wrote the content with this source identity, for example as the related content of
+     * another graph. Answered from the run's memory, without a query; a new run forgets it, and a failed graph
+     * forgets only what it wrote itself.
+     */
+    public function importedInThisRun(string $source_type, int $external_id, ?Model $root_model = null): bool
+    {
+        $context = new ImportConnectionContext($root_model ?? new Content);
+
+        return $this->id_map->resolve('contents', $external_id, $context->connectionName(), $source_type) !== null;
     }
 
     public function resetState(): void
@@ -170,6 +230,13 @@ final class ImportPipeline
         );
 
         foreach ($graph->relatedGraphs as $related_graph) {
+            // A related content imported before is only linked. The parent carries a partial copy of it, and writing
+            // that would overwrite the record's own import and any local edit, and refresh its registry row so the
+            // edit could no longer be seen. Its own listing entry decides whether it is written again.
+            if ($this->isRegistered($related_graph, $context)) {
+                continue;
+            }
+
             $this->importGraph($related_graph, $context, $output);
         }
 
@@ -182,6 +249,17 @@ final class ImportPipeline
             $context,
             $output,
         );
+    }
+
+    private function isRegistered(ImportGraphDto $graph, ImportConnectionContext $context): bool
+    {
+        return $this->reference_resolver->resolve(
+            'contents',
+            Content::class,
+            $graph->content->externalId,
+            $graph->content->sourceType,
+            $context,
+        ) !== null;
     }
 
     /**
