@@ -68,6 +68,7 @@ final class CMSDatabaseSeeder extends Seeder
     {
         return [
             self::setting('geocoding.cache_ttl', 604800, SettingTypeEnum::Integer, 'cms', 'Geocoding cache TTL in seconds'),
+            self::setting('analysis.perspectives', [], SettingTypeEnum::Json, 'cms', 'Analysis perspectives per content type: entity name to a list of {key, label, description}; empty means the assistant proposes them'),
         ];
     }
 
