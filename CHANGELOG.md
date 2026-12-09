@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.53.0] - 2026-12-09
+
+### 🚀 Features
+
+- *(application-content)* Let the CMS provider serve the assistant analysis
+- *(import)* Update what changed, keep what was edited locally
+
+### 🐛 Bug Fixes
+
+- *(import)* Link a related content imported before instead of rewriting it
+- *(import)* A failed graph forgets only what it wrote
+- *(import)* Read a long listing's records in chunks of 500 ids
+
+### 📚 Documentation
+
+- *(import)* Re-run decisions, failure options and one flush per run
+
+### ⚡ Performance
+
+- *(import)* Flush the written tables once per run
+- *(import)* One identity query per new record
+
+### 🧪 Testing
+
+- *(import)* Query and cache flush baseline for one graph
+
 ## [1.52.0] - 2026-12-03
 
 ### 🚀 Features
