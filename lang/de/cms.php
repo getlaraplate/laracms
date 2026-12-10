@@ -82,6 +82,7 @@ return [
         'approveFailed' => 'Genehmigung fehlgeschlagen.',
         'approved' => 'Revision genehmigt.',
         'confirmMigrateContents' => 'Möchten Sie wirklich :count Inhalte auf die letzte Version migrieren?',
+        'migrateContentsQueued' => 'Migration der Inhalte eingeplant. Läuft bereits eine für dieses Preset, wird diese fortgesetzt.',
         'geocodeFailed' => 'Geokodierung fehlgeschlagen.',
         'geocodeFilled' => 'Geografische Felder ermittelt.',
         'geocodeNeedQuery' => 'Gib zuerst eine Adresse oder einen Namen ein (mind. 3 Zeichen].',

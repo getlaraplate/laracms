@@ -5,21 +5,31 @@ declare(strict_types=1);
 namespace Modules\CMS\Filament\Resources\Presets\Tables;
 
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
-use Modules\CMS\Filament\Utils\HasTable;
+use Illuminate\Support\Facades\DB;
+use Modules\CMS\Filament\Utils\HasTable as HasTableUtils;
+use Modules\CMS\Jobs\MigratePresetContentsJob;
+use Modules\CMS\Models\Content;
 use Modules\CMS\Models\Pivot\Presettable;
 use Modules\CMS\Models\Preset;
 
 final class PresetsTable
 {
-    use HasTable;
+    use HasTableUtils;
 
     public static function configure(Table $table): Table
     {
+        /** @var Collection<int|string, true>|null $outdated_preset_ids */
+        $outdated_preset_ids = null;
+
         return self::configureTable(
             table: $table,
             columns: static function (Collection $columns): void {
@@ -45,25 +55,57 @@ final class PresetsTable
                         ->modalSubmitActionLabel(__('cms.actions.confirmMigrate'))
                         ->modalCancelActionLabel(__('cms.actions.noCancel'))
                         ->action(static function (Preset $record): void {
-                            $record->migrateContentsToLastVersion();
+                            MigratePresetContentsJob::dispatch((int) $record->getKey());
+
+                            Notification::make()->title(__('cms.messages.migrateContentsQueued'))->success()->send();
                         })
                         ->icon(Heroicon::ArrowPath)
-                        ->visible(static function (Preset $record): bool {
-                            $active_presettable = $record->activePresettable();
+                        ->visible(static function (Preset $record, HasTable $livewire) use (&$outdated_preset_ids): bool {
+                            $outdated_preset_ids ??= self::outdatedPresetIds($livewire->getTableRecords());
 
-                            if ($active_presettable === null) {
-                                return false;
-                            }
-
-                            $version_column = (new Presettable())->qualifyColumn('version');
-
-                            return $record->contents()->whereHas(
-                                'presettable',
-                                static fn (Builder $query) => $query->where($version_column, '<', $active_presettable->version),
-                            )->exists();
+                            return $outdated_preset_ids->has($record->getKey());
                         }),
                 );
             },
         );
+    }
+
+    /**
+     * The presets of the page that still have contents on a presettable version older than their active one,
+     * found with one query for the whole page, keyed by preset id.
+     *
+     * @param  Collection<int, mixed>|Paginator<int, mixed>|CursorPaginator<int, mixed>  $presets
+     * @return Collection<int|string, true>
+     */
+    private static function outdatedPresetIds(Collection|Paginator|CursorPaginator $presets): Collection
+    {
+        $preset_ids = collect($presets instanceof Collection ? $presets->all() : $presets->items())->filter(static fn (mixed $preset): bool => $preset instanceof Preset)->map(static fn (Preset $preset): int|string => $preset->getKey())->values()->all();
+
+        if ($preset_ids === []) {
+            return collect();
+        }
+
+        $presettable = new Presettable();
+        $table = $presettable->getTable();
+        $contents = new Content();
+
+        return $presettable->newQuery()
+            ->withTrashed()
+            ->whereIn($table . '.preset_id', $preset_ids)
+            ->whereExists(static function (QueryBuilder $query) use ($contents, $table): void {
+                $query->select(DB::raw('1'))
+                    ->from($contents->getTable())
+                    ->whereColumn($contents->qualifyColumn('presettable_id'), $table . '.id');
+            })
+            ->where($table . '.version', '<', static function (QueryBuilder $query) use ($table): void {
+                $query->from($table, 'active')
+                    ->selectRaw('max(active.version)')
+                    ->whereColumn('active.preset_id', $table . '.preset_id')
+                    ->whereColumn('active.entity_id', $table . '.entity_id')
+                    ->whereNull('active.deleted_at');
+            })
+            ->distinct()
+            ->pluck($table . '.preset_id')
+            ->mapWithKeys(static fn (int|string $preset_id): array => [$preset_id => true]);
     }
 }

@@ -82,6 +82,7 @@ return [
         'approveFailed' => 'La aprobación ha fallado.',
         'approved' => 'Revisión aprobada.',
         'confirmMigrateContents' => '¿Seguro que quieres migrar :count contenidos a la última versión?',
+        'migrateContentsQueued' => 'Migración de los contenidos en cola. Si ya hay una en curso para este preset, continúa esa.',
         'geocodeFailed' => 'La geocodificación ha fallado.',
         'geocodeFilled' => 'Campos geográficos resueltos.',
         'geocodeNeedQuery' => 'Introduce primero una dirección o un nombre (mín. 3 caracteres].',

@@ -82,6 +82,7 @@ return [
         'approveFailed' => 'Odobritev ni uspela.',
         'approved' => 'Revizija odobrena.',
         'confirmMigrateContents' => 'Ali res želite preseliti :count vsebin na zadnjo različico?',
+        'migrateContentsQueued' => 'Preselitev vsebin je v čakalni vrsti. Če za ta preset že poteka, se nadaljuje obstoječa.',
         'geocodeFailed' => 'Geokodiranje ni uspelo.',
         'geocodeFilled' => 'Geografska polja so izpolnjena.',
         'geocodeNeedQuery' => 'Najprej vnesite naslov ali ime (vsaj 3 znaki].',

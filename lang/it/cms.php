@@ -82,6 +82,7 @@ return [
         'approveFailed' => 'Approvazione non riuscita.',
         'approved' => 'Revisione approvata.',
         'confirmMigrateContents' => 'Vuoi davvero migrare :count contenuti all\'ultima versione?',
+        'migrateContentsQueued' => 'Migrazione dei contenuti accodata. Se ne è già in corso una per questo preset, prosegue quella.',
         'geocodeFailed' => 'Geocodifica non riuscita.',
         'geocodeFilled' => 'Campi geografici risolti.',
         'geocodeNeedQuery' => 'Inserisci prima un indirizzo o un nome (min 3 caratteri].',
