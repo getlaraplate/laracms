@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\CMS\Jobs;
 
+use DateTimeInterface;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -14,7 +15,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use MatanYadaev\EloquentSpatial\Objects\Point;
 use Modules\CMS\Models\Location;
-use Modules\CMS\Services\Contracts\GeocodingRateLimitedException;
 use Modules\CMS\Services\NominatimService;
 use Throwable;
 
@@ -41,9 +41,24 @@ final class GeocodeLocationJob implements ShouldQueue
      */
     public array $backoff = [30, 60, 120];
 
+    /**
+     * Unhandled exceptions allowed before the job fails. Releases by the rate limiter are not exceptions, so they
+     * do not consume this budget.
+     */
+    public int $maxExceptions = 3;
+
     public function __construct(private readonly Location $location)
     {
         $this->onQueue('geocoding');
+    }
+
+    /**
+     * Time-based retry bound. It takes precedence over the tries count, so a job released by the `nominatim`
+     * limiter during a burst of edits waits for its slot instead of dying with MaxAttemptsExceeded.
+     */
+    public function retryUntil(): DateTimeInterface
+    {
+        return now()->addMinutes((int) config('services.geocoding.retry_until_minutes', 120));
     }
 
     /**
@@ -65,13 +80,7 @@ final class GeocodeLocationJob implements ShouldQueue
         $province = (string) ($this->location->province ?? '');
         $country = (string) ($this->location->country ?? '');
 
-        try {
-            $result = $service->searchOrFailWhenLimited($address, $city, $province, $country, 1);
-        } catch (GeocodingRateLimitedException $exception) {
-            $this->release($exception->retryAfterSeconds);
-
-            return;
-        }
+        $result = $service->search($address, $city, $province, $country, 1);
 
         if (! $result instanceof Location) {
             return;

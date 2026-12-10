@@ -46,7 +46,13 @@ final class ReindexTaggedContentsJob extends CommonSearchJob implements ShouldBe
                 ->chunkById($this->chunkSize(), function (Collection $rows): void {
                     $keys = $rows->map(static fn (object $row): int => (int) $row->id);
 
-                    dispatch(new ReindexTaggedContentsRangeJob($this->tagId, (int) $keys->first(), (int) $keys->last()));
+                    $range = new ReindexTaggedContentsRangeJob($this->tagId, (int) $keys->first(), (int) $keys->last());
+
+                    if ($this->connection !== null) {
+                        $range->onConnection($this->connection);
+                    }
+
+                    dispatch($range);
                 }, $key, 'id');
         });
     }

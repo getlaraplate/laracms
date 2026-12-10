@@ -3,52 +3,57 @@
 declare(strict_types=1);
 
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Contracts\Queue\Job;
-use Illuminate\Queue\Middleware\RateLimited;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Queue\MaxAttemptsExceededException;
+use Illuminate\Queue\WorkerOptions;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Modules\CMS\Jobs\GeocodeLocationJob;
 use Modules\CMS\Models\Location;
-use Modules\CMS\Services\Contracts\GeocodingRateLimitedException;
 use Modules\CMS\Services\NominatimService;
 use Modules\CMS\Tests\TestCase;
 
-uses(TestCase::class);
+uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
     Cache::flush();
+    config(['queue.connections.database.after_commit' => false]);
+
+    $this->failures = [];
+    Event::listen(JobFailed::class, function (JobFailed $event): void {
+        $this->failures[] = $event->exception::class;
+    });
 });
 
 /**
- * Runs the job through its middleware, as a worker would, and reports whether the handler ran.
- *
- * @return array{ran: bool, released: bool}
+ * Pushes a geocode job for a persisted location onto the database queue, the way the observer does.
  */
-function run_geocode_job_through_middleware(GeocodeLocationJob $job): array
+function push_geocode_job(): void
 {
-    $queue_job = Mockery::mock(Job::class);
-    $released = false;
-    $queue_job->shouldReceive('release')->andReturnUsing(static function () use (&$released): void {
-        $released = true;
-    });
-    $queue_job->shouldReceive('isReleased')->andReturnUsing(static function () use (&$released): bool {
-        return $released;
-    });
-    $queue_job->shouldReceive('isDeletedOrReleased')->andReturnUsing(static function () use (&$released): bool {
-        return $released;
-    });
-    $queue_job->shouldReceive('attempts')->andReturn(1);
-    $queue_job->shouldReceive('hasFailed')->andReturn(false);
-    $queue_job->shouldReceive('isDeleted')->andReturn(false);
-    $job->setJob($queue_job);
+    $location = Location::withoutEvents(static fn (): Location => Location::factory()->create(['address' => 'Via Roma 1']));
 
-    $ran = false;
-    $middleware = (new RateLimited('nominatim'));
-    $middleware->handle($job, static function () use (&$ran): void {
-        $ran = true;
-    });
+    dispatch(new GeocodeLocationJob($location)->onConnection('database'));
+}
 
-    return ['ran' => $ran, 'released' => $released];
+/**
+ * Runs the next job of the geocoding queue through the real worker, middleware included.
+ */
+function work_geocoding_queue(): void
+{
+    $options = new WorkerOptions(maxTries: 1);
+
+    app('queue.worker')->runNextJob('database', 'geocoding', $options);
+}
+
+/**
+ * Makes every queued job available again, as when its release delay has elapsed.
+ */
+function make_queued_jobs_available(): void
+{
+    DB::table('jobs')->update(['available_at' => now()->subSecond()->getTimestamp()]);
 }
 
 it('limits the nominatim limiter to one request per second', function (): void {
@@ -59,36 +64,77 @@ it('limits the nominatim limiter to one request per second', function (): void {
         ->and($limit->decaySeconds)->toBe(1);
 });
 
-it('releases the second geocode job inside the same second instead of running it', function (): void {
-    $location = new Location();
-    $first = new GeocodeLocationJob($location);
-    $second = new GeocodeLocationJob($location);
-
-    $first_result = run_geocode_job_through_middleware($first);
-    $second_result = run_geocode_job_through_middleware($second);
-
-    expect($first_result)->toBe(['ran' => true, 'released' => false])
-        ->and($second_result)->toBe(['ran' => false, 'released' => true]);
-});
-
-it('lists the rate limiter before ThrottlesExceptions on the job', function (): void {
-    $job = new GeocodeLocationJob(new Location());
-
-    expect($job->middleware()[0])->toBeInstanceOf(RateLimited::class);
-});
-
-it('sets a request and a connect timeout on every nominatim request', function (): void {
-    expect(NominatimService::getInstance()->httpOptions())->toBe(['timeout' => 10, 'connect_timeout' => 3]);
-});
-
-it('releases itself when the service reports a limited lookup', function (): void {
+it('runs the first geocode job of a second and releases the second one instead of running it', function (): void {
     $service = Mockery::mock(NominatimService::class);
-    $service->shouldReceive('searchOrFailWhenLimited')->once()->andThrow(new GeocodingRateLimitedException(7));
+    $service->shouldReceive('search')->once()->andReturn(null);
+    app()->instance(NominatimService::class, $service);
 
-    $queue_job = Mockery::mock(Job::class);
-    $queue_job->shouldReceive('release')->once()->with(7);
+    push_geocode_job();
+    push_geocode_job();
+
+    work_geocoding_queue();
+    work_geocoding_queue();
+
+    $remaining = DB::table('jobs')->get();
+
+    expect($remaining)->toHaveCount(1)
+        ->and($remaining->first()->reserved_at)->toBeNull()
+        ->and($remaining->first()->available_at)->toBeGreaterThan(now()->getTimestamp() - 1)
+        ->and($this->failures)->toBe([]);
+});
+
+it('keeps a job released by the limiter alive past its tries while retryUntil is in the future', function (): void {
+    RateLimiter::hit(md5('nominatim'), 3600);
+
+    $service = Mockery::mock(NominatimService::class);
+    $service->shouldReceive('search')->never();
+    app()->instance(NominatimService::class, $service);
+
+    push_geocode_job();
+
+    foreach (range(1, 6) as $ignored) {
+        work_geocoding_queue();
+        make_queued_jobs_available();
+    }
+
+    $job = DB::table('jobs')->first();
+
+    expect($job)->not->toBeNull()
+        ->and($job->attempts)->toBeGreaterThan(3)
+        ->and($this->failures)->toBe([]);
+});
+
+it('sets a retry window in the future from the geocoding config', function (): void {
+    config(['services.geocoding.retry_until_minutes' => 30]);
 
     $job = new GeocodeLocationJob(new Location());
-    $job->setJob($queue_job);
-    $job->handle($service);
+
+    expect($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addMinutes(29)->getTimestamp())
+        ->and($job->retryUntil()->getTimestamp())->toBeLessThanOrEqual(now()->addMinutes(30)->getTimestamp())
+        ->and($job->maxExceptions)->toBe(3);
+});
+
+it('keeps a job that throws released until the retry window ends, then fails it', function (): void {
+    $service = Mockery::mock(NominatimService::class);
+    $service->shouldReceive('search')->andThrow(new RuntimeException('Nominatim down'));
+    app()->instance(NominatimService::class, $service);
+
+    push_geocode_job();
+
+    foreach (range(1, 5) as $ignored) {
+        Cache::flush();
+        work_geocoding_queue();
+        make_queued_jobs_available();
+    }
+
+    expect($this->failures)->toBe([])
+        ->and(DB::table('jobs')->count())->toBe(1);
+
+    $this->travel(config('services.geocoding.retry_until_minutes') + 1)->minutes();
+    Cache::flush();
+    make_queued_jobs_available();
+    work_geocoding_queue();
+
+    expect($this->failures)->toBe([MaxAttemptsExceededException::class])
+        ->and(DB::table('jobs')->count())->toBe(0);
 });

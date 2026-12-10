@@ -79,6 +79,10 @@ The CMS `/api/v1` surface is read-only for the anonymous user once the Core `exp
 
 A content's `cover` (the first media of the `cover` collection) is an appended attribute loaded once per result set under the media permission and ACL of the caller: on the `api` guard it is the safe media projection (URLs, dimensions, alt text; no storage details), and it is `null` when the caller may not read media or the ACL hides it. A role that reads contents and holds no `vend_media` permission sees contents without their media. Anonymous responses are cached per user and shared; CMS contents do not use the response cache, so a content that stops being valid disappears at once. See `Modules/Core/docs/rag/API_ACCESS_CONTROL.md`.
 
+## Geocoding
+
+`GeocodeLocationJob` runs on the `geocoding` queue through the `nominatim` rate limiter (1 request per second across all workers). A job the limiter refuses is released, not failed: it keeps retrying until `CMS_GEOCODING_RETRY_UNTIL_MINUTES` (default `120`, config `services.geocoding.retry_until_minutes`) have passed, while real exceptions are capped at 3. Nominatim requests time out after 10 s (3 s to connect).
+
 ## Graph provider
 
 CMS registers `Modules\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested; summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.

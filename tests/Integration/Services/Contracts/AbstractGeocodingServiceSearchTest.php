@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\RateLimiter;
 use MatanYadaev\EloquentSpatial\Objects\Point;
 use Modules\CMS\Models\Location;
 use Modules\CMS\Services\Contracts\AbstractGeocodingService;
-use Modules\CMS\Services\Contracts\GeocodingRateLimitedException;
 use Modules\CMS\Tests\TestCase;
 
 uses(TestCase::class);
@@ -187,9 +186,8 @@ it('search uses rate limiter and returns callback result when not in testing', f
 
 it('search returns null when rate limiter reports too many attempts', function (): void {
     RateLimiter::shouldReceive('attempt')
-        ->twice()
+        ->once()
         ->andReturn(false);
-    RateLimiter::shouldReceive('availableIn')->andReturn(5);
 
     $service = new class extends AbstractGeocodingService
     {
@@ -209,8 +207,7 @@ it('search returns null when rate limiter reports too many attempts', function (
         }
     };
 
-    expect($service->search('blocked'))->toBeNull()
-        ->and(fn () => $service->searchOrFailWhenLimited('blocked'))->toThrow(GeocodingRateLimitedException::class);
+    expect($service->search('blocked'))->toBeNull();
 });
 
 it('search returns null when rate limiter yields true after null geocoding result', function (): void {

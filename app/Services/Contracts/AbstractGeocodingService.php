@@ -36,34 +36,9 @@ abstract class AbstractGeocodingService
     }
 
     /**
-     * A call refused by the rate limiter returns null, like any lookup with no result.
-     *
      * @return array<int, Location>|Location|null
      */
     public function search(
-        string $query,
-        ?string $city = null,
-        ?string $province = null,
-        ?string $country = null,
-        int $limit = 1,
-    ): array|Location|null {
-        try {
-            return $this->searchOrFailWhenLimited($query, $city, $province, $country, $limit);
-        } catch (GeocodingRateLimitedException) {
-            return null;
-        }
-    }
-
-    /**
-     * Same lookup as {@see search()}, but a call refused by the rate limiter throws, so a queued caller can release
-     * itself instead of treating the refusal as "no result".
-     *
-     *
-     * @throws GeocodingRateLimitedException
-     *
-     * @return array<int, Location>|Location|null
-     */
-    public function searchOrFailWhenLimited(
         string $query,
         ?string $city = null,
         ?string $province = null,
@@ -84,7 +59,7 @@ abstract class AbstractGeocodingService
         );
 
         if ($result === false) {
-            throw new GeocodingRateLimitedException(RateLimiter::availableIn($rate_limit_key));
+            return null;
         }
 
         if ($result === true) {

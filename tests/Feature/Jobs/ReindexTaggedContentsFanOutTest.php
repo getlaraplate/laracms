@@ -93,3 +93,14 @@ it('re-sends only the tagged contents of its range', function (): void {
 
     expect($sent)->toBe($expected)->and($sent)->not->toContain((int) $untagged->getKey());
 });
+
+it('queues the range jobs on the connection of the parent', function (): void {
+    ['tag' => $tag] = tag_fan_out_fixture(3);
+
+    Queue::fake();
+    $parent = new ReindexTaggedContentsJob($tag->id);
+    $parent->onConnection('database');
+    $parent->handle();
+
+    Queue::assertPushed(ReindexTaggedContentsRangeJob::class, static fn (ReindexTaggedContentsRangeJob $job): bool => $job->connection === 'database');
+});
