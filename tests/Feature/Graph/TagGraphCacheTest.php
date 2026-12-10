@@ -11,6 +11,7 @@ use Modules\CMS\Models\Content;
 use Modules\CMS\Models\Tag;
 use Modules\CMS\Services\Graph\TagCoOccurrenceService;
 use Modules\CMS\Tests\TestCase;
+use Modules\Core\Cache\CacheManager;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -56,6 +57,35 @@ it('keys the cache by every parameter that changes the result', function (): voi
 
     expect(tag_graph_taggable_queries(fn () => $service->graph(2, 50)))->toBeGreaterThan(0)
         ->and(tag_graph_taggable_queries(fn () => $service->graph(1, 10)))->toBeGreaterThan(0);
+});
+
+it('does not leak labels across locales', function (): void {
+    $tag = Tag::factory()->create();
+    $tag->translations()->where('locale', 'en')->update(['name' => 'Cinema']);
+    $tag->translations()->where('locale', 'it')->update(['name' => 'Cinema IT']);
+    $content = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
+    $content->tags()->sync([$tag->id]);
+    $service = app(TagCoOccurrenceService::class);
+
+    app()->setLocale('en');
+    $en = $service->graph(1, 50)['nodes'][0]['label'];
+    app()->setLocale('it');
+    $it = $service->graph(1, 50)['nodes'][0]['label'];
+
+    expect($en)->toBe('Cinema')->and($it)->toBe('Cinema IT');
+});
+
+it('builds uncached instead of failing when the lock cannot be taken', function (): void {
+    config()->set('cms.graph.lock_wait_seconds', 1);
+    tag_graph_seed();
+    $key = CacheManager::key('cms', 'tag-graph', '1', '50', '2000', app()->getLocale());
+    $held = Cache::lock("{$key}:lock", 30);
+    expect($held->get())->toBeTrue();
+
+    $graph = app(TagCoOccurrenceService::class)->graph(1, 50);
+
+    expect($graph['nodes'])->not->toBeEmpty()->and(Cache::get($key))->toBeNull();
+    $held->release();
 });
 
 it('caps the edges and signals the truncation', function (): void {

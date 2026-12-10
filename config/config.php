@@ -13,6 +13,7 @@ return [
     'graph' => [
         'cache_ttl_seconds' => (int) env('CMS_GRAPH_CACHE_TTL_SECONDS', 600),
         'max_edges' => (int) env('CMS_GRAPH_MAX_EDGES', 2000),
+        'lock_wait_seconds' => 10,
     ],
 
     'import' => [

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\CMS\Services\Graph;
 
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -23,10 +24,10 @@ use Modules\Core\Cache\CacheManager;
  * @phpstan-type TagGraph array{nodes: list<GraphNode>, edges: list<GraphEdge>, truncated: bool}
  *
  * The result is cached for `cms.graph.cache_ttl_seconds` (default 600) under a key made of
- * `minCoOccurrence` and the node limit, the only inputs that change it; the graph is not
+ * `minCoOccurrence`, the node limit, the edge cap and the locale (labels are localized); the graph is not
  * scoped by tenant. Tag attach/detach is spread over several write paths, so staleness is
  * bounded by that short TTL rather than by invalidation. The aggregation is guarded by a
- * lock so a cold cache under load runs it once. Edges are capped at `cms.graph.max_edges`
+ * lock so a cold cache under load runs it once; a request that cannot get the lock in `cms.graph.lock_wait_seconds` builds uncached. Edges are capped at `cms.graph.max_edges`
  * (heaviest first) and `truncated` tells the client when the cap cut some off.
  */
 final class TagCoOccurrenceService
@@ -42,7 +43,14 @@ final class TagCoOccurrenceService
             return $this->build($minCoOccurrence, $limit);
         }
 
-        $key = CacheManager::key('cms', 'tag-graph', (string) $minCoOccurrence, (string) $limit);
+        $key = CacheManager::key(
+            'cms',
+            'tag-graph',
+            (string) $minCoOccurrence,
+            (string) $limit,
+            (string) max(1, (int) config('cms.graph.max_edges', 2000)),
+            app()->getLocale(),
+        );
 
         /** @var TagGraph|null $cached */
         $cached = Cache::get($key);
@@ -51,19 +59,23 @@ final class TagCoOccurrenceService
             return $cached;
         }
 
-        return Cache::lock("{$key}:lock", 30)->block(10, function () use ($key, $ttl, $minCoOccurrence, $limit): array {
-            /** @var TagGraph|null $cached */
-            $cached = Cache::get($key);
+        try {
+            return Cache::lock("{$key}:lock", 30)->block(max(1, (int) config('cms.graph.lock_wait_seconds', 10)), function () use ($key, $ttl, $minCoOccurrence, $limit): array {
+                /** @var TagGraph|null $cached */
+                $cached = Cache::get($key);
 
-            if ($cached !== null) {
-                return $cached;
-            }
+                if ($cached !== null) {
+                    return $cached;
+                }
 
-            $graph = $this->build($minCoOccurrence, $limit);
-            Cache::put($key, $graph, $ttl);
+                $graph = $this->build($minCoOccurrence, $limit);
+                Cache::put($key, $graph, $ttl);
 
-            return $graph;
-        });
+                return $graph;
+            });
+        } catch (LockTimeoutException) {
+            return $this->build($minCoOccurrence, $limit);
+        }
     }
 
     /**
