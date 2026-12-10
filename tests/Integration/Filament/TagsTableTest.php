@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Filament\Tables\Contracts\HasTable as HasTableContract;
+use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\CMS\Filament\Resources\Tags\Tables\TagsTable;
 use Modules\CMS\Models\Tag;
@@ -81,4 +83,21 @@ it('quotes the reserved locale column of the shown slug joins on Db2', function 
     });
 
     expect($sql)->toContain('tt_pref."LOCALE" = ?')->toContain('tt_def."LOCALE" = ?');
+});
+
+it('applies the created_at filter after the shown slug sort without an ambiguous column', function (): void {
+    $tags = Tag::factory()->count(2)->create();
+    $old = $tags->first();
+    $old->newQuery()->whereKey($old->getKey())->toBase()->update(['created_at' => now()->subYears(2)]);
+
+    $livewire = Mockery::mock(HasTableContract::class)->shouldIgnoreMissing();
+    $table = TagsTable::configure(Table::make($livewire)->query(Tag::query()->withoutGlobalScopes()));
+
+    $query = (new ReflectionMethod(TagsTable::class, 'orderByShownSlug'))
+        ->invoke(null, Tag::query()->withoutGlobalScopes()->whereIn('cms_tags.id', $tags->modelKeys()));
+
+    $filter = $table->getFilters()['created_at'];
+    $filter->apply($query, ['value' => 'year']);
+
+    expect($query->pluck('cms_tags.id')->all())->toBe([$tags->last()->getKey()]);
 });
