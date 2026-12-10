@@ -21,9 +21,11 @@ final class CommentForm
             ->components([
                 Select::make('content_id')
                     ->relationship('content', 'id')
+                    ->searchable()
                     ->disabled(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
                     ->disabled(),
                 Textarea::make('body')
                     ->required()

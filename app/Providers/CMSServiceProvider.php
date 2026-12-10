@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Modules\CMS\Providers;
 
 use Exception;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\RateLimiter;
 use Modules\CMS\ApplicationContent\CmsApplicationContentRetrievalProvider;
 use Modules\CMS\Enums\CMSTables;
 use Modules\CMS\Graph\CmsGraphProvider;
@@ -89,6 +91,9 @@ final class CMSServiceProvider extends ModuleServiceProvider
         $this->app
             ->make(OwnerAuthorizerRegistry::class)
             ->register($this->app->make(ContentOwnerAuthorizer::class));
+
+        // Nominatim's usage policy allows one request per second, across every geocoding worker.
+        RateLimiter::for('nominatim', static fn (): Limit => Limit::perSecond(1));
 
         // Observe Place model to dispatch geocoding jobs when address fields change.
         // Address fields (address, city, province, country) are stored on Place via HasPlace,

@@ -7,6 +7,15 @@ return [
 
     'slugger' => env('CMS_SLUGGER', '\Illuminate\Support\Str::slug'),
 
+    /**
+     * Tag co-occurrence graph: result cache lifetime (0 disables) and the edge cap.
+     */
+    'graph' => [
+        'cache_ttl_seconds' => (int) env('CMS_GRAPH_CACHE_TTL_SECONDS', 600),
+        'max_edges' => (int) env('CMS_GRAPH_MAX_EDGES', 2000),
+        'lock_wait_seconds' => 10,
+    ],
+
     'import' => [
         'locale' => env('CMS_IMPORT_LOCALE', env('APP_LOCALE', 'en')),
         'default_contributor' => [

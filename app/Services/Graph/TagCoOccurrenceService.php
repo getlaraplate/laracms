@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\CMS\Services\Graph;
 
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Modules\CMS\Enums\CMSTables;
 use Modules\CMS\Models\Content;
 use Modules\CMS\Models\Tag;
+use Modules\Core\Cache\CacheManager;
 
 /**
  * Builds the tag adjacency graph: tags are nodes weighted by how many contents use
@@ -18,7 +21,14 @@ use Modules\CMS\Models\Tag;
  *
  * @phpstan-type GraphNode array{id: int, label: string, weight: int}
  * @phpstan-type GraphEdge array{source: int, target: int, weight: int}
- * @phpstan-type TagGraph array{nodes: list<GraphNode>, edges: list<GraphEdge>}
+ * @phpstan-type TagGraph array{nodes: list<GraphNode>, edges: list<GraphEdge>, truncated: bool}
+ *
+ * The result is cached for `cms.graph.cache_ttl_seconds` (default 600) under a key made of
+ * `minCoOccurrence`, the node limit, the edge cap and the locale (labels are localized); the graph is not
+ * scoped by tenant. Tag attach/detach is spread over several write paths, so staleness is
+ * bounded by that short TTL rather than by invalidation. The aggregation is guarded by a
+ * lock so a cold cache under load runs it once; a request that cannot get the lock in `cms.graph.lock_wait_seconds` builds uncached. Edges are capped at `cms.graph.max_edges`
+ * (heaviest first) and `truncated` tells the client when the cap cut some off.
  */
 final class TagCoOccurrenceService
 {
@@ -27,17 +37,67 @@ final class TagCoOccurrenceService
      */
     public function graph(int $minCoOccurrence = 1, int $limit = 200): array
     {
+        $ttl = (int) config('cms.graph.cache_ttl_seconds', 600);
+
+        if ($ttl <= 0) {
+            return $this->build($minCoOccurrence, $limit);
+        }
+
+        $key = CacheManager::key(
+            'cms',
+            'tag-graph',
+            (string) $minCoOccurrence,
+            (string) $limit,
+            (string) max(1, (int) config('cms.graph.max_edges', 2000)),
+            app()->getLocale(),
+        );
+
+        /** @var TagGraph|null $cached */
+        $cached = Cache::get($key);
+
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        try {
+            return Cache::lock("{$key}:lock", 30)->block(max(1, (int) config('cms.graph.lock_wait_seconds', 10)), function () use ($key, $ttl, $minCoOccurrence, $limit): array {
+                /** @var TagGraph|null $cached */
+                $cached = Cache::get($key);
+
+                if ($cached !== null) {
+                    return $cached;
+                }
+
+                $graph = $this->build($minCoOccurrence, $limit);
+                Cache::put($key, $graph, $ttl);
+
+                return $graph;
+            });
+        } catch (LockTimeoutException) {
+            return $this->build($minCoOccurrence, $limit);
+        }
+    }
+
+    /**
+     * @return TagGraph
+     */
+    private function build(int $minCoOccurrence, int $limit): array
+    {
         $nodes = $this->nodes($limit);
 
         if ($nodes === []) {
-            return ['nodes' => [], 'edges' => []];
+            return ['nodes' => [], 'edges' => [], 'truncated' => false];
         }
 
         $allowed = array_column($nodes, 'id');
+        $maxEdges = max(1, (int) config('cms.graph.max_edges', 2000));
+        $edges = $this->edges($allowed, $minCoOccurrence, $maxEdges + 1);
+        $truncated = $maxEdges < count($edges);
 
         return [
             'nodes' => $nodes,
-            'edges' => $this->edges($allowed, $minCoOccurrence),
+            'edges' => $truncated ? array_slice($edges, 0, $maxEdges) : $edges,
+            'truncated' => $truncated,
         ];
     }
 
@@ -54,6 +114,7 @@ final class TagCoOccurrenceService
             ->where("{$taggables}.taggable_type", Content::class)
             ->groupBy("{$taggables}.tag_id")
             ->orderByDesc('weight')
+            ->orderBy("{$taggables}.tag_id")
             ->limit($limit)
             ->select("{$taggables}.tag_id")
             ->selectRaw("COUNT(DISTINCT {$taggables}.taggable_id) as weight")
@@ -76,7 +137,7 @@ final class TagCoOccurrenceService
      * @param  list<int>  $allowedTagIds
      * @return list<GraphEdge>
      */
-    private function edges(array $allowedTagIds, int $minCoOccurrence): array
+    private function edges(array $allowedTagIds, int $minCoOccurrence, int $limit): array
     {
         $taggables = CMSTables::Taggables->value;
 
@@ -94,6 +155,9 @@ final class TagCoOccurrenceService
             ->groupBy('t1.tag_id', 't2.tag_id')
             ->havingRaw('COUNT(DISTINCT t1.taggable_id) >= ?', [$minCoOccurrence])
             ->orderByDesc('weight')
+            ->orderBy('t1.tag_id')
+            ->orderBy('t2.tag_id')
+            ->limit($limit)
             ->select(['t1.tag_id as source', 't2.tag_id as target'])
             ->selectRaw('COUNT(DISTINCT t1.taggable_id) as weight')
             ->get();

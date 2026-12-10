@@ -17,6 +17,16 @@ final class NominatimService extends AbstractGeocodingService implements IGeocod
 {
     public const string BASE_URL = 'https://nominatim.openstreetmap.org';
 
+    /**
+     * Guzzle options of every request to Nominatim: a stalled connection frees the geocoding worker quickly.
+     *
+     * @return array{timeout: int, connect_timeout: int}
+     */
+    public function httpOptions(): array
+    {
+        return ['timeout' => 10, 'connect_timeout' => 3];
+    }
+
     #[Override]
     protected function performSearch(string $query, ?string $city, ?string $province, ?string $country, int $limit): array|Location|null
     {
@@ -137,7 +147,7 @@ final class NominatimService extends AbstractGeocodingService implements IGeocod
         $app_name = config('app.name');
         $user_agent = (is_string($app_name) ? $app_name : 'Laraplate') . ' CMS Geocoder';
 
-        $response = Http::withHeaders([
+        $response = Http::withOptions($this->httpOptions())->withHeaders([
             'User-Agent' => $user_agent,
         ])->acceptJson()->get(self::BASE_URL . '/search', $query_params);
 

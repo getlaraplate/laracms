@@ -87,7 +87,7 @@ Dry-run rolls back writes on the connection declared by a connection-aware impor
 
 ### Dynamic content model: Entity, Preset, Presettable, Content
 
-CMS sits on top of the Core dynamic-entity stack. `Modules/CMS/app/Models/Entity.php` extends `Core\Models\Entity` and exposes the `EntityType` enum with three CMS values: `CONTENTS`, `CONTRIBUTORS`, and `CATEGORIES`. Each `Entity` row drives schema and presets; a `Presettable` is a versioned snapshot of fields tied to one preset and one entity (table `presettables`). Domain rows (`Content`, `Contributor`, `Category`) carry both `entity_id` and `presettable_id`. The `ContentObserver` auto-assigns these on creation when missing; `Preset::migrateContentsToLastVersion()` reassigns existing rows to the latest snapshot when fields change.
+CMS sits on top of the Core dynamic-entity stack. `Modules/CMS/app/Models/Entity.php` extends `Core\Models\Entity` and exposes the `EntityType` enum with three CMS values: `CONTENTS`, `CONTRIBUTORS`, and `CATEGORIES`. Each `Entity` row drives schema and presets; a `Presettable` is a versioned snapshot of fields tied to one preset and one entity (table `presettables`). Domain rows (`Content`, `Contributor`, `Category`) carry both `entity_id` and `presettable_id`. The `ContentObserver` auto-assigns these on creation when missing; `Preset::migrateContentsToLastVersion()` reassigns existing rows to the latest snapshot when fields change. The Filament "migrate" action on a preset is asynchronous: it queues `MigratePresetContentsJob` (unique per preset, `chunkById(1000)` pages, each run bounded by a chunk and a time budget and queueing the next run while contents remain) and notifies that it was queued, or that a run is already queued or running. Trashed contents are not migrated.
 
 ```mermaid
 flowchart LR
@@ -449,7 +449,7 @@ CMS registers panel resources through `CMSPlugin` (`Modules/CMS/app/Filament/CMS
 
 - Migrating legacy content without first aligning `Entity`/`Presettable` causes inconsistent structures and search-mapping drift.
 - Treating CMS as a plain WYSIWYG underuses the dynamic schema, translations, and approvals already in place.
-- Skipping `Preset::migrateContentsToLastVersion()` after schema changes leaves rows tied to outdated `presettable.version`.
+- Skipping the preset migration (the Filament "migrate" action, which queues `MigratePresetContentsJob`, or `Preset::migrateContentsToLastVersion()`) after schema changes leaves rows tied to outdated `presettable.version`; the action returns at once, the contents move when a queue worker runs the job.
 - Querying tags by `name` directly skips translations: use `Tag::findFromString()` / scopes that JOIN `tags_translations`.
 - Calling Nominatim without the User-Agent or above its rate limits is a fast way to get blocked.
 

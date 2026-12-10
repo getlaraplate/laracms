@@ -18,7 +18,8 @@ final class ContributorForm
         return self::configureForm(
             $schema->components([
                 Select::make('user_id')
-                    ->relationship('user', 'name'),
+                    ->relationship('user', 'name')
+                    ->searchable(),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('components')

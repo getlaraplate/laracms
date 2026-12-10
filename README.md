@@ -79,6 +79,10 @@ The CMS `/api/v1` surface is read-only for the anonymous user once the Core `exp
 
 A content's `cover` (the first media of the `cover` collection) is an appended attribute loaded once per result set under the media permission and ACL of the caller: on the `api` guard it is the safe media projection (URLs, dimensions, alt text; no storage details), and it is `null` when the caller may not read media or the ACL hides it. A role that reads contents and holds no `vend_media` permission sees contents without their media. Anonymous responses are cached per user and shared; CMS contents do not use the response cache, so a content that stops being valid disappears at once. See `Modules/Core/docs/rag/API_ACCESS_CONTROL.md`.
 
+## Geocoding
+
+`GeocodeLocationJob` runs on the `geocoding` queue through the `nominatim` rate limiter (1 request per second across all workers). A job the limiter refuses is released, not failed: it keeps retrying until `CMS_GEOCODING_RETRY_UNTIL_MINUTES` (default `120`, config `services.geocoding.retry_until_minutes`) have passed, while a job that throws is released for 5 minutes (`ThrottlesExceptions` with a 5 minute backoff) and retried inside the same window, so a Nominatim outage is not hammered every second. Nominatim requests time out after 10 s (3 s to connect).
+
 ## Graph provider
 
 CMS registers `Modules\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested; summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.
@@ -91,7 +95,7 @@ The map and tag-graph surfaces (dashboard widgets and the facet alternative-sele
 
 **Map — generic CRUD select, no bespoke endpoint.** The locations map is served by the ordinary list endpoint (`POST app/crud/select/cms/locations`) with a `contents` count aggregate: a column `{ "name": "contents", "type": "count" }` yields a `contents_count` on each row (via Core's dotless main-model relation-count aggregate), and the place-derived `latitude`/`longitude` accessors give the coordinates. The viewport is a `between` filter on `place.latitude`/`place.longitude`; "used" locations are those with a non-zero `contents_count` (filtered client-side). The count honours the related entity's read ACL, so it never counts contents the viewer cannot see. This is why there is no `insights/map/*` route — the CRUD layer already does it.
 
-**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Modules\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`) caps the busiest tags. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
+**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Modules\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` per locale behind a lock (`cms.graph.lock_wait_seconds`, default `10`; a request that times out builds uncached), so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
 
 ## Graph runtime benchmark
 
@@ -105,6 +109,8 @@ Environment variables:
 
 | Variable | Default | Purpose |
 | --- | ---: | --- |
+| `CMS_GRAPH_CACHE_TTL_SECONDS` | `600` | Lifetime of the cached tag graph (config `cms.graph.cache_ttl_seconds`); `0` disables the cache. |
+| `CMS_GRAPH_MAX_EDGES` | `2000` | Maximum edges returned by the tag graph (config `cms.graph.max_edges`). |
 | `CMS_GRAPH_BENCHMARK_ENABLED` | `false` | Enables the opt-in benchmark. |
 | `CMS_GRAPH_BENCHMARK_CONTENTS` | `250` | Number of content records generated. |
 | `CMS_GRAPH_BENCHMARK_TAGS` | `80` | Number of tags shared across contents. |

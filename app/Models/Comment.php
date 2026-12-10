@@ -381,6 +381,12 @@ final class Comment extends Model implements IHidesAttributesFromAnonymous, INev
             return $this->pending_translations[$locale][$key];
         }
 
+        $loaded = $this->loadedTranslationInLocale($locale);
+
+        if ($loaded instanceof CommentTranslation) {
+            return $loaded->{$key};
+        }
+
         return $this->getTranslation($locale)?->{$key};
     }
 
@@ -443,5 +449,32 @@ final class Comment extends Model implements IHidesAttributesFromAnonymous, INev
         }
 
         return $dirty;
+    }
+
+    /**
+     * The translation already in memory for the locale, so reading a body of a listed comment runs no query: the
+     * eager-loaded `translation` (locale preference applied by the relation) first, then the loaded `translations`.
+     */
+    private function loadedTranslationInLocale(string $locale): ?CommentTranslation
+    {
+        if ($this->relationLoaded('translation')) {
+            $translation = $this->getRelation('translation');
+
+            if ($translation instanceof CommentTranslation && $translation->locale === $locale) {
+                return $translation;
+            }
+        }
+
+        if ($this->relationLoaded('translations')) {
+            $translations = $this->getRelation('translations');
+
+            foreach ($translations as $candidate) {
+                if ($candidate instanceof CommentTranslation && $candidate->locale === $locale) {
+                    return $candidate;
+                }
+            }
+        }
+
+        return null;
     }
 }

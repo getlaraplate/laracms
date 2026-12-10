@@ -9,6 +9,7 @@ declare(strict_types=1);
  * which reports final classes as non-final so Mockery can replace methods.
  */
 
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Illuminate\Support\Facades\Log;
 use MatanYadaev\EloquentSpatial\Objects\Point;
@@ -49,11 +50,8 @@ it('has deleteWhenMissingModels property set to true', function (): void {
     expect($source)->toContain('public bool $deleteWhenMissingModels = true');
 });
 
-it('has tries property set to 3', function (): void {
-    $reflection = new ReflectionClass(GeocodeLocationJob::class);
-    $source = file_get_contents($reflection->getFileName());
-
-    expect($source)->toContain('public int $tries = 3');
+it('declares no tries count, retryUntil bounds the retries', function (): void {
+    expect(new ReflectionClass(GeocodeLocationJob::class)->hasProperty('tries'))->toBeFalse();
 });
 
 it('has backoff property set to [30, 60, 120]', function (): void {
@@ -63,15 +61,16 @@ it('has backoff property set to [30, 60, 120]', function (): void {
     expect($source)->toContain('[30, 60, 120]');
 });
 
-it('returns ThrottlesExceptions middleware', function (): void {
+it('returns the nominatim rate limiter and ThrottlesExceptions middleware', function (): void {
     $location = Mockery::mock(Location::class);
     $location->shouldReceive('onQueue')->andReturnSelf();
 
     $job = new GeocodeLocationJob($location);
     $middleware = $job->middleware();
 
-    expect($middleware)->toHaveCount(1);
-    expect($middleware[0])->toBeInstanceOf(ThrottlesExceptions::class);
+    expect($middleware)->toHaveCount(2);
+    expect($middleware[0])->toBeInstanceOf(RateLimited::class);
+    expect($middleware[1])->toBeInstanceOf(ThrottlesExceptions::class);
 });
 
 it('has a handle method that accepts NominatimService', function (): void {
