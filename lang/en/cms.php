@@ -83,6 +83,7 @@ return [
         'approved' => 'Revision approved.',
         'confirmMigrateContents' => 'Are you sure you want to migrate :count contents to the last version?',
         'migrateContentsQueued' => 'Migration of the contents queued. If one is already running for this preset, it carries on.',
+        'migrateContentsAlreadyRunning' => 'A migration of the contents of this preset is already queued or running.',
         'geocodeFailed' => 'Geocoding failed.',
         'geocodeFilled' => 'Geographic fields resolved.',
         'geocodeNeedQuery' => 'Enter an address or name first (min 3 chars].',

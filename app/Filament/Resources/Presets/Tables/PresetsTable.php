@@ -14,7 +14,6 @@ use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Modules\CMS\Filament\Utils\HasTable as HasTableUtils;
 use Modules\CMS\Jobs\MigratePresetContentsJob;
 use Modules\CMS\Models\Content;
@@ -27,9 +26,6 @@ final class PresetsTable
 
     public static function configure(Table $table): Table
     {
-        /** @var Collection<int|string, true>|null $outdated_preset_ids */
-        $outdated_preset_ids = null;
-
         return self::configureTable(
             table: $table,
             columns: static function (Collection $columns): void {
@@ -43,19 +39,28 @@ final class PresetsTable
                 ]);
             },
             actions: static function (Collection $actions): void {
+                /** @var Collection<int|string, true>|null $outdated_preset_ids */
+                $outdated_preset_ids = null;
+
                 $actions->push(
                     Action::make('migrate')
                         ->label(__('cms.actions.migrateContents'))
                         ->modal(true)
                         ->modalDescription(static function (Preset $record): string {
-                            $contents = $record->contents()->count();
-
-                            return (string) __('cms.messages.confirmMigrateContents', ['count' => $contents]);
+                            return (string) __('cms.messages.confirmMigrateContents', ['count' => $record->countRelatedModelsToMigrate()]);
                         })
                         ->modalSubmitActionLabel(__('cms.actions.confirmMigrate'))
                         ->modalCancelActionLabel(__('cms.actions.noCancel'))
                         ->action(static function (Preset $record): void {
-                            MigratePresetContentsJob::dispatch((int) $record->getKey());
+                            $preset_id = (int) $record->getKey();
+
+                            if (MigratePresetContentsJob::isActiveFor($preset_id)) {
+                                Notification::make()->title(__('cms.messages.migrateContentsAlreadyRunning'))->warning()->send();
+
+                                return;
+                            }
+
+                            MigratePresetContentsJob::dispatch($preset_id);
 
                             Notification::make()->title(__('cms.messages.migrateContentsQueued'))->success()->send();
                         })
@@ -93,9 +98,10 @@ final class PresetsTable
             ->withTrashed()
             ->whereIn($table . '.preset_id', $preset_ids)
             ->whereExists(static function (QueryBuilder $query) use ($contents, $table): void {
-                $query->select(DB::raw('1'))
+                $query->selectRaw('1')
                     ->from($contents->getTable())
-                    ->whereColumn($contents->qualifyColumn('presettable_id'), $table . '.id');
+                    ->whereColumn($contents->qualifyColumn('presettable_id'), $table . '.id')
+                    ->whereNull($contents->getQualifiedDeletedAtColumn());
             })
             ->where($table . '.version', '<', static function (QueryBuilder $query) use ($table): void {
                 $query->from($table, 'active')
