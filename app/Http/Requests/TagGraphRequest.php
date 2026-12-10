@@ -21,7 +21,7 @@ final class TagGraphRequest extends FormRequest
     {
         return [
             'minCoOccurrence' => ['nullable', 'integer', 'min:1', 'max:1000'],
-            'maxNodes' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'maxNodes' => ['nullable', 'integer', 'min:1', 'max:200'],
         ];
     }
 

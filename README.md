@@ -95,7 +95,7 @@ The map and tag-graph surfaces (dashboard widgets and the facet alternative-sele
 
 **Map — generic CRUD select, no bespoke endpoint.** The locations map is served by the ordinary list endpoint (`POST app/crud/select/cms/locations`) with a `contents` count aggregate: a column `{ "name": "contents", "type": "count" }` yields a `contents_count` on each row (via Core's dotless main-model relation-count aggregate), and the place-derived `latitude`/`longitude` accessors give the coordinates. The viewport is a `between` filter on `place.latitude`/`place.longitude`; "used" locations are those with a non-zero `contents_count` (filtered client-side). The count honours the related entity's read ACL, so it never counts contents the viewer cannot see. This is why there is no `insights/map/*` route — the CRUD layer already does it.
 
-**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Modules\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`) caps the busiest tags. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
+**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Modules\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` behind a lock, so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
 
 ## Graph runtime benchmark
 
@@ -109,6 +109,8 @@ Environment variables:
 
 | Variable | Default | Purpose |
 | --- | ---: | --- |
+| `CMS_GRAPH_CACHE_TTL_SECONDS` | `600` | Lifetime of the cached tag graph (config `cms.graph.cache_ttl_seconds`); `0` disables the cache. |
+| `CMS_GRAPH_MAX_EDGES` | `2000` | Maximum edges returned by the tag graph (config `cms.graph.max_edges`). |
 | `CMS_GRAPH_BENCHMARK_ENABLED` | `false` | Enables the opt-in benchmark. |
 | `CMS_GRAPH_BENCHMARK_CONTENTS` | `250` | Number of content records generated. |
 | `CMS_GRAPH_BENCHMARK_TAGS` | `80` | Number of tags shared across contents. |
