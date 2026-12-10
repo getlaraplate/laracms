@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Modules\CMS\Enums\CMSTables;
 use Modules\CMS\Models\Tag;
+use Modules\Core\Models\Concerns\RecordsMembershipOnRoot;
 use Modules\Core\Models\Concerns\TouchesOwnerOnChange;
 use Override;
 
@@ -27,6 +28,7 @@ use Override;
  */
 final class Taggable extends MorphPivot
 {
+    use RecordsMembershipOnRoot;
     use TouchesOwnerOnChange;
 
     #[Override]

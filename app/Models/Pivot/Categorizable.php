@@ -7,6 +7,7 @@ namespace Modules\CMS\Models\Pivot;
 use Illuminate\Database\Eloquent\Model;
 use Modules\CMS\Enums\CMSTables;
 use Modules\CMS\Models\Content;
+use Modules\Core\Models\Concerns\RecordsMembershipOnRoot;
 use Modules\Core\Models\Concerns\TouchesOwnerOnChange;
 use Modules\Core\Overrides\Pivot;
 use Override;
@@ -19,6 +20,7 @@ use Override;
  */
 final class Categorizable extends Pivot
 {
+    use RecordsMembershipOnRoot;
     use TouchesOwnerOnChange;
 
     #[Override]
