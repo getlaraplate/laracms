@@ -687,8 +687,10 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
     }
 
     /**
-     * The taxonomy links are membership rows of the content's history (D31): no pivot column is authoritative, and the
-     * mutation paths are covered by the CMS tests, so the relations are complete (D57).
+     * The taxonomy links are membership rows of the content's history (D31): no pivot column is authoritative. Every link
+     * made through the relations writes a row; a raw query on a pivot table writes none, and that limit is documented in
+     * the module README and pinned by ContentMembershipRecordingTest. The relations are complete for writes through the
+     * model (D57).
      *
      * @return list<RelationDescriptor>
      */
