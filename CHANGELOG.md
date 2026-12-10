@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.53.1] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- *(cms)* Keep rate-limited geocode jobs alive with retryUntil and drop the dead limited-search path
+- *(cms)* Reset the indexed-in-this-save flag when a save ends
+- *(cms)* Re-index the content explicitly when an extender is created
+- *(cms)* Key the tag graph cache by locale and edge cap, fall back when the lock times out
+- *(cms)* Bound, chain and guard the preset content migration
+- *(cms)* Back off geocoding exceptions for five minutes and bound the tag reindex uniqueness lock
+
+### ⚡ Performance
+
+- *(cms)* Searchable relationship selects in comment and contributor forms
+- *(db)* Index the contents list by creation time
+- *(cms)* Sort the tag list through locale joins instead of a per-row subquery
+- *(cms)* Rate limit and time out geocoding, reuse loaded comment translation, fan tag reindex out into range jobs
+- *(cms)* Index the extended content once, after commit
+- *(cms)* Cache and bound the tag co-occurrence graph
+- *(cms)* Queue the preset content migration
+
+### 🧪 Testing
+
+- *(cms)* Tag list date filter after the shown slug sort
+
 ## [1.53.0] - 2026-12-09
 
 ### 🚀 Features
