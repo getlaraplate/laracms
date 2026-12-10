@@ -301,6 +301,16 @@ A module adds a type from its own service provider boot: `app(TagTypeRegistry::c
 
 `people` and `locations` tags are labels that classify content; they are not `Contributor` or `Location` records, which carry their own data and relations. `search` tags are search aids: the API returns them with their type, and a site that does not want to show them filters them out by type.
 
+### Versioned taxonomy of a content
+
+The taxonomy links of a content are part of its history (D31): `categories`, `tags`, `locations` and `contributors` are registered in `Content::versionedRelations()` as complete `reference` relations with membership only. No pivot column is authoritative: the state of a link is its presence, and the timestamps are metadata that a revert does not restore.
+
+A link made or removed through the relation methods (`attach`, `detach`, `sync`, `toggle`, `tags()`) is recorded by the four CMS pivots, which apply `RecordsMembershipOnRoot`: a `created` row on link, a `deleted` row on unlink, with `relation_path` = the relation and `subject_key` = the linked id, in the content's version set (D41, D42). A complete revert (`revertToRevision()` with `RevertMode::Complete`) restores the taxonomy of the target revision and removes the links added since. A baseline written after versioning is switched back on, or after a schema epoch change, includes the links (D22, D33, D45).
+
+`related()` is not versioned: it is an editorial association outside the guarantee (D24).
+
+**Known limit (D42).** A link written without the Eloquent relation methods writes no membership row: a raw query on a pivot table, a hand-written SQL statement, a bulk seeder that bypasses the models. No history can show such a link, so a complete revert over a content holding it reports success without restoring that link. Use the relation methods for every taxonomy write. A content linked before the four relations were declared is not affected by this limit: its revisions belong to an earlier schema epoch (the fingerprint includes the declared relations), and a revert to them is refused with `epoch-changed`.
+
 ### Provenance, references and AI-assistance disclosure
 
 Three separate answers to "where did this come from", none of which is a column on `cms_contents`.
