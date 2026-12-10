@@ -25,7 +25,8 @@ use Override;
  * @property \Carbon\CarbonImmutable $updated_at
  * @property \Carbon\CarbonImmutable|null $deleted_at
  * @property bool|null $is_deleted Whether the entity is deleted
- * @property int|null $is_live 1 on a live row, null on a deleted one, for unique keys over live rows
+ * @property int|null $is_live 1 on a live row, null on a deleted one, for unique keys over live rows (MySQL and MariaDB)
+ * @property int $live_key 0 on a live row, the row id on a deleted one, for unique keys over live rows (Db2)
  */
 final class TagTranslation extends Model implements IsPartOfParent, ITranslated
 {
