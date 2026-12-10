@@ -32,23 +32,26 @@ trait ExtendsContentTrait
     private ?Content $tempContent = null;
 
     /**
-     * Whether the content was already saved (and so indexed) by the extender save in progress. Reset by the
-     * `saved` hook, so the next save of the same instance starts clean.
+     * Whether the content was already saved (and so indexed) by the extender save in progress. Set through
+     * {@see self::markContentIndexedInThisSave()}, consumed by the `saved` hook and always cleared when `save()`
+     * ends, so an aborted save never leaves it behind.
      */
     private bool $contentIndexedInThisSave = false;
 
     /**
      * Cascade the extender's own lifecycle to its content (C9): soft/force delete and restore travel
      * to the content, guarded so the reverse handler does not re-fire (C10).
+     *
+     * The content's search document carries the extender's `searchableExtension()` fields, but the content is
+     * saved (and indexed) before its extender in `save()`, and an extender edit alone never touches the content.
+     * The `saved` hook therefore re-sends the content after every extender save, once and after commit, so its
+     * document never lags behind the extension. It is skipped only when this very save already indexed the content
+     * and left the extender's own columns untouched: a create always re-indexes (every column of the new row counts as changed), and so does a save that changes
+     * both the content and the extender's columns (accepted double index: the first one runs before the extender
+     * row is written).
      */
     public static function bootExtendsContentTrait(): void
     {
-        // The content's search document carries the extender's `searchableExtension()` fields, but
-        // the content is saved (and indexed) before its extender in `save()`, and an extender edit
-        // alone never touches the content. Re-send the content after every extender save so its
-        // document never lags behind the extension. It runs once, after commit; when the content was already
-        // indexed by this same save it is skipped, unless the extender's own columns changed too (the content was
-        // then indexed before they were written, so its document would lag).
         static::saved(static function (Model $model): void {
             $content = $model->getRelationValue('content');
             $alreadyIndexed = $model->contentIndexedInThisSave;
@@ -200,6 +203,27 @@ trait ExtendsContentTrait
     #[Override]
     public function save(array $options = []): bool
     {
+        try {
+            return $this->saveWithStagedContent($options);
+        } finally {
+            $this->contentIndexedInThisSave = false;
+        }
+    }
+
+    /**
+     * Record that the save in progress already saved, and so indexed, the content. For an extender that saves its
+     * content itself before its own row is written.
+     */
+    protected function markContentIndexedInThisSave(): void
+    {
+        $this->contentIndexedInThisSave = true;
+    }
+
+    /**
+     * @param  array<string, mixed>  $options
+     */
+    private function saveWithStagedContent(array $options): bool
+    {
         if (! $this->tempContent instanceof Content) {
             return parent::save($options);
         }
@@ -210,7 +234,7 @@ trait ExtendsContentTrait
             // extended_type is guarded; set it directly so it is written only through this path (C17).
             $content->extended_type = $this->contentAlias();
             $content->save();
-            $this->contentIndexedInThisSave = true;
+            $this->markContentIndexedInThisSave();
 
             $this->content_id = $content->id;
             $this->tempContent = null;
