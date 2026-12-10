@@ -103,6 +103,17 @@ it('records a tag attached to a content keyed by the tag id', function (): void 
         ->toBe(['created:' . $tag->getKey()]);
 });
 
+it('records a tag linked across locales as a tags membership row', function (): void {
+    $content = Content::factory()->create();
+    $tag = Tag::factory()->create();
+    $before = membership_rows_of($content, 'tags');
+
+    $content->tagsAcrossLocales()->attach($tag->getKey());
+
+    expect(array_slice(membership_rows_of($content, 'tags'), count($before)))
+        ->toBe(['created:' . $tag->getKey()]);
+});
+
 it('records a location detached from a content even when the location is soft deleted', function (): void {
     $content = Content::factory()->create();
     $location = Location::factory()->create();
