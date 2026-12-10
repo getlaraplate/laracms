@@ -104,3 +104,7 @@ it('queues the range jobs on the connection of the parent', function (): void {
 
     Queue::assertPushed(ReindexTaggedContentsRangeJob::class, static fn (ReindexTaggedContentsRangeJob $job): bool => $job->connection === 'database');
 });
+
+it('bounds the uniqueness lock of the parent job to an hour', function (): void {
+    expect(new ReindexTaggedContentsJob(1)->uniqueFor)->toBe(3600);
+});

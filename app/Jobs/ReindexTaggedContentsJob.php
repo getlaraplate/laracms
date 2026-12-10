@@ -21,6 +21,11 @@ use Modules\Core\Search\Jobs\CommonSearchJob;
  */
 final class ReindexTaggedContentsJob extends CommonSearchJob implements ShouldBeUniqueUntilProcessing
 {
+    /**
+     * Seconds the uniqueness lock lasts, so a lost worker cannot block the tag's reindex forever.
+     */
+    public int $uniqueFor = 3600;
+
     public function __construct(public readonly int $tagId)
     {
         parent::__construct();

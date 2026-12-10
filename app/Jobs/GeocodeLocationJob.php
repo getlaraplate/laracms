@@ -34,8 +34,6 @@ final class GeocodeLocationJob implements ShouldQueue
 
     public bool $deleteWhenMissingModels = true;
 
-    public int $tries = 3;
-
     /**
      * @var array<int, int>
      */
@@ -67,7 +65,7 @@ final class GeocodeLocationJob implements ShouldQueue
     public function middleware(): array
     {
         // Nominatim enforces a 1 request/second rate limit: a limited job is released, not run.
-        return [new RateLimited('nominatim'), new ThrottlesExceptions(1, 1)];
+        return [new RateLimited('nominatim'), (new ThrottlesExceptions(3, 300))->backoff(5)];
     }
 
     /**

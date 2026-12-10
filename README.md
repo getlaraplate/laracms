@@ -81,7 +81,7 @@ A content's `cover` (the first media of the `cover` collection) is an appended a
 
 ## Geocoding
 
-`GeocodeLocationJob` runs on the `geocoding` queue through the `nominatim` rate limiter (1 request per second across all workers). A job the limiter refuses is released, not failed: it keeps retrying until `CMS_GEOCODING_RETRY_UNTIL_MINUTES` (default `120`, config `services.geocoding.retry_until_minutes`) have passed, while real exceptions are capped at 3. Nominatim requests time out after 10 s (3 s to connect).
+`GeocodeLocationJob` runs on the `geocoding` queue through the `nominatim` rate limiter (1 request per second across all workers). A job the limiter refuses is released, not failed: it keeps retrying until `CMS_GEOCODING_RETRY_UNTIL_MINUTES` (default `120`, config `services.geocoding.retry_until_minutes`) have passed, while a job that throws is released for 5 minutes (`ThrottlesExceptions` with a 5 minute backoff) and retried inside the same window, so a Nominatim outage is not hammered every second. Nominatim requests time out after 10 s (3 s to connect).
 
 ## Graph provider
 

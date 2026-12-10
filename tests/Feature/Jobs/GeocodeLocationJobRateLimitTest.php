@@ -138,3 +138,23 @@ it('keeps a job that throws released until the retry window ends, then fails it'
     expect($this->failures)->toBe([MaxAttemptsExceededException::class])
         ->and(DB::table('jobs')->count())->toBe(0);
 });
+
+it('releases a job that throws with a backoff instead of retrying every second', function (): void {
+    $service = Mockery::mock(NominatimService::class);
+    $service->shouldReceive('search')->andThrow(new RuntimeException('Nominatim down'));
+    app()->instance(NominatimService::class, $service);
+
+    push_geocode_job();
+
+    foreach (range(1, 4) as $ignored) {
+        RateLimiter::clear(md5('nominatim'));
+        make_queued_jobs_available();
+        work_geocoding_queue();
+    }
+
+    $job = DB::table('jobs')->first();
+
+    expect($job)->not->toBeNull()
+        ->and($job->available_at)->toBeGreaterThanOrEqual(now()->addMinutes(5)->getTimestamp() - 2)
+        ->and($this->failures)->toBe([]);
+});
