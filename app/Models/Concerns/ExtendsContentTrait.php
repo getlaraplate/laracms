@@ -39,6 +39,12 @@ trait ExtendsContentTrait
     private bool $contentIndexedInThisSave = false;
 
     /**
+     * Whether the save in progress inserted the extender row. Set by the `created` hook, consumed by the `saved`
+     * hook and always cleared when `save()` ends.
+     */
+    private bool $createdInThisSave = false;
+
+    /**
      * Cascade the extender's own lifecycle to its content (C9): soft/force delete and restore travel
      * to the content, guarded so the reverse handler does not re-fire (C10).
      *
@@ -46,18 +52,25 @@ trait ExtendsContentTrait
      * saved (and indexed) before its extender in `save()`, and an extender edit alone never touches the content.
      * The `saved` hook therefore re-sends the content after every extender save, once and after commit, so its
      * document never lags behind the extension. It is skipped only when this very save already indexed the content
-     * and left the extender's own columns untouched: a create always re-indexes (every column of the new row counts as changed), and so does a save that changes
-     * both the content and the extender's columns (accepted double index: the first one runs before the extender
+     * and left the extender's own columns untouched. A create always re-indexes (a per-save marker set by the
+     * `created` hook, as `wasChanged()` is false on an insert), and so does a save that changes both the content
+     * and the extender's columns (accepted double index: the first one runs before the extender
      * row is written).
      */
     public static function bootExtendsContentTrait(): void
     {
+        static::created(static function (Model $model): void {
+            $model->createdInThisSave = true;
+        });
+
         static::saved(static function (Model $model): void {
             $content = $model->getRelationValue('content');
             $alreadyIndexed = $model->contentIndexedInThisSave;
+            $created = $model->createdInThisSave;
             $model->contentIndexedInThisSave = false;
+            $model->createdInThisSave = false;
 
-            if ($alreadyIndexed && ! $model->wasChanged()) {
+            if ($alreadyIndexed && ! $created && ! $model->wasChanged()) {
                 return;
             }
 
@@ -207,6 +220,7 @@ trait ExtendsContentTrait
             return $this->saveWithStagedContent($options);
         } finally {
             $this->contentIndexedInThisSave = false;
+            $this->createdInThisSave = false;
         }
     }
 
@@ -239,11 +253,10 @@ trait ExtendsContentTrait
             $this->content_id = $content->id;
             $this->tempContent = null;
 
-            $saved = parent::save($options);
-
+            // Linked before the row is written so the `saved` hook indexes this very content.
             $this->setRelation('content', $content);
 
-            return $saved;
+            return parent::save($options);
         });
     }
 }
