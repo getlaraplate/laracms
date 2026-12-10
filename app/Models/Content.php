@@ -44,6 +44,8 @@ use Modules\Core\Contracts\IValidatableModel;
 use Modules\Core\Contracts\ProvidesFacetLabelSources;
 use Modules\Core\Contracts\ProvidesSyncableRelations;
 use Modules\Core\Enums\CoreTables;
+use Modules\Core\Enums\RelationCoverage;
+use Modules\Core\Enums\RelationOwnership;
 use Modules\Core\Helpers\LocaleContext;
 use Modules\Core\Locking\Traits\HasLocks;
 use Modules\Core\Locking\Traits\HasOptimisticLocking;
@@ -51,6 +53,7 @@ use Modules\Core\Models\Concerns\HasApprovals;
 use Modules\Core\Models\Concerns\HasExtensions;
 use Modules\Core\Models\Concerns\HasTranslatedDynamicContents;
 use Modules\Core\Models\Concerns\HasValidity;
+use Modules\Core\Models\Concerns\HasVersionedRelations;
 use Modules\Core\Models\Concerns\SortableTrait;
 use Modules\Core\Models\RecordOrigin;
 use Modules\Core\Overrides\LocaleScope;
@@ -65,6 +68,7 @@ use Modules\Core\Search\Support\VectorProfileContext;
 use Modules\Core\Search\Traits\Searchable;
 use Modules\Core\Services\Crud\DTOs\FacetLabelSource;
 use Modules\Core\Support\EditorPlainText;
+use Modules\Core\Versioning\Data\RelationDescriptor;
 use Override;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\MediaLibrary\HasMedia;
@@ -116,6 +120,7 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
         HasTranslatedDynamicContents::casts as private translatedDynamicContentsCasts;
     }
     use HasValidity;
+    use HasVersionedRelations;
     use Searchable {
         Searchable::toSearchableArray as private toSearchableArrayTrait;
         Searchable::getSearchMapping as private getSearchMappingTrait;
@@ -679,6 +684,22 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
     protected static function newFactory(): ContentFactory
     {
         return ContentFactory::new();
+    }
+
+    /**
+     * The taxonomy links are membership rows of the content's history (D31): no pivot column is authoritative, and the
+     * mutation paths are covered by the CMS tests, so the relations are complete (D57).
+     *
+     * @return list<RelationDescriptor>
+     */
+    protected function versionedRelations(): array
+    {
+        return [
+            new RelationDescriptor('categories', RelationOwnership::Reference, RelationCoverage::Complete),
+            new RelationDescriptor('tags', RelationOwnership::Reference, RelationCoverage::Complete),
+            new RelationDescriptor('locations', RelationOwnership::Reference, RelationCoverage::Complete),
+            new RelationDescriptor('contributors', RelationOwnership::Reference, RelationCoverage::Complete),
+        ];
     }
 
     /**

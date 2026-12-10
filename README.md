@@ -48,6 +48,19 @@ CMS exposes the module-owned `cms:import` command while Core supplies its common
 
 See [docs/IMPORTS.md](docs/IMPORTS.md) for options, Naxos examples, dry-run guarantees, and extension rules.
 
+## Versioning
+
+The taxonomy links of a content are part of its history: `categories`, `tags`, `locations` and `contributors` are
+reference relations with membership only (D31). A link made or removed through the relation methods (`attach`,
+`detach`, `sync`, `toggle`, `tags()`) writes a membership row, so a complete revert restores the taxonomy of the
+revision it targets. `related()` is not versioned (D24).
+
+**Known limit (D42).** A link written without the Eloquent relation methods writes no membership row: a raw query on a
+pivot table (`DB::table(...)->insert()`, a hand-written SQL statement, a bulk seeder that bypasses the models). No
+history can show such a link, so a complete revert over it reports success without restoring that link. Use the
+relation methods for every taxonomy write. A content linked before the four relations were declared is not affected:
+its revisions belong to an earlier schema epoch, and a revert to them is refused with `epoch-changed`.
+
 ## Search indexing
 
 CMS content search indexes relation data for contributors, categories, tags, and locations. Public filters may use the schema-declared dot paths exposed by Core search, for example `tags.id`, `categories.slug`, or `locations.country`.
