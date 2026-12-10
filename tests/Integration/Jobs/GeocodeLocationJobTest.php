@@ -9,6 +9,7 @@ declare(strict_types=1);
  * which reports final classes as non-final so Mockery can replace methods.
  */
 
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Illuminate\Support\Facades\Log;
 use MatanYadaev\EloquentSpatial\Objects\Point;
@@ -63,15 +64,16 @@ it('has backoff property set to [30, 60, 120]', function (): void {
     expect($source)->toContain('[30, 60, 120]');
 });
 
-it('returns ThrottlesExceptions middleware', function (): void {
+it('returns the nominatim rate limiter and ThrottlesExceptions middleware', function (): void {
     $location = Mockery::mock(Location::class);
     $location->shouldReceive('onQueue')->andReturnSelf();
 
     $job = new GeocodeLocationJob($location);
     $middleware = $job->middleware();
 
-    expect($middleware)->toHaveCount(1);
-    expect($middleware[0])->toBeInstanceOf(ThrottlesExceptions::class);
+    expect($middleware)->toHaveCount(2);
+    expect($middleware[0])->toBeInstanceOf(RateLimited::class);
+    expect($middleware[1])->toBeInstanceOf(ThrottlesExceptions::class);
 });
 
 it('has a handle method that accepts NominatimService', function (): void {
@@ -129,7 +131,7 @@ it('updates location geolocation when service returns a valid result', function 
     $location->shouldReceive('save')->once();
 
     $service = Mockery::mock(NominatimService::class);
-    $service->shouldReceive('search')
+    $service->shouldReceive('searchOrFailWhenLimited')
         ->once()
         ->with('Via Roma 1', 'Milan', 'MI', 'Italy', 1)
         ->andReturn($resolved_location);
@@ -149,7 +151,7 @@ it('does not update location when service returns null', function (): void {
     $location->shouldNotReceive('save');
 
     $service = Mockery::mock(NominatimService::class);
-    $service->shouldReceive('search')->once()->andReturn(null);
+    $service->shouldReceive('searchOrFailWhenLimited')->once()->andReturn(null);
 
     $job = new GeocodeLocationJob($location);
     $job->handle($service);
@@ -166,7 +168,7 @@ it('does not update location when service returns an array', function (): void {
     $location->shouldNotReceive('save');
 
     $service = Mockery::mock(NominatimService::class);
-    $service->shouldReceive('search')->once()->andReturn([]);
+    $service->shouldReceive('searchOrFailWhenLimited')->once()->andReturn([]);
 
     $job = new GeocodeLocationJob($location);
     $job->handle($service);
@@ -188,7 +190,7 @@ it('does not update location when resolved location has no Point geolocation', f
     $location->shouldNotReceive('save');
 
     $service = Mockery::mock(NominatimService::class);
-    $service->shouldReceive('search')->once()->andReturn($resolved_location);
+    $service->shouldReceive('searchOrFailWhenLimited')->once()->andReturn($resolved_location);
 
     $job = new GeocodeLocationJob($location);
     $job->handle($service);

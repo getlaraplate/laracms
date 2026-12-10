@@ -8,11 +8,13 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use MatanYadaev\EloquentSpatial\Objects\Point;
 use Modules\CMS\Models\Location;
+use Modules\CMS\Services\Contracts\GeocodingRateLimitedException;
 use Modules\CMS\Services\NominatimService;
 use Throwable;
 
@@ -20,7 +22,8 @@ use Throwable;
  * Geocodes a Location model asynchronously using the Nominatim API.
  *
  * Dispatched to the `geocoding` queue whenever a Location's address fields change.
- * Uses ThrottlesExceptions middleware to respect Nominatim's 1 req/s rate limit.
+ * Goes through the `nominatim` rate limiter (1 request per second, shared by every worker) and keeps
+ * ThrottlesExceptions to back off after failures.
  */
 final class GeocodeLocationJob implements ShouldQueue
 {
@@ -44,12 +47,12 @@ final class GeocodeLocationJob implements ShouldQueue
     }
 
     /**
-     * @return array<int, ThrottlesExceptions>
+     * @return array<int, RateLimited|ThrottlesExceptions>
      */
     public function middleware(): array
     {
-        // Nominatim enforces a 1 request/second rate limit.
-        return [new ThrottlesExceptions(1, 1)];
+        // Nominatim enforces a 1 request/second rate limit: a limited job is released, not run.
+        return [new RateLimited('nominatim'), new ThrottlesExceptions(1, 1)];
     }
 
     /**
@@ -62,7 +65,13 @@ final class GeocodeLocationJob implements ShouldQueue
         $province = (string) ($this->location->province ?? '');
         $country = (string) ($this->location->country ?? '');
 
-        $result = $service->search($address, $city, $province, $country, 1);
+        try {
+            $result = $service->searchOrFailWhenLimited($address, $city, $province, $country, 1);
+        } catch (GeocodingRateLimitedException $exception) {
+            $this->release($exception->retryAfterSeconds);
+
+            return;
+        }
 
         if (! $result instanceof Location) {
             return;

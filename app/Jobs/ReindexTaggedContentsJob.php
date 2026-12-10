@@ -4,51 +4,50 @@ declare(strict_types=1);
 
 namespace Modules\CMS\Jobs;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
+use Illuminate\Support\Collection;
 use Modules\CMS\Models\Content;
-use Modules\CMS\Scopes\HidesExtendedContent;
 use Modules\Core\Authorization\RetrievedSelectGuard;
-use Modules\Core\Overrides\LocaleScope;
 use Modules\Core\Search\Jobs\CommonSearchJob;
 
 /**
  * Re-sends to the search engine every content carrying a tag, because the tag names are part of the content's
  * search document (`tag_names`) and a change of a tag translation never touches the content row.
  *
- * Runs on the search indexing queue. The contents are read in chunks by id, as Scout's `searchable()` on a query
- * reads them, and each chunk goes to the content's own indexing path (`queueMakeSearchable()`), so a tag carried
- * by many contents is never loaded at once.
+ * Runs on the search indexing queue, one at a time per tag: renaming a tag in several locales queues one job, not
+ * one per locale. It reads only the keys of the contents, one chunk at a time as bare rows, and fans them out into
+ * {@see ReindexTaggedContentsRangeJob}s sized as Scout's own `searchable()` chunk, so a tag carried by many
+ * contents is never loaded at once nor walked by a single job.
  */
-final class ReindexTaggedContentsJob extends CommonSearchJob
+final class ReindexTaggedContentsJob extends CommonSearchJob implements ShouldBeUniqueUntilProcessing
 {
     public function __construct(public readonly int $tagId)
     {
         parent::__construct();
     }
 
+    public function uniqueId(): string
+    {
+        return (string) $this->tagId;
+    }
+
     /**
-     * The contents are read past the locale and the extended-content scopes: the document of a content with no
-     * translation in the worker's locale, or of an extended content, carries the tag names as well. Trashed
-     * contents are not indexed and stay out. The read is a system read: the document is built from the content
-     * and its relations, none of which reaches a caller, and search results are filtered again when served.
+     * The keys are read as the range jobs read the contents, so the ranges cover exactly the tagged contents.
      */
     public function handle(): void
     {
         RetrievedSelectGuard::forSystemRead(function (): void {
-            Content::query()
-                ->withoutGlobalScope(LocaleScope::class)
-                ->withoutGlobalScope(HidesExtendedContent::class)
-                ->whereHas('tagsAcrossLocales', function (Builder $query): void {
-                    $query->whereKey($this->tagId);
-                })
-                ->chunkById($this->chunkSize(), static function (Collection $contents): void {
-                    $first = $contents->first();
+            $content = new Content();
+            $key = $content->qualifyColumn($content->getKeyName());
 
-                    if ($first instanceof Content) {
-                        $first->queueMakeSearchable($contents);
-                    }
-                });
+            ReindexTaggedContentsRangeJob::taggedContentsQuery($this->tagId)
+                ->toBase()
+                ->select($key)
+                ->chunkById($this->chunkSize(), function (Collection $rows): void {
+                    $keys = $rows->map(static fn (object $row): int => (int) $row->id);
+
+                    dispatch(new ReindexTaggedContentsRangeJob($this->tagId, (int) $keys->first(), (int) $keys->last()));
+                }, $key, 'id');
         });
     }
 

@@ -60,8 +60,6 @@ final class ContentResource extends Resource
                     'media',
                     'translation',
                     'translations',
-                    'categories',
-                    'contributors',
                 ]),
             );
     }
