@@ -32,6 +32,12 @@ trait ExtendsContentTrait
     private ?Content $tempContent = null;
 
     /**
+     * Whether the content was already saved (and so indexed) by the extender save in progress. Reset by the
+     * `saved` hook, so the next save of the same instance starts clean.
+     */
+    private bool $contentIndexedInThisSave = false;
+
+    /**
      * Cascade the extender's own lifecycle to its content (C9): soft/force delete and restore travel
      * to the content, guarded so the reverse handler does not re-fire (C10).
      */
@@ -40,12 +46,22 @@ trait ExtendsContentTrait
         // The content's search document carries the extender's `searchableExtension()` fields, but
         // the content is saved (and indexed) before its extender in `save()`, and an extender edit
         // alone never touches the content. Re-send the content after every extender save so its
-        // document never lags behind the extension.
+        // document never lags behind the extension. It runs once, after commit; when the content was already
+        // indexed by this same save it is skipped, unless the extender's own columns changed too (the content was
+        // then indexed before they were written, so its document would lag).
         static::saved(static function (Model $model): void {
             $content = $model->getRelationValue('content');
+            $alreadyIndexed = $model->contentIndexedInThisSave;
+            $model->contentIndexedInThisSave = false;
+
+            if ($alreadyIndexed && ! $model->wasChanged()) {
+                return;
+            }
 
             if ($content instanceof Content && ! $content->trashed()) {
-                $content->searchable();
+                $model->getConnection()->afterCommit(static function () use ($content): void {
+                    $content->searchable();
+                });
             }
         });
 
@@ -194,6 +210,7 @@ trait ExtendsContentTrait
             // extended_type is guarded; set it directly so it is written only through this path (C17).
             $content->extended_type = $this->contentAlias();
             $content->save();
+            $this->contentIndexedInThisSave = true;
 
             $this->content_id = $content->id;
             $this->tempContent = null;
