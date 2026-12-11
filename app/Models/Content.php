@@ -755,6 +755,16 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
     }
 
     /**
+     * The relations of a live or scheduled content are part of what readers see, and a reassignment changes no
+     * column to put in front of an approver: a writer who cannot approve is refused. A draft or expired content
+     * is written directly, as for its columns.
+     */
+    protected function requiresApprovalForRelationSync(): bool
+    {
+        return $this->isPublished() || $this->isScheduled();
+    }
+
+    /**
      * @param  array<string, mixed>  $modifications
      */
     protected function requiresApprovalWhen(array $modifications): bool
@@ -763,8 +773,10 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
             return false;
         }
 
-        // Unpublished (draft) and expired: write-through. Live + scheduled: protect.
-        if (! $this->isPublished() && ! $this->isScheduled()) {
+        // Unpublished (draft) and expired: write-through. Live + scheduled: protect. The state is the stored one as
+        // well as the new one: a writer who moves the dates of a live content into the past would otherwise leave
+        // the content looking expired to this very check, and take it down without anyone approving.
+        if (! $this->isPublished() && ! $this->isScheduled() && ! $this->wasPublishedOrScheduled()) {
             return false;
         }
 
@@ -823,6 +835,26 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
                 'zone' => $keyword_filter,
             ], indexTypes: [IndexType::Searchable, IndexType::Filterable]),
         ];
+    }
+
+    /**
+     * Whether the content, as stored before the pending changes, is live or scheduled: it has a start and has not
+     * ended. A record that does not exist yet has no stored state.
+     */
+    private function wasPublishedOrScheduled(): bool
+    {
+        if (! $this->exists) {
+            return false;
+        }
+
+        $from = $this->getOriginal(self::validFromKey());
+        $to = $this->getOriginal(self::validToKey());
+
+        if ($from === null) {
+            return false;
+        }
+
+        return $to === null || $this->asDateTime($to)->isFuture();
     }
 
     /**
