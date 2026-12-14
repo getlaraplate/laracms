@@ -602,7 +602,7 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
         $rules = parent::getRules();
         $fields = $this->getRulesTranslatedDynamicContents();
         $rules[Model::DEFAULT_RULE] = array_merge($rules[Model::DEFAULT_RULE], $fields);
-        $rules['create'] = array_merge($rules['create'], [
+        $rules['create'] = array_merge($rules['create'], self::validityRules(), [
             // 'title' => 'required|string|max:255', // Validated in translation
             // 'slug' => 'sometimes|nullable|string|max:255', // Validated in translation
             'entity_id' => 'required|exists:' . CoreTables::Entities->value . ',id',
@@ -614,7 +614,7 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
             'translations.*.components' => 'sometimes|array',
             'translations.*.ai_assistance' => 'sometimes|string|in:none,generated,translated,edited,summarized',
         ]);
-        $rules['update'] = array_merge($rules['update'], [
+        $rules['update'] = array_merge($rules['update'], self::validityRules(), [
             // 'title' => 'sometimes|required|string|max:255', // Validated in translation
             // 'slug' => 'sometimes|nullable|string|max:255', // Validated in translation
             'entity_id' => 'sometimes|required|exists:' . CoreTables::Entities->value . ',id',
@@ -752,16 +752,6 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
         }
 
         return $this->requiresApprovalForOperationTrait($operation);
-    }
-
-    /**
-     * The relations of a live or scheduled content are part of what readers see, and a reassignment changes no
-     * column to put in front of an approver: a writer who cannot approve is refused. A draft or expired content
-     * is written directly, as for its columns.
-     */
-    protected function requiresApprovalForRelationSync(): bool
-    {
-        return $this->isPublished() || $this->isScheduled();
     }
 
     /**
