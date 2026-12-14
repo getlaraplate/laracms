@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.54.0] - 2026-12-14
+
+### 🚀 Features
+
+- *(cms)* Record and declare the taxonomy links of a content in its history
+- *(cms)* Carry the validity dates of a content through the CRUD, behind publish
+- *(cms)* A relation sync of a live content waits for approval instead of answering 403
+
+### 🐛 Bug Fixes
+
+- *(cms)* Guard the relations of a live content and its unpublishing
+
+### 🚜 Refactor
+
+- *(cms)* Fold the contents list index into the create migration
+
+### 📚 Documentation
+
+- *(cms)* Document the versioning of the taxonomy and its raw-write limit
+- *(cms)* Document the versioned taxonomy and its raw-write limit in the module docs
+- *(cms)* Describe the translation, relation and publish write path of a content
+
+### 🧪 Testing
+
+- *(cms)* A complete revert over an earlier schema epoch is refused
+- *(cms)* The taxonomy links are part of a content baseline (D22, D33, D45)
+- *(cms)* Pin the membership of a tag linked across locales; name the raw-write limit
+- *(cms)* Pin the validity protection of a taxonomy
+- *(cms)* Pin the translation write path of a content
+
 ## [1.53.1] - 2026-12-10
 
 ### 🐛 Bug Fixes
