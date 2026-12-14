@@ -161,6 +161,8 @@ flowchart LR
 
 Translations are first-class for `Content` (`contents_translations`), `Tag` (`tags_translations`), and `Contributor` (`contributors_translations`). The `HasTranslations` trait on the model exposes translatable fields (`title`/`slug`/`components` for content, `name`/`slug` for tags) and merges them into `toArray()` so callers see the active-locale view. `HasTranslatedDynamicContents` adds dynamic component schema and rules per locale on top. The `Searchable` mapping emits `title`, `slug` and the components as objects keyed by each available locale (`LocaleContext::getAvailable()`), not as flat `title_{locale}` / `slug_{locale}` keys.
 
+Through the generic CRUD, `title`, `slug` and the other translatable fields are written with the `translations` payload (`{ locale, field: value }` items) of `insert` and `update`; they are staged and saved with the record, so a live `Content` captures them as a pending modification under the `translations` key and an approver applies them, and a translation-only change still raises `lock_version`. A relation sync (`relations`) of a live content is captured the same way under the `relations` key instead of answering `403`. Moving `valid_from` or `valid_to` through the CRUD needs the `publish` permission, and a `Category` that is live, scheduled or was live is protected from changes to its columns, to its dates and to its parent by the same approval rule as `Content`. See `Modules/Core/docs/CRUD_SYSTEM.md`.
+
 ```mermaid
 flowchart LR
   subgraph base [Base rows]
