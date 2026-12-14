@@ -11,6 +11,7 @@ use Modules\CMS\Models\Content;
 use Modules\CMS\Models\Tag;
 use Modules\CMS\Tests\TestCase;
 use Modules\Core\Locking\Locked;
+use Modules\Core\Models\Modification;
 use Modules\Core\Models\Permission;
 use Modules\Core\Models\Role;
 use Modules\Core\Support\PermissionName;
@@ -77,7 +78,7 @@ function relationsGuardCategoryIds(Content $content): array
     return $content->categories()->withoutGlobalScopes()->pluck('id')->sort()->values()->all();
 }
 
-it('refuses a relations-only update of a live content to a writer who cannot approve, and changes nothing', function (): void {
+it('captures a relations-only update of a live content from a writer who cannot approve, and changes nothing', function (): void {
     $content = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
     $category = Category::factory()->create();
 
@@ -88,8 +89,31 @@ it('refuses a relations-only update of a live content to a writer who cannot app
         'relations' => ['categories' => [$category->id]],
     ]);
 
-    $response->assertStatus(Response::HTTP_FORBIDDEN);
+    $response->assertStatus(Response::HTTP_ACCEPTED);
     expect(relationsGuardCategoryIds($content))->toBe([]);
+
+    $modification = Modification::query()->where('modifiable_id', $content->id)->latest('id')->firstOrFail();
+
+    expect($modification->modifications)->toHaveKey('relations')
+        ->and($modification->modifications['relations']['original'])->toBe(['categories' => []])
+        ->and($modification->modifications['relations']['modified'])->toBe(['categories' => [$category->id]]);
+});
+
+it('attaches the relations of a captured update when the modification is approved', function (): void {
+    $content = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
+    $category = Category::factory()->create();
+
+    relationsGuardAsHttpRequest();
+
+    $this->actingAs(relationsGuardEditor())->patchJson(relationsGuardUrl(), [
+        'id' => $content->id,
+        'relations' => ['categories' => [$category->id]],
+    ])->assertStatus(Response::HTTP_ACCEPTED);
+
+    $modification = Modification::query()->where('modifiable_id', $content->id)->latest('id')->firstOrFail();
+    $content->fresh()->applyModificationChanges($modification, true);
+
+    expect(relationsGuardCategoryIds($content))->toBe([$category->id]);
 });
 
 it('lets a writer who cannot approve reassign the relations of a draft', function (): void {

@@ -755,16 +755,6 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
     }
 
     /**
-     * The relations of a live or scheduled content are part of what readers see, and a reassignment changes no
-     * column to put in front of an approver: a writer who cannot approve is refused. A draft or expired content
-     * is written directly, as for its columns.
-     */
-    protected function requiresApprovalForRelationSync(): bool
-    {
-        return $this->isPublished() || $this->isScheduled();
-    }
-
-    /**
      * @param  array<string, mixed>  $modifications
      */
     protected function requiresApprovalWhen(array $modifications): bool
