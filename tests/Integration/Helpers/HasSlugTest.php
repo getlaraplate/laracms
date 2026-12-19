@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Concerns\HasSlug;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Concerns\HasSlug;
 
 uses(TestCase::class);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Import\Support\ImportIdMap;
 
 it('remembers and resolves external to local ids', function (): void {
     $map = new ImportIdMap();

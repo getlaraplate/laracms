@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Tests\TestCase;
 
 /*
  * The plan SQLite picks for the closure relations of the categories. The model table carries low-cardinality

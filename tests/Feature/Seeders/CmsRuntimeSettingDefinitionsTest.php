@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

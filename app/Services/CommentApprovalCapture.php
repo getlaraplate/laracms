@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
 use Illuminate\Support\Collection;
 use JsonException;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\ContentRating;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Modification;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\ContentRating;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Modification;
 
 final class CommentApprovalCapture
 {

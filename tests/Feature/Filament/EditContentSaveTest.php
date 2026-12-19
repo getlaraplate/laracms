@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\EditContent;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
-use Modules\CMS\Filament\Resources\Contents\Pages\EditContent;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Support\HttpContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 

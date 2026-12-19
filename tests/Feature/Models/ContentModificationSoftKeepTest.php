@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Models\Disapproval;
-use Modules\Core\Models\Modification;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Models\Disapproval;
+use Laraplate\Core\Models\Modification;
+use Laraplate\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -76,7 +76,7 @@ it('deletes a draft directly and sends the deletion of a live content for approv
     $draft->valid_from = null;
     $draft->save();
 
-    Modules\Core\Tests\Support\HttpContext::pretendHttpRequest();
+    Laraplate\Core\Tests\Support\HttpContext::pretendHttpRequest();
     $this->actingAs(User::factory()->create());
 
     expect($draft->delete())->toBeTrue()

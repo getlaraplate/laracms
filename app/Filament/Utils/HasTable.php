@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Utils;
+namespace Laraplate\CMS\Filament\Utils;
 
 use App\Models\User;
 use Filament\Actions\Action;
@@ -14,11 +14,11 @@ use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Preset;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Filament\Utils\HasTable as CoreHasTable;
-use Modules\Core\Models\Concerns\HasDynamicContents;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Filament\Utils\HasTable as CoreHasTable;
+use Laraplate\Core\Models\Concerns\HasDynamicContents;
 use ReflectionClass;
 
 trait HasTable

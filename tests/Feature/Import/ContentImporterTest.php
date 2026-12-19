@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Import\Enums\ImportSourceFormat;
-use Modules\Core\Import\Support\ImportRunner;
-use Modules\Core\Models\ImportSession;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Import\Enums\ImportSourceFormat;
+use Laraplate\Core\Import\Support\ImportRunner;
+use Laraplate\Core\Models\ImportSession;
 
 uses(TestCase::class, RefreshDatabase::class);
 

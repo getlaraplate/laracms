@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Actions\Contents;
+namespace Laraplate\CMS\Actions\Contents;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Modules\CMS\Models\Content;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\WhereClause;
-use Modules\Core\Http\Requests\ListRequest;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\WhereClause;
+use Laraplate\Core\Http\Requests\ListRequest;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 
 final class GetContentsByRelationAction

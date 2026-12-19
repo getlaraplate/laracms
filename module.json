@@ -19,7 +19,7 @@
     ],
     "priority": 10,
     "providers": [
-        "Modules\\CMS\\Providers\\CMSServiceProvider"
+        "Laraplate\\CMS\\Providers\\CMSServiceProvider"
     ],
     "files": [],
     "requires": [

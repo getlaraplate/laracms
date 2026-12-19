@@ -5,21 +5,21 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Modules\CMS\Import\Dto\ImportContentDto;
-use Modules\CMS\Import\Dto\ImportGraphDto;
-use Modules\CMS\Import\Dto\ImportRelatedContentDto;
-use Modules\CMS\Import\Dto\ImportTagDto;
-use Modules\CMS\Import\Pipeline\ImportPipeline;
-use Modules\CMS\Import\Support\ImportIdMap;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Field;
-use Modules\Core\Search\DeferredSearchIndexing;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Import\Dto\ImportRelatedContentDto;
+use Laraplate\CMS\Import\Dto\ImportTagDto;
+use Laraplate\CMS\Import\Pipeline\ImportPipeline;
+use Laraplate\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Search\DeferredSearchIndexing;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -98,7 +98,7 @@ it('rejects a mixed connection graph before writing', function (): void {
     DB::connection((string) config('database.default'))->listen($capture_default_write);
 
     expect(fn (): int => resolve(ImportPipeline::class)->import(buildImportGraphFromFixture(), $content))
-        ->toThrow(LogicException::class, 'Import model [Modules\CMS\Models\Entity] resolves connection [sqlite], expected root [Modules\CMS\Models\Content] connection [affinity].')
+        ->toThrow(LogicException::class, 'Import model [Laraplate\CMS\Models\Entity] resolves connection [sqlite], expected root [Laraplate\CMS\Models\Content] connection [affinity].')
         ->and(Content::query()->withoutGlobalScopes()->count())->toBe($content_count)
         ->and($affinity_writes)->toBe([])
         ->and($default_writes)->toBe([]);
@@ -207,7 +207,7 @@ it('revives a soft-deleted related record on re-import', function (string $model
 
     $pipeline->import($graph);
 
-    /** @var class-string<Modules\Core\Overrides\Model> $model */
+    /** @var class-string<Laraplate\Core\Overrides\Model> $model */
     $record = $model::query()->firstOrFail();
     $record->delete();
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Enums\AiAssistance;
+use Laraplate\CMS\Enums\AiAssistance;
 
 it('defines all ai assistance enum cases with expected values', function (): void {
     expect(AiAssistance::cases())->toHaveCount(5);

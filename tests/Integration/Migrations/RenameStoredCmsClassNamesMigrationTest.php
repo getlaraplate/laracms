@@ -7,8 +7,8 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Stubs\Database\StoredClassNamesFixture;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Stubs\Database\StoredClassNamesFixture;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -19,7 +19,7 @@ uses(TestCase::class, RefreshDatabase::class);
 
 function cms_stored_class_names_migration(): Migration
 {
-    return require base_path('Modules/CMS/database/migrations/2026_12_19_000000_rename_stored_cms_class_names.php');
+    return require base_path('Modules/CMS/database/migrations/2026_12_19_100000_rename_stored_cms_class_names.php');
 }
 
 beforeEach(function (): void {

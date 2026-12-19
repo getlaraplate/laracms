@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\PermissionName;
 use Symfony\Component\HttpFoundation\Response;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -89,7 +89,7 @@ function publishPermissionNewContent(bool $withDate): array
     $payload = [
         'entity_id' => $model->entity_id,
         'presettable_id' => $model->presettable_id,
-        'translations' => [['locale' => Modules\Core\Helpers\LocaleContext::getDefault(), 'title' => 'Jazz', 'slug' => 'jazz']],
+        'translations' => [['locale' => Laraplate\Core\Helpers\LocaleContext::getDefault(), 'title' => 'Jazz', 'slug' => 'jazz']],
     ];
 
     return $withDate ? $payload + ['valid_from' => now()->subDay()->toIso8601String()] : $payload;

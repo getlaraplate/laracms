@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Support\Facades\Log;
-use Modules\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**

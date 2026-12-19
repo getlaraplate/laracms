@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Models\Preset;
-use Modules\Core\Models\Preset as CorePreset;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Models\Preset as CorePreset;
 
 it('preset model has correct structure', function (): void {
     $reflection = new ReflectionClass(Preset::class);
@@ -19,12 +19,12 @@ it('preset model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(CorePreset::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasActivation::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasApprovals::class);
-    expect($traits)->toContain(Modules\Core\Cache\HasCache::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasVersions::class);
-    expect($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasActivation::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
+    expect($traits)->toContain(Laraplate\Core\Cache\HasCache::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasVersions::class);
+    expect($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
 });
 
 it('preset model has required methods', function (): void {

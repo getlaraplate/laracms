@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\CMS\Import\Support\SiblingImportersDiscovery;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Support\SiblingImportersDiscovery;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -27,7 +27,7 @@ it('discovers concrete BulkImporterInterface classes under src', function (): vo
 
 namespace Demo\Importers;
 
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
 
 final class ConcreteImporter implements BulkImporterInterface
 {
@@ -43,7 +43,7 @@ PHP);
 
 namespace Demo\Importers;
 
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
 
 abstract class AbstractImporter implements BulkImporterInterface
 {

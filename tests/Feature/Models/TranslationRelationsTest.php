@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
     $this->content = createMinimalTestContentForComments();
-    $this->user = Modules\Core\Models\User::factory()->create();
+    $this->user = Laraplate\Core\Models\User::factory()->create();
 });
 
 it('resolves the parent comment from a comment translation', function (): void {

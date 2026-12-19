@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\WhereClause;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\WhereClause;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
 
 /*
  * Characterization of the comment hierarchy on the adjacency-list engine, written before it is replaced.

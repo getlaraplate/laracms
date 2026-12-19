@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable as CmsPresettable;
-use Modules\CMS\Models\Preset;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable as CmsPresettable;
+use Laraplate\CMS\Models\Preset;
 use RuntimeException;
 
 /**

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Filament\Panel;
-use Modules\CMS\Filament\CMSPlugin;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Filament\CMSPlugin;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

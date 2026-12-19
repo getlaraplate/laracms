@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Import\Support\BulkImportRunner;
-use Modules\CMS\Import\Support\ContributorMatcher;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\LocationMatcher;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Models\Translations\ContributorTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\Core\Models\RecordOrigin;
+use Laraplate\CMS\Import\Support\BulkImportRunner;
+use Laraplate\CMS\Import\Support\ContributorMatcher;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\LocationMatcher;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Models\Translations\ContributorTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\Core\Models\RecordOrigin;
 
 uses(TestCase::class);
 

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Entities\Schemas;
+namespace Laraplate\CMS\Filament\Resources\Entities\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Modules\CMS\Casts\EntityType;
-use Modules\Core\Filament\Utils\HasForm;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\Core\Filament\Utils\HasForm;
 
 final class EntityForm
 {

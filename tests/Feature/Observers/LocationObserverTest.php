@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Laraplate\CMS\Jobs\GeocodeLocationJob;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Place;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Jobs\GeocodeLocationJob;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Place;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -25,7 +25,7 @@ it('has LocationObserver registered via ObservedBy attribute', function (): void
     $observer_classes = $attributes[0]->getArguments()[0];
     $observer_classes = is_array($observer_classes) ? $observer_classes : [$observer_classes];
 
-    expect($observer_classes)->toContain(Modules\CMS\Observers\LocationObserver::class);
+    expect($observer_classes)->toContain(Laraplate\CMS\Observers\LocationObserver::class);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

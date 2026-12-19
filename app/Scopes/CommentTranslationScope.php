@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Scopes;
+namespace Laraplate\CMS\Scopes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\Scope;
-use Modules\CMS\Models\Comment;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\Core\Helpers\LocaleContext;
 
 /**
  * List comments with at least one translation; eager-load resolved body for current locale or original.

@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Enums\CoreTables;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Enums\CoreTables;
 
 uses(TestCase::class, RefreshDatabase::class);
 

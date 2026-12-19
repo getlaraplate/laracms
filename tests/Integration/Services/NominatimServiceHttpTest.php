@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\NominatimService;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\NominatimService;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -250,7 +250,7 @@ it('does not cache a failed HTTP response and returns null', function (): void {
 
     // Verify nothing was written to cache for this key
     $params = ['query' => 'uncacheable-failure-query', 'city' => null, 'province' => null, 'country' => null, 'limit' => 1];
-    $cache_key = Modules\Core\Cache\CacheManager::key('geocoding', md5(serialize($params)));
+    $cache_key = Laraplate\Core\Cache\CacheManager::key('geocoding', md5(serialize($params)));
     expect(Cache::get($cache_key))->toBeNull();
 
     // Second call: API now succeeds — must hit the API again (not return cached null)

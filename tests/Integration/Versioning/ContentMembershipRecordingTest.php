@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Setting;
-use Modules\Core\Models\Version;
-use Modules\Core\Services\PerModelSettingResolver;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Version;
+use Laraplate\Core\Services\PerModelSettingResolver;
 
 uses(TestCase::class, RefreshDatabase::class);
 

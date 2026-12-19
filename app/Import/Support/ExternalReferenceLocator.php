@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
+use Laraplate\Core\Models\RecordOrigin;
 use LogicException;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\Core\Import\ValueObjects\ExternalRecordIdentity;
-use Modules\Core\Models\RecordOrigin;
 use Throwable;
 
 /**

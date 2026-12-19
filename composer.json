@@ -40,16 +40,16 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\CMS\\": "app/",
-      "Modules\\CMS\\Database\\Factories\\": "database/factories/",
-      "Modules\\CMS\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\CMS\\": "app/",
+      "Laraplate\\CMS\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\CMS\\Database\\Seeders\\": "database/seeders/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\CMS\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\CMS\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\CMS\\Tests\\Stubs\\": "tests/Stubs"
+      "Laraplate\\CMS\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\CMS\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\CMS\\Tests\\Stubs\\": "tests/Stubs"
     },
     "classmap": [
       "tests/TestCase.php"

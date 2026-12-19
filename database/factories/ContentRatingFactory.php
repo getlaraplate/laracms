@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentRating;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentRating;
+use Laraplate\Core\Models\User;
 
 /**
  * @extends Factory<ContentRating>

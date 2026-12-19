@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Entities\Pages;
+namespace Laraplate\CMS\Filament\Resources\Entities\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use Modules\CMS\Filament\Resources\Entities\EntityResource;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\HasRecordLease;
+use Laraplate\CMS\Filament\Resources\Entities\EntityResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\HasRecordLease;
 use Override;
 
 final class EditEntity extends EditRecord

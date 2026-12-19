@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Http\Controllers;
+namespace Laraplate\CMS\Http\Controllers;
 
 use Illuminate\Support\Facades\Validator;
-use Modules\CMS\Actions\Contents\GetContentsByRelationAction;
-use Modules\Core\Http\Controllers\Controller;
-use Modules\Core\Http\Controllers\CrudController;
-use Modules\Core\Http\Requests\ListRequest;
+use Laraplate\CMS\Actions\Contents\GetContentsByRelationAction;
+use Laraplate\Core\Http\Controllers\Controller;
+use Laraplate\Core\Http\Controllers\CrudController;
+use Laraplate\Core\Http\Requests\ListRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 final class ContentsController extends Controller

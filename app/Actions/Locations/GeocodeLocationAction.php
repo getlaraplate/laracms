@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Actions\Locations;
+namespace Laraplate\CMS\Actions\Locations;
 
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Contracts\Geocoding\GeocodingResult;
+use Laraplate\Core\Contracts\Geocoding\IGeocodingService;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\Core\Contracts\Geocoding\GeocodingResult;
-use Modules\Core\Contracts\Geocoding\IGeocodingService;
 
 final readonly class GeocodeLocationAction
 {

@@ -3,18 +3,18 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Scopes\CommentTranslationScope;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Modification;
-use Modules\Core\Models\User;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Scopes\CommentTranslationScope;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Modification;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 beforeEach(function (): void {
     setupCMSEntities();

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Analytics;
+namespace Laraplate\CMS\Analytics;
 
 use Elastic\Elasticsearch\Client;
 use Elastic\Elasticsearch\Response\Elasticsearch as ElasticsearchResponse;

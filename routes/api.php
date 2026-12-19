@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-use Modules\CMS\Http\Controllers\ContentsController;
+use Laraplate\CMS\Http\Controllers\ContentsController;
 
 /*
  *--------------------------------------------------------------------------

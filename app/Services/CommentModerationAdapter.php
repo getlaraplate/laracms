@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
-use Modules\CMS\Ai\Prompts\CommentModerationPrompt;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\Core\Contracts\ModerationAdapter;
-use Modules\Core\Data\ModerationInput;
-use Modules\Core\Data\ModerationRequest;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Modification;
+use Laraplate\CMS\Ai\Prompts\CommentModerationPrompt;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\Core\Contracts\ModerationAdapter;
+use Laraplate\Core\Data\ModerationInput;
+use Laraplate\Core\Data\ModerationRequest;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Modification;
 
 final readonly class CommentModerationAdapter implements ModerationAdapter
 {

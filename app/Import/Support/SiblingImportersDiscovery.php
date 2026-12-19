@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\Core\Import\Contracts\ImportPluginDiscoveryInterface;
-use Modules\Core\Import\Support\FilesystemImportPluginDiscovery;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\Core\Import\Contracts\ImportPluginDiscoveryInterface;
+use Laraplate\Core\Import\Support\FilesystemImportPluginDiscovery;
 
 /**
  * Locates a sibling laraplate-importers project and discovers concrete

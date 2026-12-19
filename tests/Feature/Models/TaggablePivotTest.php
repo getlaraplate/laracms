@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Pivot\Taggable;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Pivot\Taggable;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

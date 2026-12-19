@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contributors;
+namespace Laraplate\CMS\Filament\Resources\Contributors;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,13 +13,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
-use Modules\CMS\Filament\Resources\Contributors\Pages\EditContributor;
-use Modules\CMS\Filament\Resources\Contributors\Pages\ListContributors;
-use Modules\CMS\Filament\Resources\Contributors\Schemas\ContributorForm;
-use Modules\CMS\Filament\Resources\Contributors\Tables\ContributorsTable;
-use Modules\CMS\Models\Contributor;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\EditContributor;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\ListContributors;
+use Laraplate\CMS\Filament\Resources\Contributors\Schemas\ContributorForm;
+use Laraplate\CMS\Filament\Resources\Contributors\Tables\ContributorsTable;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

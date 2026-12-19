@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests\Stubs\ContentExtension;
+namespace Laraplate\CMS\Tests\Stubs\ContentExtension;
 
-use Modules\CMS\Contracts\ExtendsContent;
-use Modules\CMS\Models\Concerns\ExtendsContentTrait;
-use Modules\Core\Search\Schema\FieldType;
+use Laraplate\CMS\Contracts\ExtendsContent;
+use Laraplate\CMS\Models\Concerns\ExtendsContentTrait;
+use Laraplate\Core\Search\Schema\FieldType;
 use Override;
 
 /**

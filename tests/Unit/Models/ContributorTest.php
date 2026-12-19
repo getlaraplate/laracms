@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Contributor;
 
 it('contributor model has correct structure', function (): void {
     $reflection = new ReflectionClass(Contributor::class);
@@ -19,11 +19,11 @@ it('contributor model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Contributor::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasTags::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasMultimedia::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasVersions::class);
-    expect($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasVersions::class);
+    expect($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
 });
 
 it('contributor model has required methods', function (): void {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Dto;
+namespace Laraplate\CMS\Import\Dto;
 
 /**
  * Minimal location payload imported as data only (no geocoding / core_places resolution).

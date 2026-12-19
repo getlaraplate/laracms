@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Observers;
+namespace Laraplate\CMS\Observers;
 
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentReference;
-use Modules\Core\Authorization\RetrievedSelectGuard;
-use Modules\Core\Overrides\LocaleScope;
-use Modules\Core\Search\Extensions\HidesExtendedRows;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\Core\Authorization\RetrievedSelectGuard;
+use Laraplate\Core\Overrides\LocaleScope;
+use Laraplate\Core\Search\Extensions\HidesExtendedRows;
 
 /**
  * Re-sends a content to the search engine when one of its references is added, changed or removed, because

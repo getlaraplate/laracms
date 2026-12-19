@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Modules\CMS\Import\Dto\ImportLocationDto;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Upserters\LocationUpserter;
-use Modules\CMS\Jobs\GeocodeLocationJob;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\RecordOrigin;
+use Laraplate\CMS\Import\Dto\ImportLocationDto;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Upserters\LocationUpserter;
+use Laraplate\CMS\Jobs\GeocodeLocationJob;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\RecordOrigin;
 
 uses(TestCase::class, RefreshDatabase::class);
 

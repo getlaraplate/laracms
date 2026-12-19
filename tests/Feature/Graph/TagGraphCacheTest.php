@@ -6,12 +6,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Services\Graph\TagCoOccurrenceService;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Cache\CacheManager;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Services\Graph\TagCoOccurrenceService;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Cache\CacheManager;
 
 uses(TestCase::class, RefreshDatabase::class);
 

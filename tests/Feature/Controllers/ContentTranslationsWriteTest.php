@@ -5,14 +5,14 @@ declare(strict_types=1);
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\App;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Modification;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Modification;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\PermissionName;
 use Symfony\Component\HttpFoundation\Response;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -158,11 +158,11 @@ it('refuses a translation in a locale the application does not have', function (
 
 it('stores the translations and the relations sent with the creation of a content', function (): void {
     $source = Content::factory()->create();
-    $category = Modules\CMS\Models\Category::factory()->create();
+    $category = Laraplate\CMS\Models\Category::factory()->create();
 
     $role = Role::factory()->create(['name' => 'translations_write_insert', 'guard_name' => 'web']);
 
-    foreach ([[Content::class, 'select'], [Content::class, 'insert'], [Modules\CMS\Models\Category::class, 'select']] as [$class, $operation]) {
+    foreach ([[Content::class, 'select'], [Content::class, 'insert'], [Laraplate\CMS\Models\Category::class, 'select']] as [$class, $operation]) {
         $role->givePermissionTo(Permission::query()->firstOrCreate(['name' => PermissionName::forClass($class, $operation), 'guard_name' => 'web']));
     }
 

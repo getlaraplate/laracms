@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services\Contracts;
+namespace Laraplate\CMS\Services\Contracts;
 
 trait GeocodingServiceSingleton
 {

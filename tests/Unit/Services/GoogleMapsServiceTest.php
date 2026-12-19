@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Do not assert ReflectionClass::isFinal(): tests/Pest.php enables DG\BypassFinals,
  * which reports final classes as non-final so Mockery can replace methods.
  */
-use Modules\Core\Services\Geocoding\GoogleMapsService;
+use Laraplate\Core\Services\Geocoding\GoogleMapsService;
 
 it('has proper class structure', function (): void {
     $reflection = new ReflectionClass(GoogleMapsService::class);

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Templates\Pages;
+namespace Laraplate\CMS\Filament\Resources\Templates\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use Modules\CMS\Filament\Resources\Templates\TemplateResource;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\CMS\Filament\Resources\Templates\TemplateResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Override;
 
 final class EditTemplate extends EditRecord

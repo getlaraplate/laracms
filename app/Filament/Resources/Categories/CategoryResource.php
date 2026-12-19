@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Categories;
+namespace Laraplate\CMS\Filament\Resources\Categories;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,13 +13,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Filament\Resources\Categories\Pages\CreateCategory;
-use Modules\CMS\Filament\Resources\Categories\Pages\EditCategory;
-use Modules\CMS\Filament\Resources\Categories\Pages\ListCategories;
-use Modules\CMS\Filament\Resources\Categories\Schemas\CategoryForm;
-use Modules\CMS\Filament\Resources\Categories\Tables\CategoriesTable;
-use Modules\CMS\Models\Category;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\CreateCategory;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\EditCategory;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\ListCategories;
+use Laraplate\CMS\Filament\Resources\Categories\Schemas\CategoryForm;
+use Laraplate\CMS\Filament\Resources\Categories\Tables\CategoriesTable;
+use Laraplate\CMS\Models\Category;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

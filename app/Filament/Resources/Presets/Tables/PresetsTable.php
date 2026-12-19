@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Presets\Tables;
+namespace Laraplate\CMS\Filament\Resources\Presets\Tables;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -14,11 +14,11 @@ use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
-use Modules\CMS\Filament\Utils\HasTable as HasTableUtils;
-use Modules\CMS\Jobs\MigratePresetContentsJob;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
+use Laraplate\CMS\Filament\Utils\HasTable as HasTableUtils;
+use Laraplate\CMS\Jobs\MigratePresetContentsJob;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
 
 final class PresetsTable
 {

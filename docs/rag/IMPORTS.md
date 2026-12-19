@@ -3,8 +3,8 @@
 ## Command ownership
 
 - Runnable command: `cms:import`.
-- Common parent: `Modules\Core\Console\AbstractImportCommand`.
-- CMS marker: `Modules\CMS\Import\Contracts\BulkImporterInterface`.
+- Common parent: `Laraplate\Core\Console\AbstractImportCommand`.
+- CMS marker: `Laraplate\CMS\Import\Contracts\BulkImporterInterface`.
 - CMS resolver: `CmsBulkImporterResolver`.
 - External discovery adapter: `SiblingImportersDiscovery`.
 - Core intentionally exposes no `core:import` command.
@@ -38,7 +38,7 @@ An importer supplies `preferredEntityName` when the destination project told it 
 Every upserted record gets a row in `core_record_origins`, written through `ExternalReferenceLocator::register()`. Identity is the pair source key plus external id, which is what makes a repeated import update instead of duplicate. Only that row identifies an imported content: a slug shaped like `import-{source}-{id}` no longer does. Alongside it the row carries four descriptive fields, all optional and all supplied by the importer through the DTO:
 
 - `source_label` and `url`, from `originLabel` and `originUrl`. Every import DTO declares them: contents, categories, tags, contributors and locations.
-- `fingerprint`, a SHA-256 over the mapped payload, computed by `Modules\Core\Import\Support\ImportFingerprint` from the DTO itself. Key order never affects it, so only a changed value changes the hash.
+- `fingerprint`, a SHA-256 over the mapped payload, computed by `Laraplate\Core\Import\Support\ImportFingerprint` from the DTO itself. Key order never affects it, so only a changed value changes the hash.
 - `source_updated_at`, taken from the DTO's `updatedAt`, which is the source system's own modification timestamp. A string the source sends that cannot be parsed leaves the column empty rather than failing the row.
 
 An importer that has no url for a taxonomy leaves `originUrl` null; the origin row is still written and the record stays identifiable.

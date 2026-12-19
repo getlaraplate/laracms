@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Arr;
+use Laraplate\CMS\Contracts\Taggable;
+use Laraplate\CMS\Database\Factories\LocationFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Helpers\HasTags;
+use Laraplate\CMS\Models\Pivot\Locatable;
+use Laraplate\CMS\Observers\LocationObserver;
+use Laraplate\Core\Contracts\ISearchableModel;
+use Laraplate\Core\Models\Concerns\HasPlace;
+use Laraplate\Core\Models\Concerns\HasSlug;
+use Laraplate\Core\Models\Place;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\Core\Search\Schema\FieldDefinition;
+use Laraplate\Core\Search\Schema\FieldType;
+use Laraplate\Core\Search\Schema\IndexType;
+use Laraplate\Core\Search\Traits\Searchable;
 use MatanYadaev\EloquentSpatial\Objects\Point;
 use MatanYadaev\EloquentSpatial\Traits\HasSpatial;
-use Modules\CMS\Contracts\Taggable;
-use Modules\CMS\Database\Factories\LocationFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Helpers\HasTags;
-use Modules\CMS\Models\Pivot\Locatable;
-use Modules\CMS\Observers\LocationObserver;
-use Modules\Core\Contracts\ISearchableModel;
-use Modules\Core\Models\Concerns\HasPlace;
-use Modules\Core\Models\Concerns\HasSlug;
-use Modules\Core\Models\Place;
-use Modules\Core\Overrides\Model;
-use Modules\Core\Search\Schema\FieldDefinition;
-use Modules\Core\Search\Schema\FieldType;
-use Modules\Core\Search\Schema\IndexType;
-use Modules\Core\Search\Traits\Searchable;
 use Override;
 
 /**

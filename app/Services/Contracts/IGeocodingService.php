@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services\Contracts;
+namespace Laraplate\CMS\Services\Contracts;
 
-use Modules\CMS\Models\Location;
+use Laraplate\CMS\Models\Location;
 
 /**
  * Contract for CMS geocoding integrations (Nominatim-backed services, etc.).

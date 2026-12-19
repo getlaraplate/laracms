@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Widgets;
+namespace Laraplate\CMS\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\Core\Models\Modification;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Models\Modification;
 use Override;
 
 /**

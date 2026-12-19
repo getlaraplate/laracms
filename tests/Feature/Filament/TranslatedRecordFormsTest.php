@@ -5,23 +5,23 @@ declare(strict_types=1);
 use Filament\Actions\DeleteAction;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Categories\CategoryResource;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\CreateCategory;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\EditCategory;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\EditContent;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\EditContributor;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\EditTag;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
-use Modules\CMS\Filament\Resources\Categories\CategoryResource;
-use Modules\CMS\Filament\Resources\Categories\Pages\CreateCategory;
-use Modules\CMS\Filament\Resources\Categories\Pages\EditCategory;
-use Modules\CMS\Filament\Resources\Contents\Pages\EditContent;
-use Modules\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
-use Modules\CMS\Filament\Resources\Contributors\Pages\EditContributor;
-use Modules\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Modules\CMS\Filament\Resources\Tags\Pages\EditTag;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Tests\Support\HttpContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -203,11 +203,11 @@ it('opens a record in the backoffice without a translation in the content langua
     $tag->setTranslation('it', ['name' => 'Solo italiano', 'slug' => 'solo-italiano']);
     $tag->translations()->where('locale', '!=', 'it')->forceDelete();
     // The factory leaves half of its users unverified, and the panel sends those to verify their email.
-    $actor = Modules\Core\Models\User::factory()->create(['lang' => 'de', 'email_verified_at' => now()]);
-    $actor->assignRole(Modules\Core\Models\Role::findOrCreate(config('permission.roles.superadmin'), 'web'));
+    $actor = Laraplate\Core\Models\User::factory()->create(['lang' => 'de', 'email_verified_at' => now()]);
+    $actor->assignRole(Laraplate\Core\Models\Role::findOrCreate(config('permission.roles.superadmin'), 'web'));
 
     $this->actingAs($actor, 'admin')
-        ->get(Modules\CMS\Filament\Resources\Tags\TagResource::getUrl('edit', ['record' => $tag]))
+        ->get(Laraplate\CMS\Filament\Resources\Tags\TagResource::getUrl('edit', ['record' => $tag]))
         ->assertOk()
         ->assertSee(__('app.form.translationLocale', ['locale' => 'en'], 'de'));
 });

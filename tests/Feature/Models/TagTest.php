@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -392,7 +392,7 @@ it('saves a translated field into a translation that was removed', function (): 
     $tag->setTranslation('de', ['name' => 'Alt', 'slug' => 'alt']);
     $tag->translations()->where('locale', 'de')->delete();
 
-    Modules\Core\Helpers\LocaleContext::set('de');
+    Laraplate\Core\Helpers\LocaleContext::set('de');
     $tag->name = 'Neu';
     $tag->slug = 'neu';
     $tag->save();
@@ -433,7 +433,7 @@ it('matches the tags of a model by type whatever way the type is spelled', funct
 });
 
 it('refuses a second live translation with the same slug in a locale', function (): void {
-    $locale = Modules\Core\Helpers\LocaleContext::getDefault();
+    $locale = Laraplate\Core\Helpers\LocaleContext::getDefault();
     Tag::factory()->create()->setTranslation($locale, ['name' => 'Jazz', 'slug' => 'jazz']);
 
     expect(fn () => Tag::factory()->create()->setTranslation($locale, ['name' => 'Jazz', 'slug' => 'jazz']))
@@ -442,7 +442,7 @@ it('refuses a second live translation with the same slug in a locale', function 
 
 it('lets two locales share a slug on different tags', function (): void {
     $default_tag = Tag::factory()->create();
-    $default_tag->setTranslation(Modules\Core\Helpers\LocaleContext::getDefault(), ['name' => 'Jazz', 'slug' => 'jazz']);
+    $default_tag->setTranslation(Laraplate\Core\Helpers\LocaleContext::getDefault(), ['name' => 'Jazz', 'slug' => 'jazz']);
     $german_tag = Tag::factory()->create();
     $german_tag->setTranslation('de', ['name' => 'Jazz', 'slug' => 'jazz']);
 
@@ -489,7 +489,7 @@ it('finds from string of any type when no type is given', function (): void {
 });
 
 it('rejects through the model rules a translation slug already taken in its locale', function (): void {
-    $locale = Modules\Core\Helpers\LocaleContext::getDefault();
+    $locale = Laraplate\Core\Helpers\LocaleContext::getDefault();
     Tag::findOrCreateFromString('Jazz');
 
     $validator = Illuminate\Support\Facades\Validator::make(
@@ -501,7 +501,7 @@ it('rejects through the model rules a translation slug already taken in its loca
 });
 
 it('rejects through the model rules a name whose slug is already taken, when no slug is given', function (): void {
-    $locale = Modules\Core\Helpers\LocaleContext::getDefault();
+    $locale = Laraplate\Core\Helpers\LocaleContext::getDefault();
     Tag::findOrCreateFromString('Jazz');
 
     $validator = Illuminate\Support\Facades\Validator::make(
@@ -513,7 +513,7 @@ it('rejects through the model rules a name whose slug is already taken, when no 
 });
 
 it('accepts through the model rules the slug of the tag being updated', function (): void {
-    $locale = Modules\Core\Helpers\LocaleContext::getDefault();
+    $locale = Laraplate\Core\Helpers\LocaleContext::getDefault();
     $tag = Tag::findOrCreateFromString('Jazz');
 
     $validator = Illuminate\Support\Facades\Validator::make(

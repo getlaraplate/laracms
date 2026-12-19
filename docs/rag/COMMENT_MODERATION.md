@@ -49,7 +49,7 @@ comment is created with its text and author and becomes visible.
 
 **Path:** `Modules/CMS/app/Services/CommentModerationAdapter.php`
 
-Implements `Modules\Core\Contracts\ModerationAdapter`:
+Implements `Laraplate\Core\Contracts\ModerationAdapter`:
 
 - `supports()`: `modifiable_type === Comment::class`
 - `build()`: loads article context from `content_id`; when `parent_id` is in the modification diff, loads the parent comment body for thread context; returns `ModerationRequest` with CMS-owned prompts (`CommentModerationPrompt`)

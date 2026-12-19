@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Import\Dto\ImportCategoryDto;
-use Modules\CMS\Import\Support\CategoryHierarchySorter;
-use Modules\CMS\Import\Support\ImportEntityNames;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Support\CategoryHierarchySorter;
+use Laraplate\CMS\Import\Support\ImportEntityNames;
 
 it('orders parent categories before children when both are in the graph', function (): void {
     $parent = new ImportCategoryDto(

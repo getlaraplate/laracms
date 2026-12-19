@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\ContentRating;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Models\Translations\ContributorTranslation;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Setting;
-use Modules\Core\Models\Translations\TaxonomyTranslation;
-use Modules\Core\Models\Version;
-use Modules\Core\Seeding\ModelCapabilityScanner;
-use Modules\Core\Services\ForcedVersionStrategySettings;
-use Modules\Core\Services\PerModelSettingResolver;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\ContentRating;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Models\Translations\ContributorTranslation;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Translations\TaxonomyTranslation;
+use Laraplate\Core\Models\Version;
+use Laraplate\Core\Seeding\ModelCapabilityScanner;
+use Laraplate\Core\Services\ForcedVersionStrategySettings;
+use Laraplate\Core\Services\PerModelSettingResolver;
 
 uses(TestCase::class, RefreshDatabase::class);
 

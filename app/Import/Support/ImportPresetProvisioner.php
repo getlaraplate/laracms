@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Import\Dto\ImportGraphDto;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable as CmsPresettable;
-use Modules\CMS\Models\Preset;
-use Modules\Core\Casts\FieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Services\PresetVersioningService;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable as CmsPresettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Casts\FieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Services\PresetVersioningService;
 use RuntimeException;
 
 final class ImportPresetProvisioner

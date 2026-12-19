@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Presets;
+namespace Laraplate\CMS\Filament\Resources\Presets;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,15 +13,15 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Resources\Presets\Pages\CreatePreset;
-use Modules\CMS\Filament\Resources\Presets\Pages\EditPreset;
-use Modules\CMS\Filament\Resources\Presets\Pages\ListPresets;
-use Modules\CMS\Filament\Resources\Presets\Schemas\PresetForm;
-use Modules\CMS\Filament\Resources\Presets\Tables\PresetsTable;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Preset;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Resources\Presets\Pages\CreatePreset;
+use Laraplate\CMS\Filament\Resources\Presets\Pages\EditPreset;
+use Laraplate\CMS\Filament\Resources\Presets\Pages\ListPresets;
+use Laraplate\CMS\Filament\Resources\Presets\Schemas\PresetForm;
+use Laraplate\CMS\Filament\Resources\Presets\Tables\PresetsTable;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

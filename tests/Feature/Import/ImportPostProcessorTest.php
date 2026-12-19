@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Import\Support\ImportPostProcessor;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Import\Support\ImportPostProcessor;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Http\Requests;
+namespace Laraplate\CMS\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

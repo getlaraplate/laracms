@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests\Feature\Import\Stubs;
+namespace Laraplate\CMS\Tests\Feature\Import\Stubs;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\CMS\Import\Contracts\ModelBoundBulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\ModelBoundBulkImporterInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**

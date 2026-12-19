@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\FieldType as CoreFieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Core\Services\PresetVersioningService;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\FieldType as CoreFieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Core\Services\PresetVersioningService;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -219,12 +219,12 @@ it('has multimedia trait', function (): void {
 });
 
 it('has dynamic contents trait', function (): void {
-    expect(class_uses_recursive($this->content))->toContain(Modules\Core\Models\Concerns\HasDynamicContents::class);
+    expect(class_uses_recursive($this->content))->toContain(Laraplate\Core\Models\Concerns\HasDynamicContents::class);
     expect(method_exists($this->content, 'getDynamicFields'))->toBeTrue();
 });
 
 it('has approvals trait', function (): void {
-    expect(class_uses_recursive($this->content))->toContain(Modules\Core\Models\Concerns\HasApprovals::class);
+    expect(class_uses_recursive($this->content))->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
 });
 
 it('has related contents relationship', function (): void {
@@ -250,7 +250,7 @@ it('has soft deletes trait', function (): void {
 });
 
 it('has sortable trait', function (): void {
-    expect(class_uses_recursive($this->content))->toContain(Modules\Core\Models\Concerns\SortableTrait::class);
+    expect(class_uses_recursive($this->content))->toContain(Laraplate\Core\Models\Concerns\SortableTrait::class);
     expect(method_exists($this->content, 'determineOrderColumnName'))->toBeTrue();
 });
 

@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Pipeline;
+namespace Laraplate\CMS\Import\Pipeline;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Import\Dto\ImportGraphDto;
-use Modules\CMS\Import\Support\CategoryHierarchySorter;
-use Modules\CMS\Import\Support\ContributorDefaults;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportIdMap;
-use Modules\CMS\Import\Support\ImportPresetProvisioner;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Import\Upserters\CategoryUpserter;
-use Modules\CMS\Import\Upserters\ContentUpserter;
-use Modules\CMS\Import\Upserters\ContributorUpserter;
-use Modules\CMS\Import\Upserters\LocationUpserter;
-use Modules\CMS\Import\Upserters\TagUpserter;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Cache\Labels\CacheLabelInvalidator;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Import\Support\CategoryHierarchySorter;
+use Laraplate\CMS\Import\Support\ContributorDefaults;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Import\Support\ImportPresetProvisioner;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Import\Upserters\CategoryUpserter;
+use Laraplate\CMS\Import\Upserters\ContentUpserter;
+use Laraplate\CMS\Import\Upserters\ContributorUpserter;
+use Laraplate\CMS\Import\Upserters\LocationUpserter;
+use Laraplate\CMS\Import\Upserters\TagUpserter;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Cache\Labels\CacheLabelInvalidator;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 

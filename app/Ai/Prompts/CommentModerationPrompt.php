@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Ai\Prompts;
+namespace Laraplate\CMS\Ai\Prompts;
 
-use Modules\Core\Data\ModerationInput;
+use Laraplate\Core\Data\ModerationInput;
 
 final class CommentModerationPrompt
 {

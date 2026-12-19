@@ -3,17 +3,17 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
     config(['scout.driver' => 'null']);
-    $this->locale = Modules\Core\Helpers\LocaleContext::getDefault();
+    $this->locale = Laraplate\Core\Helpers\LocaleContext::getDefault();
 
     $user = User::factory()->create();
 

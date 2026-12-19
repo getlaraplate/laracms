@@ -12,11 +12,11 @@ declare(strict_types=1);
 use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Illuminate\Support\Facades\Log;
+use Laraplate\CMS\Jobs\GeocodeLocationJob;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\NominatimService;
+use Laraplate\CMS\Tests\TestCase;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Jobs\GeocodeLocationJob;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\NominatimService;
-use Modules\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

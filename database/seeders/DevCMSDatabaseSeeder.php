@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Seeders;
+namespace Laraplate\CMS\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Artisan;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Concurrency\BatchTask;
+use Laraplate\Core\Helpers\BatchSeeder;
 use Laravel\Scout\ModelObserver;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Concurrency\BatchTask;
-use Modules\Core\Helpers\BatchSeeder;
 
 final class DevCMSDatabaseSeeder extends BatchSeeder
 {

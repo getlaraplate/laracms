@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Tags\Schemas;
+namespace Laraplate\CMS\Filament\Resources\Tags\Schemas;
 
 use Closure;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Helpers\LocaleContext;
 
 final class TagForm
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services\Contracts;
+namespace Laraplate\CMS\Services\Contracts;
 
 use Closure;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
+use Laraplate\CMS\Models\Location;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
 use Throwable;
 
 /**

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Tags\Schemas;
+namespace Laraplate\CMS\Filament\Resources\Tags\Schemas;
 
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Services\TagTypeDefinition;
-use Modules\CMS\Services\TagTypeRegistry;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Services\TagTypeDefinition;
+use Laraplate\CMS\Services\TagTypeRegistry;
 
 /**
  * The tag types the backoffice offers: every registered type, then the other types already in use.

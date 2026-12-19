@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Overrides\Factory;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Overrides\Factory;
 use Override;
 
 /**
- * @extends \Modules\Core\Overrides\Factory<\Modules\CMS\Models\Content>
+ * @extends \Laraplate\Core\Overrides\Factory<\Laraplate\CMS\Models\Content>
  */
 final class ContentFactory extends Factory
 {

@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Enums\RelationCoverage;
-use Modules\Core\Enums\RelationOwnership;
-use Modules\Core\Models\Setting;
-use Modules\Core\Models\Version;
-use Modules\Core\Services\PerModelSettingResolver;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Enums\RelationCoverage;
+use Laraplate\Core\Enums\RelationOwnership;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Version;
+use Laraplate\Core\Services\PerModelSettingResolver;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -37,13 +37,13 @@ beforeEach(function (): void {
 });
 
 /**
- * @return list<Modules\Core\Versioning\Data\RelationDescriptor>
+ * @return list<Laraplate\Core\Versioning\Data\RelationDescriptor>
  */
 function versioned_relations_of(Content $content): array
 {
     $method = new ReflectionMethod(Content::class, 'versionedRelations');
 
-    /** @var list<Modules\Core\Versioning\Data\RelationDescriptor> $descriptors */
+    /** @var list<Laraplate\Core\Versioning\Data\RelationDescriptor> $descriptors */
     return $method->invoke($content);
 }
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\CMS\Models\Content;
-use Modules\Core\Search\Contracts\IOwnerAuthorizer;
-use Modules\Core\Services\Authorization\AuthorizationService;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Search\Contracts\IOwnerAuthorizer;
+use Laraplate\Core\Services\Authorization\AuthorizationService;
+use Laraplate\Core\Support\PermissionName;
 use Override;
 
 /**

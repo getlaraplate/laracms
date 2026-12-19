@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Analytics;
+namespace Laraplate\CMS\Analytics;
 
 use Illuminate\Support\Facades\Cache;
 use JsonException;
-use Modules\CMS\Models\Location;
+use Laraplate\CMS\Models\Location;
 
 final class LocationAnalytics extends AbstractAnalytics
 {

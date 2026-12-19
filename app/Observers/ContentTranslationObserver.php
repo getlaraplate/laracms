@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Observers;
+namespace Laraplate\CMS\Observers;
 
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\Core\Events\TranslationRequiresReembedding;
-use Modules\Core\Overrides\LocaleScope;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\Core\Events\TranslationRequiresReembedding;
+use Laraplate\Core\Overrides\LocaleScope;
 
 /**
  * Triggers an incremental, single-locale re-embed when a ContentTranslation's
@@ -16,7 +16,7 @@ use Modules\Core\Overrides\LocaleScope;
  *
  * `Content::$embed = ['title', 'textual_only']`. `title` is a real column on
  * ContentTranslation, but `textual_only` is a DERIVED accessor
- * ({@see \Modules\Core\Models\Concerns\HasDynamicContents::getTextualOnlyAttribute})
+ * ({@see \Laraplate\Core\Models\Concerns\HasDynamicContents::getTextualOnlyAttribute})
  * computed from the per-locale dynamic field values stored in the `components`
  * JSON column — it has no column of its own, so a raw diff of
  * `ContentTranslation::getChanges()` would never list "textual_only" even when
@@ -50,7 +50,7 @@ final class ContentTranslationObserver
         $content = $this->resolveContent($translation);
 
         // isEmbeddable() covers both "does this model declare $embed" and "is vector
-        // search actually enabled" (Modules\Core\Search\Traits\Searchable). Without this
+        // search actually enabled" (Laraplate\Core\Search\Traits\Searchable). Without this
         // gate, every ContentTranslation save would unconditionally enqueue a real
         // embedding call even when vector search is off (the default), which is both
         // wasted work and, under a synchronous queue connection, a real external call.

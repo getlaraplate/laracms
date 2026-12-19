@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Factories\CategoryFactory;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Taxonomy;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Factories\CategoryFactory;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Taxonomy;
 
 uses(TestCase::class);
 
@@ -28,18 +28,18 @@ it('category model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Category::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasActivation::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasApprovals::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasMultimedia::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasClosureTable::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasTags::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasTranslatedDynamicContents::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidity::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasVersions::class);
-    expect($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\SortableTrait::class);
-    expect($traits)->toContain(Modules\Core\Locking\Traits\HasLocks::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasActivation::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasClosureTable::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidity::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasVersions::class);
+    expect($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\SortableTrait::class);
+    expect($traits)->toContain(Laraplate\Core\Locking\Traits\HasLocks::class);
 });
 
 it('category model has required methods', function (): void {

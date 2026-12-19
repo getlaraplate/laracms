@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Jobs;
+namespace Laraplate\CMS\Jobs;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Scopes\HidesExtendedContent;
-use Modules\Core\Authorization\RetrievedSelectGuard;
-use Modules\Core\Overrides\LocaleScope;
-use Modules\Core\Search\Jobs\CommonSearchJob;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Scopes\HidesExtendedContent;
+use Laraplate\Core\Authorization\RetrievedSelectGuard;
+use Laraplate\Core\Overrides\LocaleScope;
+use Laraplate\Core\Search\Jobs\CommonSearchJob;
 
 /**
  * Re-sends to the search engine the contents carrying a tag whose key lies in a closed range.

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\DatabaseManager;
-use Modules\Core\Import\Support\BulkImportRunner as CoreBulkImportRunner;
+use Laraplate\Core\Import\Support\BulkImportRunner as CoreBulkImportRunner;
 
 /**
  * Generic runner wrapping a bulk import with dry-run isolation and limit helpers,

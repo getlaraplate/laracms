@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Helpers\HelpersCache;
-use Modules\Core\Models\ModelEmbedding;
-use Modules\Core\Models\Modification;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Helpers\HelpersCache;
+use Laraplate\Core\Models\ModelEmbedding;
+use Laraplate\Core\Models\Modification;
 
 uses(TestCase::class, RefreshDatabase::class);
 

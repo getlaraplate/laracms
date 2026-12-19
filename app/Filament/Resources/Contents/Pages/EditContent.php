@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contents\Pages;
+namespace Laraplate\CMS\Filament\Resources\Contents\Pages;
 
 use Filament\Resources\Pages\EditRecord;
-use Modules\CMS\Filament\Resources\Contents\ContentResource;
-use Modules\Core\Filament\Utils\GuardsAgainstStaleRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\HasRecordLease;
-use Modules\Core\Filament\Utils\ReportsApprovalOutcome;
+use Laraplate\CMS\Filament\Resources\Contents\ContentResource;
+use Laraplate\Core\Filament\Utils\GuardsAgainstStaleRecord;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\HasRecordLease;
+use Laraplate\Core\Filament\Utils\ReportsApprovalOutcome;
 use Override;
 
 final class EditContent extends EditRecord

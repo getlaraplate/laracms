@@ -5,25 +5,25 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\WhereClause;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\WhereClause;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -163,12 +163,12 @@ function relrec_act_on_api(App\Models\User $user): void
  *
  * @param  list<string>  $relations
  */
-function relrec_detail_data(Content $content, array $relations): Modules\Core\Casts\DetailRequestData
+function relrec_detail_data(Content $content, array $relations): Laraplate\Core\Casts\DetailRequestData
 {
-    $request = Modules\Core\Http\Requests\DetailRequest::create('/api/v1/detail/cms/contents', 'GET', ['id' => $content->id, 'relations' => $relations]);
+    $request = Laraplate\Core\Http\Requests\DetailRequest::create('/api/v1/detail/cms/contents', 'GET', ['id' => $content->id, 'relations' => $relations]);
     $request->setUserResolver(static fn (): ?Illuminate\Contracts\Auth\Authenticatable => Illuminate\Support\Facades\Auth::user());
 
-    $data = (new ReflectionClass(Modules\Core\Casts\DetailRequestData::class))->newInstanceWithoutConstructor();
+    $data = (new ReflectionClass(Laraplate\Core\Casts\DetailRequestData::class))->newInstanceWithoutConstructor();
 
     foreach (['request' => $request, 'model' => new Content, 'columns' => [], 'relations' => $relations, 'mainEntity' => 'cms_contents'] as $property => $value) {
         (new ReflectionProperty($data, $property))->setValue($data, $value);
@@ -249,10 +249,10 @@ describe('the ACL of a related entity', function (): void {
         // The user of a contributor is hidden from the serialized contributor: the loaded relation is read from
         // the records the same query returns.
         $query = Content::query()->whereKey($content->id);
-        app(Modules\Core\Services\Crud\QueryBuilder::class)->prepareAuthorizedQuery(
+        app(Laraplate\Core\Services\Crud\QueryBuilder::class)->prepareAuthorizedQuery(
             $query,
             relrec_detail_data($content, ['contributors.user']),
-            app(Modules\Core\Services\Crud\RelationAuthorizer::class),
+            app(Laraplate\Core\Services\Crud\RelationAuthorizer::class),
         );
 
         $users = $query->sole()->contributors->mapWithKeys(static fn (Contributor $contributor): array => [$contributor->name => $contributor->user?->name])->sortKeys()->all();
@@ -429,11 +429,11 @@ describe('group_by through a relation the model does not load on its own', funct
     it('groups only by the related records the related ACL allows', function (): void {
         $live = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
         $draft = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
-        Modules\CMS\Models\ContentReference::factory()->create(['content_id' => $live->id]);
-        Modules\CMS\Models\ContentReference::factory()->create(['content_id' => $draft->id]);
+        Laraplate\CMS\Models\ContentReference::factory()->create(['content_id' => $live->id]);
+        Laraplate\CMS\Models\ContentReference::factory()->create(['content_id' => $draft->id]);
 
         $reader = relrec_reader([
-            Modules\CMS\Models\ContentReference::class => null,
+            Laraplate\CMS\Models\ContentReference::class => null,
             Content::class => new FiltersGroup([new Filter('id', [$live->id], FilterOperator::In)], WhereClause::And),
         ]);
 
@@ -504,7 +504,7 @@ describe('an ACL on an intermediate relation', function (): void {
 describe('the pending modifications of a content', function (): void {
     beforeEach(function (): void {
         $this->content = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
-        Modules\Core\Models\Modification::query()->create([
+        Laraplate\Core\Models\Modification::query()->create([
             'modifiable_type' => $this->content->getMorphClass(),
             'modifiable_id' => $this->content->id,
             'md5' => md5('relrec'),

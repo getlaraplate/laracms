@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Locations\Schemas;
+namespace Laraplate\CMS\Filament\Resources\Locations\Schemas;
 
 use Closure;
 use Filament\Actions\Action;
@@ -10,10 +10,10 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Laraplate\CMS\Actions\Locations\GeocodeLocationAction;
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Filament\Utils\HasForm;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Actions\Locations\GeocodeLocationAction;
-use Modules\CMS\Models\Location;
-use Modules\Core\Filament\Utils\HasForm;
 
 final class LocationForm
 {

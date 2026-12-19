@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Import\Support\ContributorDefaults;
-use Modules\CMS\Import\Support\DefaultContributorProvisioner;
-use Modules\CMS\Import\Support\ImportIdMap;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\RecordOrigin;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Import\Support\ContributorDefaults;
+use Laraplate\CMS\Import\Support\DefaultContributorProvisioner;
+use Laraplate\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -61,8 +61,8 @@ it('provisions the contributor preset from bindings when it is missing', functio
     $resolved_id = resolve(DefaultContributorProvisioner::class)->ensure();
 
     expect($resolved_id)->toBeInt()
-        ->and(Modules\CMS\Models\Entity::query()->where('name', 'contributors')->exists())->toBeTrue()
-        ->and(Modules\CMS\Models\Preset::query()
+        ->and(Laraplate\CMS\Models\Entity::query()->where('name', 'contributors')->exists())->toBeTrue()
+        ->and(Laraplate\CMS\Models\Preset::query()
             ->whereHas('entity', fn ($query) => $query->where('name', 'contributors'))
             ->where('name', 'default')
             ->exists())->toBeTrue();
@@ -76,7 +76,7 @@ it('reuses an existing contributor imported from another source when slug matche
     $contributor->setTranslation('it', ['slug' => 'redazione', 'components' => []]);
     $contributor->save();
 
-    resolve(Modules\CMS\Import\Support\ExternalReferenceLocator::class)
+    resolve(Laraplate\CMS\Import\Support\ExternalReferenceLocator::class)
         ->register($contributor, 'naxos_api', 74);
 
     $resolved_id = resolve(ContributorDefaults::class)->resolveContributorId();

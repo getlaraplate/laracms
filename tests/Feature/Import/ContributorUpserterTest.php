@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Import\Dto\ImportContributorDto;
-use Modules\CMS\Import\Support\ImportEntityNames;
-use Modules\CMS\Import\Upserters\ContributorUpserter;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\RecordOrigin;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Import\Dto\ImportContributorDto;
+use Laraplate\CMS\Import\Support\ImportEntityNames;
+use Laraplate\CMS\Import\Upserters\ContributorUpserter;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -35,7 +35,7 @@ it('reuses an existing contributor from another source when slug matches', funct
     $existing->setTranslation('it', ['slug' => 'redazione', 'components' => []]);
     $existing->save();
 
-    resolve(Modules\CMS\Import\Support\ExternalReferenceLocator::class)
+    resolve(Laraplate\CMS\Import\Support\ExternalReferenceLocator::class)
         ->register($existing, 'naxos_api', 74);
 
     $dto = new ImportContributorDto(
@@ -75,7 +75,7 @@ it('reuses an existing contributor from another source when name is configured f
     $existing->setTranslation('it', ['slug' => 'redazione-naxos', 'components' => []]);
     $existing->save();
 
-    resolve(Modules\CMS\Import\Support\ExternalReferenceLocator::class)
+    resolve(Laraplate\CMS\Import\Support\ExternalReferenceLocator::class)
         ->register($existing, 'naxos_api', 74);
 
     $dto = new ImportContributorDto(
@@ -106,7 +106,7 @@ it('does not match contributors by name when they are not configured for dedup',
 
     Contributor::factory()->create(['name' => 'Mario Rossi']);
 
-    $matcher = resolve(Modules\CMS\Import\Support\ContributorMatcher::class);
+    $matcher = resolve(Laraplate\CMS\Import\Support\ContributorMatcher::class);
 
     expect($matcher->findExisting('mario-rossi-b', 'Mario Rossi'))->toBeNull();
 });
@@ -123,7 +123,7 @@ it('prefers slug identity over a stale origin mapping for the same external id',
     $eugenio->setTranslation('it', ['slug' => 'eugenio-raimondi', 'components' => []]);
     $eugenio->save();
 
-    resolve(Modules\CMS\Import\Support\ExternalReferenceLocator::class)
+    resolve(Laraplate\CMS\Import\Support\ExternalReferenceLocator::class)
         ->register($matteo, 'naxos_api@naxos-liberta-it', 100);
 
     $dto = new ImportContributorDto(
@@ -165,7 +165,7 @@ it('reassigns a stale origin mapping when the incoming name already belongs to a
     $eugenio->setTranslation('it', ['slug' => 'eugenio-raimondi', 'components' => []]);
     $eugenio->save();
 
-    resolve(Modules\CMS\Import\Support\ExternalReferenceLocator::class)
+    resolve(Laraplate\CMS\Import\Support\ExternalReferenceLocator::class)
         ->register($matteo, 'naxos_api@naxos-liberta-it', 100);
 
     $dto = new ImportContributorDto(

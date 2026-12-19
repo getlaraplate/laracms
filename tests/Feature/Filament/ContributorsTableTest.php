@@ -7,10 +7,10 @@ use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Resources\Contributors\Tables\ContributorsTable;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Resources\Contributors\Tables\ContributorsTable;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

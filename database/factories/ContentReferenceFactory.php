@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentReference;
-use Modules\Core\Overrides\Factory;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\Core\Overrides\Factory;
 use Override;
 
 /**

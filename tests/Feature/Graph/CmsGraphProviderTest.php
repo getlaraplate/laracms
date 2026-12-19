@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Graph\CmsGraphProvider;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Graph\Contracts\GraphProviderRegistryInterface;
+use Laraplate\CMS\Graph\CmsGraphProvider;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Graph\Contracts\GraphProviderRegistryInterface;
 
 uses(TestCase::class);
 

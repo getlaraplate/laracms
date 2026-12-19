@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\Contracts\AbstractGeocodingService;
+use Laraplate\CMS\Services\Contracts\IGeocodingService;
+use Laraplate\Core\Cache\CacheManager;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\Contracts\AbstractGeocodingService;
-use Modules\CMS\Services\Contracts\IGeocodingService;
-use Modules\Core\Cache\CacheManager;
 use Override;
 
 final class NominatimService extends AbstractGeocodingService implements IGeocodingService

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Upserters;
+namespace Laraplate\CMS\Import\Upserters;
 
-use Modules\CMS\Import\Dto\ImportContentDto;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportProgressLogger;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Import\Support\RelatedContentResolver;
-use Modules\CMS\Models\Content;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportProgressLogger;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Import\Support\RelatedContentResolver;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 use Symfony\Component\Console\Output\OutputInterface;
 
 final class ContentUpserter
@@ -31,7 +31,7 @@ final class ContentUpserter
      */
     public function participantModelClasses(): array
     {
-        return [Content::class, \Modules\CMS\Models\Translations\ContentTranslation::class, \Modules\Core\Models\RecordOrigin::class];
+        return [Content::class, \Laraplate\CMS\Models\Translations\ContentTranslation::class, \Laraplate\Core\Models\RecordOrigin::class];
     }
 
     /**

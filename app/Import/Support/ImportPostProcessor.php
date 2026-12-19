@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Models\Content;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Core\Services\DynamicEntityService;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Core\Services\DynamicEntityService;
 
 final class ImportPostProcessor
 {

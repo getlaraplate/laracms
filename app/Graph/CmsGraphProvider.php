@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Graph;
+namespace Laraplate\CMS\Graph;
 
-use Modules\Core\Graph\Contracts\GraphProviderInterface;
+use Laraplate\Core\Graph\Contracts\GraphProviderInterface;
 use Override;
 
 final class CmsGraphProvider implements GraphProviderInterface

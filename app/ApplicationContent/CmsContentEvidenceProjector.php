@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\ApplicationContent;
+namespace Laraplate\CMS\ApplicationContent;
 
 use Carbon\CarbonInterface;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\Core\ApplicationContent\Data\ApplicationContentHit;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\Core\ApplicationContent\Data\ApplicationContentHit;
+use Laraplate\Core\Helpers\LocaleContext;
 
 final class CmsContentEvidenceProjector
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Filament\Resources\Entities\Pages\ListEntities;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\CMS\Filament\Resources\Entities\Pages\ListEntities;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 uses(TestCase::class);
 

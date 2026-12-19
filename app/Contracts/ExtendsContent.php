@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Contracts;
+namespace Laraplate\CMS\Contracts;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CMS\Models\Content;
-use Modules\Core\Contracts\IExtendsModel;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Contracts\IExtendsModel;
 
 /**
  * Implemented by a domain model that extends a {@see Content} through the content-extension seam.
  *
  * The extender lives in its own table with a `content_id` foreign key; CMS knows it only by its
- * stable alias, resolved through the Core {@see \Modules\Core\Search\Extensions\ExtensionRegistry} under
+ * stable alias, resolved through the Core {@see \Laraplate\Core\Search\Extensions\ExtensionRegistry} under
  * {@see Content}. CMS never references the concrete extender class. It is the Core extender contract
- * ({@see IExtendsModel}) for the host {@see Content}; {@see \Modules\CMS\Models\Concerns\ExtendsContentTrait}
+ * ({@see IExtendsModel}) for the host {@see Content}; {@see \Laraplate\CMS\Models\Concerns\ExtendsContentTrait}
  * implements the Core part.
  */
 interface ExtendsContent extends IExtendsModel

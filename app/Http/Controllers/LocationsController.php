@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Http\Controllers;
+namespace Laraplate\CMS\Http\Controllers;
 
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Actions\Locations\GeocodeLocationAction;
-use Modules\CMS\Http\Requests\GeocodeRequest;
-use Modules\Core\Helpers\ResponseBuilder;
+use Laraplate\CMS\Actions\Locations\GeocodeLocationAction;
+use Laraplate\CMS\Http\Requests\GeocodeRequest;
+use Laraplate\Core\Helpers\ResponseBuilder;
 
 final class LocationsController extends Controller
 {

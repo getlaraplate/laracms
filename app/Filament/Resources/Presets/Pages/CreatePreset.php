@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Presets\Pages;
+namespace Laraplate\CMS\Filament\Resources\Presets\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\CMS\Filament\Resources\Presets\PresetResource;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\CMS\Filament\Resources\Presets\PresetResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Override;
 
 final class CreatePreset extends CreateRecord

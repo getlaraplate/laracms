@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ImportEntityNames;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ImportEntityNames;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

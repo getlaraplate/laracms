@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
-use Modules\CMS\Filament\Resources\Comments\Schemas\CommentForm;
-use Modules\CMS\Filament\Resources\Contributors\Schemas\ContributorForm;
-use Modules\Core\Tests\Stubs\Filament\SchemaHarnessComponent;
+use Laraplate\CMS\Filament\Resources\Comments\Schemas\CommentForm;
+use Laraplate\CMS\Filament\Resources\Contributors\Schemas\ContributorForm;
+use Laraplate\Core\Tests\Stubs\Filament\SchemaHarnessComponent;
 
 /**
  * @return array<int, Component>

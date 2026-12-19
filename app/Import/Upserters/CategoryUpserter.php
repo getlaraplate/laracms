@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Upserters;
+namespace Laraplate\CMS\Import\Upserters;
 
-use Modules\CMS\Import\Dto\ImportCategoryDto;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Models\Category;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Models\Category;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 
 final class CategoryUpserter
 {
@@ -26,7 +26,7 @@ final class CategoryUpserter
      */
     public function participantModelClasses(): array
     {
-        return [Category::class, \Modules\Core\Models\Translations\TaxonomyTranslation::class, \Modules\Core\Models\RecordOrigin::class];
+        return [Category::class, \Laraplate\Core\Models\Translations\TaxonomyTranslation::class, \Laraplate\Core\Models\RecordOrigin::class];
     }
 
     public function upsert(ImportCategoryDto $dto, ?ImportConnectionContext $context = null): int

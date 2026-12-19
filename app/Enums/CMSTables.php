@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Enums;
+namespace Laraplate\CMS\Enums;
 
-use Modules\Core\Enums\Concerns\HasModuleTablesUtils;
+use Laraplate\Core\Enums\Concerns\HasModuleTablesUtils;
 
 enum CMSTables: string
 {
@@ -32,6 +32,6 @@ enum CMSTables: string
     case Relatables = 'cms_relatables';
     case Contributables = 'cms_contributables';
 
-    // closure tables of the hierarchies ({@see \Modules\Core\Helpers\MigrateUtils::closureTable()})
+    // closure tables of the hierarchies ({@see \Laraplate\Core\Helpers\MigrateUtils::closureTable()})
     case CommentsClosure = 'cms_comments_closure';
 }

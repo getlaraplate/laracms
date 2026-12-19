@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contributors\Pages;
+namespace Laraplate\CMS\Filament\Resources\Contributors\Pages;
 
 use Filament\Resources\Pages\ListRecords;
-use Modules\CMS\Filament\Resources\Contributors\ContributorResource;
-use Modules\CMS\Filament\Utils\HasRecords;
+use Laraplate\CMS\Filament\Resources\Contributors\ContributorResource;
+use Laraplate\CMS\Filament\Utils\HasRecords;
 use Override;
 
 final class ListContributors extends ListRecords

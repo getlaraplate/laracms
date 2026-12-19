@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Casts\EntityType;
+use Laraplate\CMS\Casts\EntityType;
 
 it('lists all case values', function (): void {
     $values = EntityType::values();

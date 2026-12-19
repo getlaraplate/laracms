@@ -6,14 +6,14 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Resources\Contents\ContentResource;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\ListContents;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 use Livewire\Livewire;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Resources\Contents\ContentResource;
-use Modules\CMS\Filament\Resources\Contents\Pages\ListContents;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

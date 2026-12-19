@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\ContentReference;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -20,8 +20,8 @@ it('content reference model has correct structure', function (): void {
 it('content reference model uses sortable and soft delete traits', function (): void {
     $traits = array_values(class_uses_recursive(ContentReference::class));
 
-    expect($traits)->toContain(Modules\Core\Models\Concerns\SortableTrait::class)
-        ->and($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\SortableTrait::class)
+        ->and($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
 });
 
 it('scopes build sort query by content id', function (): void {

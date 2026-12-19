@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Models\Entity;
+use Laraplate\CMS\Models\Entity;
 
 it('entity model has correct structure', function (): void {
     $reflection = new ReflectionClass(Entity::class);
@@ -17,11 +17,11 @@ it('entity model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Entity::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasActivation::class);
-    expect($traits)->toContain(Modules\Core\Cache\HasCache::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasSlug::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Locking\Traits\HasLocks::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasActivation::class);
+    expect($traits)->toContain(Laraplate\Core\Cache\HasCache::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasSlug::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Locking\Traits\HasLocks::class);
 });
 
 it('entity model has required methods', function (): void {

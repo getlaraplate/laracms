@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Contracts;
+namespace Laraplate\CMS\Import\Contracts;
 
-interface ConnectionAwareBulkImporterInterface extends \Modules\Core\Import\Contracts\ConnectionAwareBulkImporterInterface {}
+interface ConnectionAwareBulkImporterInterface extends \Laraplate\Core\Import\Contracts\ConnectionAwareBulkImporterInterface {}

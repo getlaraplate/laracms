@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Migrations\Migration;
-use Modules\CMS\Enums\CMSTables;
-use Modules\Core\Database\StoredClassNameRewriter;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\Core\Database\StoredClassNameRewriter;
 
 /**
  * Rewrites the Laraplate class names stored in the CMS tables, once the modules have left their old root. Before

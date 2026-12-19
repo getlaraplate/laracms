@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\Contracts\AbstractGeocodingService;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\Contracts\AbstractGeocodingService;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

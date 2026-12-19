@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Observers;
+namespace Laraplate\CMS\Observers;
 
-use Modules\CMS\Jobs\GeocodeLocationJob;
-use Modules\CMS\Models\Location;
-use Modules\Core\Models\Place;
+use Laraplate\CMS\Jobs\GeocodeLocationJob;
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Models\Place;
 
 /**
  * Observes Place model events and dispatches geocoding jobs for related Locations

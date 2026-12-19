@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Services\TagTypeDefinition;
-use Modules\CMS\Services\TagTypeRegistry;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Services\TagTypeDefinition;
+use Laraplate\CMS\Services\TagTypeRegistry;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

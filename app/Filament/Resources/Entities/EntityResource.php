@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Entities;
+namespace Laraplate\CMS\Filament\Resources\Entities;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -11,13 +11,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\CMS\Filament\Resources\Entities\Pages\CreateEntity;
-use Modules\CMS\Filament\Resources\Entities\Pages\EditEntity;
-use Modules\CMS\Filament\Resources\Entities\Pages\ListEntities;
-use Modules\CMS\Filament\Resources\Entities\Schemas\EntityForm;
-use Modules\CMS\Filament\Resources\Entities\Tables\EntitiesTable;
-use Modules\CMS\Models\Entity;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Entities\Pages\CreateEntity;
+use Laraplate\CMS\Filament\Resources\Entities\Pages\EditEntity;
+use Laraplate\CMS\Filament\Resources\Entities\Pages\ListEntities;
+use Laraplate\CMS\Filament\Resources\Entities\Schemas\EntityForm;
+use Laraplate\CMS\Filament\Resources\Entities\Tables\EntitiesTable;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

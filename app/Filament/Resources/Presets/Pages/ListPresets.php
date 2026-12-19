@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Presets\Pages;
+namespace Laraplate\CMS\Filament\Resources\Presets\Pages;
 
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Tables\Grouping\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Modules\CMS\Filament\Resources\Presets\PresetResource;
-use Modules\CMS\Filament\Utils\HasRecords;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Preset;
+use Laraplate\CMS\Filament\Resources\Presets\PresetResource;
+use Laraplate\CMS\Filament\Utils\HasRecords;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Preset;
 use Override;
 
 final class ListPresets extends ListRecords

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use ArrayAccess;
 use Closure;
@@ -16,16 +16,16 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Modules\CMS\Database\Factories\TagFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Pivot\Taggable;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\Core\Contracts\ITranslatableModel;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Concerns\HasTranslations;
-use Modules\Core\Models\Concerns\SortableTrait;
-use Modules\Core\Overrides\LocaleScope;
-use Modules\Core\Overrides\Model;
+use Laraplate\CMS\Database\Factories\TagFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Pivot\Taggable;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\Core\Contracts\ITranslatableModel;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Concerns\HasTranslations;
+use Laraplate\Core\Models\Concerns\SortableTrait;
+use Laraplate\Core\Overrides\LocaleScope;
+use Laraplate\Core\Overrides\Model;
 use Override;
 use Spatie\EloquentSortable\Sortable;
 

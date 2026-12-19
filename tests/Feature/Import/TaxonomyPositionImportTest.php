@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Modules\CMS\Import\Dto\ImportCategoryDto;
-use Modules\CMS\Import\Dto\ImportTagDto;
-use Modules\CMS\Import\Upserters\CategoryUpserter;
-use Modules\CMS\Import\Upserters\TagUpserter;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Dto\ImportTagDto;
+use Laraplate\CMS\Import\Upserters\CategoryUpserter;
+use Laraplate\CMS\Import\Upserters\TagUpserter;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 

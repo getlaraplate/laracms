@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Models\Location;
+use Laraplate\CMS\Models\Location;
 
 it('location model has correct structure', function (): void {
     $reflection = new ReflectionClass(Location::class);
@@ -16,12 +16,12 @@ it('location model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Location::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasSlug::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasSlug::class);
     expect($traits)->toContain(MatanYadaev\EloquentSpatial\Traits\HasSpatial::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasTags::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Search\Traits\Searchable::class);
-    expect($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Search\Traits\Searchable::class);
+    expect($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
 });
 
 it('location model has required methods', function (): void {

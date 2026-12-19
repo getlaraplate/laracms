@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Import\Dto\ImportCategoryDto;
-use Modules\CMS\Import\Dto\ImportContentDto;
-use Modules\CMS\Import\Dto\ImportContributorDto;
-use Modules\CMS\Import\Dto\ImportGraphDto;
-use Modules\CMS\Import\Dto\ImportTagDto;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Dto\ImportContributorDto;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Import\Dto\ImportTagDto;
 
 /**
  * @return array{content: array<string, mixed>, category: array<string, mixed>, contributor: array<string, mixed>, tag: array<string, mixed>}
