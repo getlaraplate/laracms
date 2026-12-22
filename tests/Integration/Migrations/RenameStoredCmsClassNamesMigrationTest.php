@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Tests\Stubs\Database\StoredClassNamesFixture;
 
-uses(TestCase::class, RefreshDatabase::class);
+uses(TestCase::class, RefreshDatabase::class)->group('engines');
 
 /*
  * CMS's data migration rewrites the Laraplate class names stored in the morph type of the taggables. Application
