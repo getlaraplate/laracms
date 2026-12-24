@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests\Unit\Filament\Utils;
+namespace Laraplate\CMS\Tests\Unit\Filament\Utils;
 
-use Modules\CMS\Models\Entity;
+use Laraplate\CMS\Models\Entity;
 
 final class FakeEntityFilamentResource
 {

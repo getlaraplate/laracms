@@ -6,14 +6,14 @@ use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\FieldType;
-use Modules\Core\Console\CreateEntityCommand;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Field;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\FieldType;
+use Laraplate\Core\Console\CreateEntityCommand;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Field;
 
 /**
  * Core's `model:create-entity` run on CMS's Entity and Preset models: CMS depends on Core, so

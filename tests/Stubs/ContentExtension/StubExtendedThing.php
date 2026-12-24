@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests\Stubs\ContentExtension;
+namespace Laraplate\CMS\Tests\Stubs\ContentExtension;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\CMS\Contracts\ExtendsContent;
-use Modules\CMS\Models\Concerns\ExtendsContentTrait;
-use Modules\Core\Search\Schema\FieldType;
+use Laraplate\CMS\Contracts\ExtendsContent;
+use Laraplate\CMS\Models\Concerns\ExtendsContentTrait;
+use Laraplate\Core\Search\Schema\FieldType;
 use Override;
 
 /**
  * Test-only content extender exercising the seam generically, before any real consumer exists.
  *
- * A real extender (e.g. an Ecommerce `Product`) extends `Modules\Core\Overrides\Model`; the seam
+ * A real extender (e.g. an Ecommerce `Product`) extends `Laraplate\Core\Overrides\Model`; the seam
  * trait is base-class agnostic, so this stub stays a plain Eloquent model with `SoftDeletes` to keep
  * the tests focused on the seam rather than Core model behaviour (ACL, validation, versioning).
  *

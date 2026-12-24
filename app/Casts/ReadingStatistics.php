@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Casts;
+namespace Laraplate\CMS\Casts;
 
 use JsonSerializable;
-use Modules\Core\Support\EditorPlainText;
+use Laraplate\Core\Support\EditorPlainText;
 
 /**
  * Reading metrics for Editor.js block JSON, aligned with the newsroom Editor + StringUtils.js logic.

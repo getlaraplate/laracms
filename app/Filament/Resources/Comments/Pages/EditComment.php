@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Comments\Pages;
+namespace Laraplate\CMS\Filament\Resources\Comments\Pages;
 
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Filament\Resources\Comments\CommentResource;
-use Modules\CMS\Models\Comment;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\ReportsApprovalOutcome;
+use Laraplate\CMS\Filament\Resources\Comments\CommentResource;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\ReportsApprovalOutcome;
 use Override;
 
 /**

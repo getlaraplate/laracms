@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\CrudApiExposure;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\CrudApiExposure;
 
 uses(TestCase::class, RefreshDatabase::class);
 

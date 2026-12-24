@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CMS\Database\Factories\ContentRatingFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\Core\Contracts\IHidesAttributesFromAnonymous;
-use Modules\Core\Contracts\INeverVersionedModel;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Concerns\HidesAttributesFromAnonymous;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Model;
+use Laraplate\CMS\Database\Factories\ContentRatingFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\Core\Contracts\IHidesAttributesFromAnonymous;
+use Laraplate\Core\Contracts\INeverVersionedModel;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Concerns\HidesAttributesFromAnonymous;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Model;
 use Override;
 
 /**

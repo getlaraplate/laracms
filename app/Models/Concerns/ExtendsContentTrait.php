@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models\Concerns;
+namespace Laraplate\CMS\Models\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Services\ContentExtensionCascade;
-use Modules\Core\Search\Extensions\HidesExtendedRows;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Services\ContentExtensionCascade;
+use Laraplate\Core\Search\Extensions\HidesExtendedRows;
 use Override;
 
 /**
  * Wires a domain model as a content extender for the content-extension seam.
  *
- * The using class must implement {@see \Modules\CMS\Contracts\ExtendsContent} and own a
+ * The using class must implement {@see \Laraplate\CMS\Contracts\ExtendsContent} and own a
  * `content_id` foreign key (unique — one extender per content, C15). The trait provides the
  * back-relation with the hide scope removed (C8), always-loads the content, and stamps
  * `extended_type` on the content when the extender is saved (C2). It is base-class agnostic:
- * a real extender extends `Modules\Core\Overrides\Model`, this test-friendly wiring works on any
+ * a real extender extends `Laraplate\Core\Overrides\Model`, this test-friendly wiring works on any
  * Eloquent model.
  *
  * @property int|string|null $content_id
  *
  * @phpstan-require-extends \Illuminate\Database\Eloquent\Model
  *
- * @phpstan-require-implements \Modules\CMS\Contracts\ExtendsContent
+ * @phpstan-require-implements \Laraplate\CMS\Contracts\ExtendsContent
  */
 trait ExtendsContentTrait
 {

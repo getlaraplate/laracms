@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

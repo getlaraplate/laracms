@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Artisan;
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\CMS\Import\Contracts\ConnectionAwareBulkImporterInterface;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
-use Modules\Core\Import\Contracts\ConnectionAwareBulkImporterInterface as CoreConnectionAwareBulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\ConnectionAwareBulkImporterInterface;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
+use Laraplate\Core\Import\Contracts\ConnectionAwareBulkImporterInterface as CoreConnectionAwareBulkImporterInterface;
 use Symfony\Component\Console\Command\Command;
 
 uses(TestCase::class);
@@ -17,7 +17,7 @@ it('inherits the shared import options under the CMS command identity', function
     $definition = $command->getDefinition();
 
     expect($command->getName())->toBe('cms:import')
-        ->and($command->getDescription())->toContain('<fg=cyan>(📰 Modules\\CMS)</fg=cyan>')
+        ->and($command->getDescription())->toContain('<fg=cyan>(📰 Laraplate\\CMS)</fg=cyan>')
         ->and($definition->getArguments())->toBe([])
         ->and(array_keys($definition->getOptions()))->toContain(
             'importer',

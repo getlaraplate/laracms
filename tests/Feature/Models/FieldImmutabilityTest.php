@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\FieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Models\Pivot\Fieldable;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\FieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Pivot\Fieldable;
 
 uses(TestCase::class, RefreshDatabase::class);
 

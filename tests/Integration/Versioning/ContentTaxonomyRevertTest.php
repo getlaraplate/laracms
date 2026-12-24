@@ -5,17 +5,17 @@ declare(strict_types=1);
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Enums\RevertMode;
-use Modules\Core\Models\Setting;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\Core\Versioning\Exceptions\RevertRefusedException;
-use Modules\Core\Versioning\VersionEpochs;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Enums\RevertMode;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\Core\Versioning\Exceptions\RevertRefusedException;
+use Laraplate\Core\Versioning\VersionEpochs;
 
 uses(TestCase::class, RefreshDatabase::class);
 

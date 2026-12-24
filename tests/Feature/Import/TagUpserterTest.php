@@ -6,19 +6,19 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Modules\CMS\Import\Dto\ImportTagDto;
-use Modules\CMS\Import\Upserters\TagUpserter;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\RecordOrigin;
+use Laraplate\CMS\Import\Dto\ImportTagDto;
+use Laraplate\CMS\Import\Upserters\TagUpserter;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\RecordOrigin;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
     config(['scout.driver' => 'null']);
 
-    $this->locale = (string) config('cms.import.locale', Modules\Core\Helpers\LocaleContext::getDefault());
+    $this->locale = (string) config('cms.import.locale', Laraplate\Core\Helpers\LocaleContext::getDefault());
     $this->import = static fn (string $source, int $external_id, string $name, string $slug, ?string $type = null, ?string $deleted_at = null): int => resolve(TagUpserter::class)->upsert(new ImportTagDto(
         externalId: $external_id,
         name: $name,

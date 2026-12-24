@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Observers;
+namespace Laraplate\CMS\Observers;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Contracts\ExtendsContent;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Services\ContentExtensionCascade;
-use Modules\Core\Search\Extensions\ExtensionRegistry;
+use Laraplate\CMS\Contracts\ExtendsContent;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Services\ContentExtensionCascade;
+use Laraplate\Core\Search\Extensions\ExtensionRegistry;
 
 /**
  * Reverse leg of the content-extension lifecycle (C9): a content deleted directly is applied to its

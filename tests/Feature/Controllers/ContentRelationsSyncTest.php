@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
 use Symfony\Component\HttpFoundation\Response;
 
 uses(TestCase::class, RefreshDatabase::class);

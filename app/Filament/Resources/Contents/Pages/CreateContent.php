@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contents\Pages;
+namespace Laraplate\CMS\Filament\Resources\Contents\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\CMS\Filament\Resources\Contents\ContentResource;
-use Modules\Core\Filament\Utils\CreatesRecordFromFormState;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\CMS\Filament\Resources\Contents\ContentResource;
+use Laraplate\Core\Filament\Utils\CreatesRecordFromFormState;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
 use Override;
 
 final class CreateContent extends CreateRecord

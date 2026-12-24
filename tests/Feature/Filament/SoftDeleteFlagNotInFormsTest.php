@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Categories\Pages\CreateCategory;
+use Laraplate\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
+use Laraplate\CMS\Filament\Resources\Locations\Pages\CreateLocation;
+use Laraplate\CMS\Filament\Resources\Presets\Pages\CreatePreset;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\CMS\Filament\Resources\Templates\Pages\CreateTemplate;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Template;
+use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
-use Modules\CMS\Filament\Resources\Categories\Pages\CreateCategory;
-use Modules\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
-use Modules\CMS\Filament\Resources\Locations\Pages\CreateLocation;
-use Modules\CMS\Filament\Resources\Presets\Pages\CreatePreset;
-use Modules\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Modules\CMS\Filament\Resources\Templates\Pages\CreateTemplate;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Template;
-use Modules\Core\Tests\Support\HttpContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 

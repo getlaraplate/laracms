@@ -6,21 +6,21 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Services\Crud\CrudService;
-use Modules\Core\Services\Crud\DTOs\FacetPage;
-use Modules\Core\Services\Crud\DTOs\FacetQuery;
-use Modules\Core\Services\Crud\DTOs\FacetSort;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Services\Crud\CrudService;
+use Laraplate\Core\Services\Crud\DTOs\FacetPage;
+use Laraplate\Core\Services\Crud\DTOs\FacetQuery;
+use Laraplate\Core\Services\Crud\DTOs\FacetSort;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-function content_facet_list_data(Model $model, Request $request): Modules\Core\Casts\ListRequestData
+function content_facet_list_data(Model $model, Request $request): Laraplate\Core\Casts\ListRequestData
 {
-    $data = new ReflectionClass(Modules\Core\Casts\ListRequestData::class)->newInstanceWithoutConstructor();
+    $data = new ReflectionClass(Laraplate\Core\Casts\ListRequestData::class)->newInstanceWithoutConstructor();
 
     $set = static function (object $obj, string $prop, mixed $value): void {
         new ReflectionProperty($obj, $prop)->setValue($obj, $value);
@@ -142,16 +142,16 @@ it('facets contents by content type labelled from the entity accessor foreign ke
         ->and($row['attributes'])->toBe(['entity.name' => 'contents']);
 });
 
-function named_contributor(string $name): Modules\CMS\Models\Contributor
+function named_contributor(string $name): Laraplate\CMS\Models\Contributor
 {
-    $contributor = Modules\CMS\Models\Contributor::factory()->create();
+    $contributor = Laraplate\CMS\Models\Contributor::factory()->create();
     // ContributorFactory now seeds a current-locale translation, so update it in
     // place with the desired slug instead of inserting a second row for the locale.
     $contributor->translations()->updateOrCreate(
         ['locale' => 'en'],
         ['slug' => Illuminate\Support\Str::slug($name), 'components' => []],
     );
-    Modules\CMS\Models\Contributor::query()->whereKey($contributor->id)->update(['name' => $name]);
+    Laraplate\CMS\Models\Contributor::query()->whereKey($contributor->id)->update(['name' => $name]);
 
     return $contributor->refresh();
 }
@@ -189,8 +189,8 @@ it('facets contents by the locations pivot with a base-column label', function (
     app()->setLocale('en');
     setupCMSEntities([EntityType::Contents]);
 
-    $milan = Modules\CMS\Models\Location::factory()->create(['name' => 'Milan']);
-    $rome = Modules\CMS\Models\Location::factory()->create(['name' => 'Rome']);
+    $milan = Laraplate\CMS\Models\Location::factory()->create(['name' => 'Milan']);
+    $rome = Laraplate\CMS\Models\Location::factory()->create(['name' => 'Rome']);
 
     $c1 = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
     $c1->locations()->sync([$milan->id]);

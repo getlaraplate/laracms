@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Enums;
+namespace Laraplate\CMS\Enums;
 
-use Modules\CMS\Import\Support\ImportRecordDecider;
+use Laraplate\CMS\Import\Support\ImportRecordDecider;
 
 /**
  * What an import does with one source record, decided before its detail is fetched.

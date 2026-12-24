@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CMS\Database\Factories\ContentReferenceFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Models\Concerns\SortableTrait;
-use Modules\Core\Overrides\Model;
+use Laraplate\CMS\Database\Factories\ContentReferenceFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Models\Concerns\SortableTrait;
+use Laraplate\Core\Overrides\Model;
 use Override;
 use Spatie\EloquentSortable\Sortable;
 

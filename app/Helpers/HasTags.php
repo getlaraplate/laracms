@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Helpers;
+namespace Laraplate\CMS\Helpers;
 
 use ArrayAccess;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -12,15 +12,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection as SupportCollection;
 use InvalidArgumentException;
-use Modules\CMS\Contracts\Taggable;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Pivot\Taggable as TaggablePivot;
-use Modules\CMS\Models\Tag;
+use Laraplate\CMS\Contracts\Taggable;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Pivot\Taggable as TaggablePivot;
+use Laraplate\CMS\Models\Tag;
 
 /**
  * @phpstan-require-extends \Illuminate\Database\Eloquent\Model
  *
- * @phpstan-require-implements \Modules\CMS\Contracts\Taggable
+ * @phpstan-require-implements \Laraplate\CMS\Contracts\Taggable
  */
 trait HasTags
 {

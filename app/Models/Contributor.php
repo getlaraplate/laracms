@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Contracts\Taggable;
-use Modules\CMS\Database\Factories\ContributorFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Helpers\HasMultimedia;
-use Modules\CMS\Helpers\HasTags;
-use Modules\CMS\Models\Pivot\Contributable;
-use Modules\Core\Contracts\IDynamicEntityTypable;
-use Modules\Core\Contracts\IHidesAttributesFromAnonymous;
-use Modules\Core\Contracts\IPreloadsAppendedRelations;
-use Modules\Core\Contracts\ITranslatableModel;
-use Modules\Core\Models\Concerns\HasTranslatedDynamicContents;
-use Modules\Core\Models\Concerns\HidesAttributesFromAnonymous;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Model;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Contracts\Taggable;
+use Laraplate\CMS\Database\Factories\ContributorFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Helpers\HasMultimedia;
+use Laraplate\CMS\Helpers\HasTags;
+use Laraplate\CMS\Models\Pivot\Contributable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Contracts\IHidesAttributesFromAnonymous;
+use Laraplate\Core\Contracts\IPreloadsAppendedRelations;
+use Laraplate\Core\Contracts\ITranslatableModel;
+use Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents;
+use Laraplate\Core\Models\Concerns\HidesAttributesFromAnonymous;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Model;
 use Override;
 use Spatie\MediaLibrary\HasMedia as IMediable;
 

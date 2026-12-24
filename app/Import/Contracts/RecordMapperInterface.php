@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Contracts;
+namespace Laraplate\CMS\Import\Contracts;
 
-use Modules\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
 
 /**
  * @template TSource of array<string, mixed>

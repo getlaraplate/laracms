@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Upserters;
+namespace Laraplate\CMS\Import\Upserters;
 
-use Modules\CMS\Import\Dto\ImportContributorDto;
-use Modules\CMS\Import\Support\ContributorMatcher;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Models\Contributor;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportContributorDto;
+use Laraplate\CMS\Import\Support\ContributorMatcher;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 
 final class ContributorUpserter
 {
@@ -28,7 +28,7 @@ final class ContributorUpserter
      */
     public function participantModelClasses(): array
     {
-        return [Contributor::class, \Modules\CMS\Models\Translations\ContributorTranslation::class, \Modules\Core\Models\RecordOrigin::class];
+        return [Contributor::class, \Laraplate\CMS\Models\Translations\ContributorTranslation::class, \Laraplate\Core\Models\RecordOrigin::class];
     }
 
     public function upsert(ImportContributorDto $dto, ?ImportConnectionContext $context = null): int

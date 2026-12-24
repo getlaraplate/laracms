@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models\Translations;
+namespace Laraplate\CMS\Models\Translations;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Comment;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Models\Concerns\RecordsChangesOnOwner;
-use Modules\Core\Models\Concerns\TouchesOwnerOnChange;
-use Modules\Core\Overrides\Model;
-use Modules\Core\Services\Translation\Definitions\ITranslated;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Models\Concerns\RecordsChangesOnOwner;
+use Laraplate\Core\Models\Concerns\TouchesOwnerOnChange;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\Core\Services\Translation\Definitions\ITranslated;
 use Override;
 
 /**

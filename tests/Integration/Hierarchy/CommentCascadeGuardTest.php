@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Support\Hierarchy\OwnerCascadeRegistry;
-use Modules\Core\Tests\Support\CascadingForeignKeys;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Support\Hierarchy\OwnerCascadeRegistry;
+use Laraplate\Core\Tests\Support\CascadingForeignKeys;
 
 uses(TestCase::class, RefreshDatabase::class);
 

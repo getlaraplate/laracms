@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Tests\Stubs\ApplicationContent\EvaluationContentCorpus;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\ApplicationContent\Contracts\ApplicationContentRetrievalProviderRegistryInterface;
-use Modules\Core\ApplicationContent\Data\ApplicationContentAuthorization;
-use Modules\Core\ApplicationContent\Data\ApplicationContentQuery;
-use Modules\Core\ApplicationContent\Data\ApplicationContentResult;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\WhereClause;
+use Laraplate\CMS\Tests\Stubs\ApplicationContent\EvaluationContentCorpus;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\ApplicationContent\Contracts\ApplicationContentRetrievalProviderRegistryInterface;
+use Laraplate\Core\ApplicationContent\Data\ApplicationContentAuthorization;
+use Laraplate\Core\ApplicationContent\Data\ApplicationContentQuery;
+use Laraplate\Core\ApplicationContent\Data\ApplicationContentResult;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\WhereClause;
 
 uses(TestCase::class, RefreshDatabase::class);
 

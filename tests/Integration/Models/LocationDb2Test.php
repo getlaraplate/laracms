@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Place;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Place;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 uses(TestCase::class);
 

@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Modules\CMS\Database\Factories\CommentFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Scopes\CommentTranslationScope;
-use Modules\CMS\Services\CommentApprovalCapture;
-use Modules\CMS\Services\ContentRatingService;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Casts\ActionEnum;
-use Modules\Core\Contracts\IHidesAttributesFromAnonymous;
-use Modules\Core\Contracts\INeverVersionedModel;
-use Modules\Core\Contracts\ITranslatableModel;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Concerns\HasApprovals;
-use Modules\Core\Models\Concerns\HasClosureTable;
-use Modules\Core\Models\Concerns\HasTranslations;
-use Modules\Core\Models\Concerns\HidesAttributesFromAnonymous;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Model;
-use Modules\Core\Support\PermissionName;
+use Laraplate\CMS\Database\Factories\CommentFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Scopes\CommentTranslationScope;
+use Laraplate\CMS\Services\CommentApprovalCapture;
+use Laraplate\CMS\Services\ContentRatingService;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Contracts\IHidesAttributesFromAnonymous;
+use Laraplate\Core\Contracts\INeverVersionedModel;
+use Laraplate\Core\Contracts\ITranslatableModel;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Concerns\HasApprovals;
+use Laraplate\Core\Models\Concerns\HasClosureTable;
+use Laraplate\Core\Models\Concerns\HasTranslations;
+use Laraplate\Core\Models\Concerns\HidesAttributesFromAnonymous;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\Core\Support\PermissionName;
 use Override;
 
 /**
@@ -270,7 +270,7 @@ final class Comment extends Model implements IHidesAttributesFromAnonymous, INev
         return $this->translationsToArray($parsed);
     }
 
-    public function applyModificationChanges(\Modules\Core\Models\Modification $modification, bool $approved): void
+    public function applyModificationChanges(\Laraplate\Core\Models\Modification $modification, bool $approved): void
     {
         if (! $approved || ! $this->updateWhenApproved) {
             if ($approved === false) {

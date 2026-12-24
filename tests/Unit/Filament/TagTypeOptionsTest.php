@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Filament\Resources\Tags\Schemas\TagTypeOptions;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Filament\Resources\Tags\Schemas\TagTypeOptions;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Entities\Pages;
+namespace Laraplate\CMS\Filament\Resources\Entities\Pages;
 
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Tables\Grouping\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Resources\Entities\EntityResource;
-use Modules\CMS\Filament\Utils\HasRecords;
-use Modules\CMS\Models\Entity;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Resources\Entities\EntityResource;
+use Laraplate\CMS\Filament\Utils\HasRecords;
+use Laraplate\CMS\Models\Entity;
 use Override;
 
 final class ListEntities extends ListRecords

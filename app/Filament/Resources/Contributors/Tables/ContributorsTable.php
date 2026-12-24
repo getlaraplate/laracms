@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contributors\Tables;
+namespace Laraplate\CMS\Filament\Resources\Contributors\Tables;
 
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
@@ -10,8 +10,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Modules\CMS\Filament\Utils\HasTable;
-use Modules\CMS\Models\Contributor;
+use Laraplate\CMS\Filament\Utils\HasTable;
+use Laraplate\CMS\Models\Contributor;
 
 final class ContributorsTable
 {

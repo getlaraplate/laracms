@@ -5,17 +5,17 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Enums\ImportRecordDecision;
-use Modules\CMS\Enums\ImportUpdateMode;
-use Modules\CMS\Import\Dto\ImportContentDto;
-use Modules\CMS\Import\Dto\ImportGraphDto;
-use Modules\CMS\Import\Pipeline\ImportPipeline;
-use Modules\CMS\Import\Support\ImportIdMap;
-use Modules\CMS\Import\Support\ImportRecordDecider;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\RecordOrigin;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Enums\ImportRecordDecision;
+use Laraplate\CMS\Enums\ImportUpdateMode;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Dto\ImportGraphDto;
+use Laraplate\CMS\Import\Pipeline\ImportPipeline;
+use Laraplate\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Import\Support\ImportRecordDecider;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 

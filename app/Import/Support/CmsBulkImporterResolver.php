@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Contracts\Container\Container;
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
-use Modules\Core\Import\Contracts\BulkImporterResolverInterface;
-use Modules\Core\Import\Support\ContainerBulkImporterResolver;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\Core\Import\Contracts\BulkImporterInterface as CoreBulkImporterInterface;
+use Laraplate\Core\Import\Contracts\BulkImporterResolverInterface;
+use Laraplate\Core\Import\Support\ContainerBulkImporterResolver;
 
 final readonly class CmsBulkImporterResolver implements BulkImporterResolverInterface
 {

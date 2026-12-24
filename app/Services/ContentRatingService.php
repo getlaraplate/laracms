@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\ContentRating;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\ContentRating;
 
 final class ContentRatingService
 {

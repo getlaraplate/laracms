@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Helpers;
+namespace Laraplate\CMS\Helpers;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Modules\Core\Contracts\IPreloadsAppendedRelations;
-use Modules\Core\Helpers\HasMedia;
-use Modules\Core\Models\Media as CmsMedia;
-use Modules\Core\Services\Crud\RelationAuthorizer;
+use Laraplate\Core\Contracts\IPreloadsAppendedRelations;
+use Laraplate\Core\Helpers\HasMedia;
+use Laraplate\Core\Models\Media as CmsMedia;
+use Laraplate\Core\Services\Crud\RelationAuthorizer;
 use Override;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;

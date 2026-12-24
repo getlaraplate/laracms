@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Laraplate\CMS\Actions\Locations\GeocodeLocationAction;
+use Laraplate\CMS\Filament\Resources\Locations\Schemas\LocationForm;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Actions\Locations\GeocodeLocationAction;
-use Modules\CMS\Filament\Resources\Locations\Schemas\LocationForm;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

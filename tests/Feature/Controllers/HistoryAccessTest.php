@@ -7,19 +7,19 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -71,7 +71,7 @@ function historyaccess_record(string $class): Illuminate\Database\Eloquent\Model
 
     return match ($class) {
         Comment::class => Comment::factory()->create(['content_id' => $content->id]),
-        Contributor::class => Contributor::factory()->create(['name' => 'historyaccess_contributor', 'user_id' => Modules\Core\Models\User::factory()->create()->id]),
+        Contributor::class => Contributor::factory()->create(['name' => 'historyaccess_contributor', 'user_id' => Laraplate\Core\Models\User::factory()->create()->id]),
         Content::class => $content,
         default => tap(new Media, static function (Media $media) use ($content): void {
             $media->forceFill([
@@ -112,7 +112,7 @@ function historyaccess_bearer(string $class, array $operations): array
         $role->givePermissionTo(Permission::query()->firstOrCreate(['name' => $name, 'guard_name' => 'api']));
     }
 
-    $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $user->assignRole($role);
 
     return ['Authorization' => 'Bearer ' . $user->fresh()->createToken('historyaccess', $abilities)->plainTextToken];

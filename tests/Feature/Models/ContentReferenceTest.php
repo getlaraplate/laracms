@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentReference;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

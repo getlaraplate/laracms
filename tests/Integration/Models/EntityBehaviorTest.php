@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -30,6 +30,6 @@ it('creates entities through the module factory binding', function (): void {
     $factory_method = new ReflectionMethod(Entity::class, 'newFactory');
     $factory = $factory_method->invoke(null);
 
-    expect($factory)->toBeInstanceOf(Modules\Core\Database\Factories\EntityFactory::class);
+    expect($factory)->toBeInstanceOf(Laraplate\Core\Database\Factories\EntityFactory::class);
     expect($factory->model)->toBe(Entity::class);
 });

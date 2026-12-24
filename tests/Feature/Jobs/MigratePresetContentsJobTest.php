@@ -9,16 +9,16 @@ use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Resources\Presets\Pages\ListPresets;
+use Laraplate\CMS\Jobs\MigratePresetContentsJob;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 use Livewire\Livewire;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Resources\Presets\Pages\ListPresets;
-use Modules\CMS\Jobs\MigratePresetContentsJob;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

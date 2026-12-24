@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Category;
+use Laraplate\CMS\Models\Category;
 
 uses(Tests\TestCase::class, RefreshDatabase::class);
 

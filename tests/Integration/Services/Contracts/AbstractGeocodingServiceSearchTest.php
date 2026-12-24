@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\Contracts\AbstractGeocodingService;
+use Laraplate\CMS\Tests\TestCase;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\Contracts\AbstractGeocodingService;
-use Modules\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

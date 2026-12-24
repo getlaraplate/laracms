@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Locations;
+namespace Laraplate\CMS\Filament\Resources\Locations;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,13 +13,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Filament\Resources\Locations\Pages\CreateLocation;
-use Modules\CMS\Filament\Resources\Locations\Pages\EditLocation;
-use Modules\CMS\Filament\Resources\Locations\Pages\ListLocations;
-use Modules\CMS\Filament\Resources\Locations\Schemas\LocationForm;
-use Modules\CMS\Filament\Resources\Locations\Tables\LocationsTable;
-use Modules\CMS\Models\Location;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Locations\Pages\CreateLocation;
+use Laraplate\CMS\Filament\Resources\Locations\Pages\EditLocation;
+use Laraplate\CMS\Filament\Resources\Locations\Pages\ListLocations;
+use Laraplate\CMS\Filament\Resources\Locations\Schemas\LocationForm;
+use Laraplate\CMS\Filament\Resources\Locations\Tables\LocationsTable;
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

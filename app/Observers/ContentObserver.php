@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Observers;
+namespace Laraplate\CMS\Observers;
 
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Models\Content;
 
 final class ContentObserver
 {

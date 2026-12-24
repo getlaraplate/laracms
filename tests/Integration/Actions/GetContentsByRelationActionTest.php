@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Actions\Contents\GetContentsByRelationAction;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Http\Requests\ListRequest;
+use Laraplate\CMS\Actions\Contents\GetContentsByRelationAction;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Http\Requests\ListRequest;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 
 uses(TestCase::class, RefreshDatabase::class);

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Actions\Locations\GeocodeLocationAction;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Contracts\Geocoding\GeocodingResult;
-use Modules\Core\Contracts\Geocoding\IGeocodingService;
+use Laraplate\CMS\Actions\Locations\GeocodeLocationAction;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Contracts\Geocoding\GeocodingResult;
+use Laraplate\Core\Contracts\Geocoding\IGeocodingService;
 
 uses(TestCase::class);
 
@@ -56,7 +56,7 @@ it('maps a single geocoding result to a location', function (): void {
 
     $location = $action('Rome', null, null, null);
 
-    expect($location)->toBeInstanceOf(Modules\CMS\Models\Location::class)
+    expect($location)->toBeInstanceOf(Laraplate\CMS\Models\Location::class)
         ->and($location->name)->toBe('Rome')
         ->and($location->geolocation)->not->toBeNull();
 });

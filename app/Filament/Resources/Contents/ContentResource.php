@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contents;
+namespace Laraplate\CMS\Filament\Resources\Contents;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,14 +13,14 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Filament\Resources\Contents\Pages\CreateContent;
-use Modules\CMS\Filament\Resources\Contents\Pages\EditContent;
-use Modules\CMS\Filament\Resources\Contents\Pages\ListContents;
-use Modules\CMS\Filament\Resources\Contents\Schemas\ContentForm;
-use Modules\CMS\Filament\Resources\Contents\Tables\ContentsTable;
-use Modules\CMS\Models\Content;
-use Modules\Core\Filament\RelationManagers\MediaRelationManager;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\CreateContent;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\EditContent;
+use Laraplate\CMS\Filament\Resources\Contents\Pages\ListContents;
+use Laraplate\CMS\Filament\Resources\Contents\Schemas\ContentForm;
+use Laraplate\CMS\Filament\Resources\Contents\Tables\ContentsTable;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Filament\RelationManagers\MediaRelationManager;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

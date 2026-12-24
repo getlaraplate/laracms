@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Filament\Widgets\CMSStatsWidget;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Approvals\Operation;
-use Modules\Core\Models\Modification;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Filament\Widgets\CMSStatsWidget;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Models\Modification;
+use Laraplate\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

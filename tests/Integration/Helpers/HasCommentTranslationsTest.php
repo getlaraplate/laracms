@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -20,7 +20,7 @@ it('returns current locale body when translation exists', function (): void {
     // A bare comment: these tests add its translations by hand.
     $comment = new Comment([
         'content_id' => createMinimalTestContentForComments()->id,
-        'user_id' => Modules\Core\Models\User::factory()->create()->id,
+        'user_id' => Laraplate\Core\Models\User::factory()->create()->id,
     ]);
     $comment->setSkipValidation(true);
     $comment->save();
@@ -40,7 +40,7 @@ it('falls back to oldest created translation when current locale missing', funct
     // A bare comment: these tests add its translations by hand.
     $comment = new Comment([
         'content_id' => createMinimalTestContentForComments()->id,
-        'user_id' => Modules\Core\Models\User::factory()->create()->id,
+        'user_id' => Laraplate\Core\Models\User::factory()->create()->id,
     ]);
     $comment->setSkipValidation(true);
     $comment->save();
@@ -65,7 +65,7 @@ it('does not fall back to config app locale when older original is another local
     // A bare comment: these tests add its translations by hand.
     $comment = new Comment([
         'content_id' => createMinimalTestContentForComments()->id,
-        'user_id' => Modules\Core\Models\User::factory()->create()->id,
+        'user_id' => Laraplate\Core\Models\User::factory()->create()->id,
     ]);
     $comment->setSkipValidation(true);
     $comment->save();

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
 use Illuminate\Support\Str;
-use Modules\CMS\Models\Tag;
+use Laraplate\CMS\Models\Tag;
 
 /**
  * In-memory registry of the tag types that have a label and an icon.

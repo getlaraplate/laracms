@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Locations\Pages\EditLocation;
+use Laraplate\CMS\Filament\Resources\Locations\Schemas\LocationForm;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Filament\Resources\Locations\Pages\EditLocation;
-use Modules\CMS\Filament\Resources\Locations\Schemas\LocationForm;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Support\HttpContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 

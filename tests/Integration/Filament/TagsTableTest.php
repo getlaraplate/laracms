@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Filament\Tables\Contracts\HasTable as HasTableContract;
 use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Filament\Resources\Tags\Tables\TagsTable;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\CMS\Filament\Resources\Tags\Tables\TagsTable;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 uses(TestCase::class, RefreshDatabase::class);
 

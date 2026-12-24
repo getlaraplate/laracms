@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Upserters;
+namespace Laraplate\CMS\Import\Upserters;
 
 use InvalidArgumentException;
-use Modules\CMS\Import\Dto\ImportLocationDto;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Import\Support\LocationMatcher;
-use Modules\CMS\Models\Location;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportLocationDto;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Import\Support\LocationMatcher;
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 
 final class LocationUpserter
 {
@@ -26,7 +26,7 @@ final class LocationUpserter
      */
     public function participantModelClasses(): array
     {
-        return [Location::class, \Modules\Core\Models\RecordOrigin::class];
+        return [Location::class, \Laraplate\Core\Models\RecordOrigin::class];
     }
 
     public function upsert(ImportLocationDto $dto, ?ImportConnectionContext $context = null): int

@@ -10,19 +10,19 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -121,7 +121,7 @@ function coverpreload_bearer(array $selectable): array
         $role->givePermissionTo(Permission::query()->firstOrCreate(['name' => $name, 'guard_name' => 'api']));
     }
 
-    $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $user->assignRole($role);
 
     return ['Authorization' => 'Bearer ' . $user->fresh()->createToken('coverpreload', $abilities)->plainTextToken];
@@ -155,7 +155,7 @@ describe('the media queries of a list of contents', function (): void {
     });
 
     it('do not grow with the number of rows, for staff on the app', function (): void {
-        $staff = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+        $staff = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
         $staff->assignRole(Role::query()->where(['name' => config('permission.roles.admin'), 'guard_name' => 'web'])->firstOrFail());
         $staff = $staff->fresh();
 

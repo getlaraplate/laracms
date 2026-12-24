@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models\Pivot;
+namespace Laraplate\CMS\Models\Pivot;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Content;
-use Modules\Core\Models\Concerns\RecordsMembershipOnRoot;
-use Modules\Core\Models\Concerns\TouchesOwnerOnChange;
-use Modules\Core\Overrides\Pivot;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Models\Concerns\RecordsMembershipOnRoot;
+use Laraplate\Core\Models\Concerns\TouchesOwnerOnChange;
+use Laraplate\Core\Overrides\Pivot;
 use Override;
 
 /**

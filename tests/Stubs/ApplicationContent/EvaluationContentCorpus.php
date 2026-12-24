@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests\Stubs\ApplicationContent;
+namespace Laraplate\CMS\Tests\Stubs\ApplicationContent;
 
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
 
 /**
  * The generated content corpus behind the `cms.contents` evaluation dataset in

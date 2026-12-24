@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Http\Controllers;
+namespace Laraplate\CMS\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Services\TagTypeDefinition;
-use Modules\CMS\Services\TagTypeRegistry;
-use Modules\Core\Helpers\ResponseBuilder;
+use Laraplate\CMS\Services\TagTypeDefinition;
+use Laraplate\CMS\Services\TagTypeRegistry;
+use Laraplate\Core\Helpers\ResponseBuilder;
 
 /**
  * Read-only endpoint listing the registered tag types with their translated label and icons.

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Import\Enums\ImportSourceFormat;
-use Modules\Core\Import\Support\ImportRunner;
-use Modules\Core\Models\ImportSession;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Import\Enums\ImportSourceFormat;
+use Laraplate\Core\Import\Support\ImportRunner;
+use Laraplate\Core\Models\ImportSession;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -127,7 +127,7 @@ test('the tag importer reuses by slug a tag of another type and keeps its type',
 });
 
 test('the tag importer does not rename a tag another source brought', function (): void {
-    $tag_id = resolve(Modules\CMS\Import\Upserters\TagUpserter::class)->upsert(new Modules\CMS\Import\Dto\ImportTagDto(
+    $tag_id = resolve(Laraplate\CMS\Import\Upserters\TagUpserter::class)->upsert(new Laraplate\CMS\Import\Dto\ImportTagDto(
         externalId: 117,
         name: 'Libri',
         slug: 'libri',
@@ -152,5 +152,5 @@ test('the tag importer stores the slug a row gives as a slug and finds it again'
 
     expect($again->fresh()->updated_rows)->toBe(1)
         ->and(Tag::query()->count())->toBe(1)
-        ->and(Modules\CMS\Models\Translations\TagTranslation::query()->value('slug'))->toBe('jazz-music');
+        ->and(Laraplate\CMS\Models\Translations\TagTranslation::query()->value('slug'))->toBe('jazz-music');
 });

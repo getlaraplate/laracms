@@ -15,13 +15,18 @@
     }
   ],
   "license": "AGPL-3.0-or-later",
-  "type": "laravel-module",
+  "type": "library",
   "require": {
     "php": ">=8.5",
     "ext-gd": "*",
     "ext-exif": "*",
     "laravel/framework": "^13.0",
-    "php-ffmpeg/php-ffmpeg": "^1.4"
+    "php-ffmpeg/php-ffmpeg": "^1.4",
+    "getlaraplate/laracore": "^2.0",
+    "coolsam/modules": "^5.4",
+    "filament/filament": "^5.6.3",
+    "laravel/scout": "^11.9",
+    "spatie/laravel-permission": "^8.3"
   },
   "suggest": {
     "ext-imagick": "Advanced image processing"
@@ -40,16 +45,16 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\CMS\\": "app/",
-      "Modules\\CMS\\Database\\Factories\\": "database/factories/",
-      "Modules\\CMS\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\CMS\\": "app/",
+      "Laraplate\\CMS\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\CMS\\Database\\Seeders\\": "database/seeders/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\CMS\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\CMS\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\CMS\\Tests\\Stubs\\": "tests/Stubs"
+      "Laraplate\\CMS\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\CMS\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\CMS\\Tests\\Stubs\\": "tests/Stubs"
     },
     "classmap": [
       "tests/TestCase.php"

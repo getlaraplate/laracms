@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Database\Query\Builder;
-use Modules\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Models\Translations\TagTranslation;
 
 /**
  * Cross-source tag deduplication for import upserts.

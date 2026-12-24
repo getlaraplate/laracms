@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Locations\Tables;
+namespace Laraplate\CMS\Filament\Resources\Locations\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\CMS\Models\Location;
-use Modules\Core\Filament\Utils\HasTable;
+use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Filament\Utils\HasTable;
 
 final class LocationsTable
 {

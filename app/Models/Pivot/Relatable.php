@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models\Pivot;
+namespace Laraplate\CMS\Models\Pivot;
 
-use Modules\CMS\Enums\CMSTables;
-use Modules\Core\Overrides\Pivot;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\Core\Overrides\Pivot;
 use Override;
 
 /**

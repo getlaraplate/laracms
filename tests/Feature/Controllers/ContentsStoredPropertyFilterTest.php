@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\FieldType as CoreFieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Models\Role;
-use Modules\Core\Services\Crud\ModelPropertyResolver;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Core\Services\PresetVersioningService;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\FieldType as CoreFieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Services\Crud\ModelPropertyResolver;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Core\Services\PresetVersioningService;
 
 uses(TestCase::class, RefreshDatabase::class);
 

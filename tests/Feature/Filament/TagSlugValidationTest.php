@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\EditTag;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
-use Modules\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Modules\CMS\Filament\Resources\Tags\Pages\EditTag;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Tests\Support\HttpContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 

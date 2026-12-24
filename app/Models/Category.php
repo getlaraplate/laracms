@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models;
+namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Contracts\Taggable;
-use Modules\CMS\Database\Factories\CategoryFactory;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Helpers\HasMultimedia;
-use Modules\CMS\Helpers\HasTags;
-use Modules\CMS\Models\Pivot\Categorizable;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\Core\Contracts\IDynamicEntityTypable;
-use Modules\Core\Contracts\IPreloadsAppendedRelations;
-use Modules\Core\Contracts\ProvidesFacetLabelSources;
-use Modules\Core\Models\Taxonomy;
-use Modules\Core\Services\Crud\DTOs\FacetLabelSource;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Contracts\Taggable;
+use Laraplate\CMS\Database\Factories\CategoryFactory;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Helpers\HasMultimedia;
+use Laraplate\CMS\Helpers\HasTags;
+use Laraplate\CMS\Models\Pivot\Categorizable;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Contracts\IPreloadsAppendedRelations;
+use Laraplate\Core\Contracts\ProvidesFacetLabelSources;
+use Laraplate\Core\Models\Taxonomy;
+use Laraplate\Core\Services\Crud\DTOs\FacetLabelSource;
 use Override;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\MediaLibrary\HasMedia as IMediable;

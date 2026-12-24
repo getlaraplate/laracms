@@ -28,6 +28,20 @@ Content management: entities, presets, contents, categories, comments, media, an
 | **CMS graph provider** (content graph defaults and edge labels) | [Modules/Core/docs/GRAPH_SYSTEM.md](../Core/docs/GRAPH_SYSTEM.md) |
 | **Bulk imports** (`cms:import`, external plugins, dry-run boundary) | [docs/IMPORTS.md](docs/IMPORTS.md) |
 
+## Installation
+
+The module is the Composer package `getlaraplate/laracms`. It requires `getlaraplate/laracore`, which Composer installs with it. In a Laravel 13 application that requires Core, install it through Core's installer:
+
+```bash
+php artisan laraplate:install --modules=cms
+```
+
+The command runs `composer require getlaraplate/laracms` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json` and, once it exists, in the `modules` table, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`.
+
+Before the first `composer require`, read Core's installation guide, `docs/INSTALLING_LARAPLATE.md` in `getlaraplate/laracore`: the two Composer plugins to allow or deny, the global helper functions, and the configuration the command leaves to the application.
+
+In the `laraplate` development host the module is a submodule under `Modules/`; that repository is not an install path.
+
 ## Comment moderation (summary)
 
 ```mermaid
@@ -67,11 +81,11 @@ CMS content search indexes relation data for contributors, categories, tags, and
 
 These filters target indexed relation fields, not arbitrary Eloquent traversal. Core translates them to Elasticsearch nested queries, Typesense nested-field filters, or database `whereHas` / `whereDoesntHave` depending on the active search driver.
 
-A content's references (bibliography) are indexed in the content's search document as the `references` text field: each label and the URL host with the leading `www.` stripped, so searching a cited source (`Nature`, `nature.com`) finds the contents that cite it. Adding, changing or removing a reference re-sends its content. Existing indexes need a rebuild to gain the field: run `php artisan scout:sync-mapping` then `php artisan scout:reindex` for `Modules\CMS\Models\Content`.
+A content's references (bibliography) are indexed in the content's search document as the `references` text field: each label and the URL host with the leading `www.` stripped, so searching a cited source (`Nature`, `nature.com`) finds the contents that cite it. Adding, changing or removing a reference re-sends its content. Existing indexes need a rebuild to gain the field: run `php artisan scout:sync-mapping` then `php artisan scout:reindex` for `Laraplate\CMS\Models\Content`.
 
 `Content` declares `protected ?string $searchDateField = 'valid_from'`, so a search whose query names a date ("articoli del 2024", "marzo 2025", "last month", "latest") is filtered on the start of the content's validity, widened when too little is found (see `Modules/Core/docs/rag/SEARCH_RETRIEVAL_PIPELINE.md`, *Step 2c*). A date passed in the request filters wins over one read from the text.
 
-`Content::embedHeader()` gives the embedding of every chunk a one-line header, `type | title | valid_from (Y-m-d)`, with the title of the locale being embedded (at most 300 characters; a missing part is left out). Categories, tags and contributors are not in the header on purpose: they are loaded only when the bulk indexing path runs, and a header that depended on them would change, and re-embed the content, each time the other path ran. The header is embedding input only: it is not part of the indexed document. It changes the content hash of every content, so after deploying it all contents are re-embedded on their next embedding pass. To do it at once, reindex `Modules\CMS\Models\Content` (`php artisan scout:reindex`); `ai:embeddings:repair` does not, because it never compares hashes. Text fields of an index built before the unstemmed `exact` sub-field are reported by `scout:check-index` until the index is rebuilt (`scout:delete-index`, `scout:index`, `scout:reindex`).
+`Content::embedHeader()` gives the embedding of every chunk a one-line header, `type | title | valid_from (Y-m-d)`, with the title of the locale being embedded (at most 300 characters; a missing part is left out). Categories, tags and contributors are not in the header on purpose: they are loaded only when the bulk indexing path runs, and a header that depended on them would change, and re-embed the content, each time the other path ran. The header is embedding input only: it is not part of the indexed document. It changes the content hash of every content, so after deploying it all contents are re-embedded on their next embedding pass. To do it at once, reindex `Laraplate\CMS\Models\Content` (`php artisan scout:reindex`); `ai:embeddings:repair` does not, because it never compares hashes. Text fields of an index built before the unstemmed `exact` sub-field are reported by `scout:check-index` until the index is rebuilt (`scout:delete-index`, `scout:index`, `scout:reindex`).
 
 ## Public API access (anonymous reader)
 
@@ -98,7 +112,7 @@ A content's `cover` (the first media of the `cover` collection) is an appended a
 
 ## Graph provider
 
-CMS registers `Modules\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested; summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.
+CMS registers `Laraplate\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested; summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.
 
 Graph relation loading follows Core rules: explicit `relations[]` win, provider defaults apply only when relations are omitted, and excluded CMS implementation relations such as translations, history, modifications, locks, and media are not graph-traversable.
 
@@ -108,7 +122,7 @@ The map and tag-graph surfaces (dashboard widgets and the facet alternative-sele
 
 **Map — generic CRUD select, no bespoke endpoint.** The locations map is served by the ordinary list endpoint (`POST app/crud/select/cms/locations`) with a `contents` count aggregate: a column `{ "name": "contents", "type": "count" }` yields a `contents_count` on each row (via Core's dotless main-model relation-count aggregate), and the place-derived `latitude`/`longitude` accessors give the coordinates. The viewport is a `between` filter on `place.latitude`/`place.longitude`; "used" locations are those with a non-zero `contents_count` (filtered client-side). The count honours the related entity's read ACL, so it never counts contents the viewer cannot see. This is why there is no `insights/map/*` route — the CRUD layer already does it.
 
-**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Modules\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` per locale behind a lock (`cms.graph.lock_wait_seconds`, default `10`; a request that times out builds uncached), so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
+**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Laraplate\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` per locale behind a lock (`cms.graph.lock_wait_seconds`, default `10`; a request that times out builds uncached), so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
 
 ## Graph runtime benchmark
 

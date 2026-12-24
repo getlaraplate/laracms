@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import;
+namespace Laraplate\CMS\Import;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ImportEntityNames;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Import\Contracts\EntityImporterInterface;
-use Modules\Core\Import\Enums\ImportRowOutcome;
-use Modules\Core\Import\Enums\OnMissingRelation;
-use Modules\Core\Import\Exceptions\RowImportException;
-use Modules\Core\Import\Support\ImportRowContext;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\Core\Import\Support\RelationValueResolver;
-use Modules\Core\Import\ValueObjects\ExternalRecordIdentity;
-use Modules\Core\Import\ValueObjects\ImportField;
-use Modules\Core\Import\ValueObjects\ImportRelationField;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ImportEntityNames;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Import\Contracts\EntityImporterInterface;
+use Laraplate\Core\Import\Enums\ImportRowOutcome;
+use Laraplate\Core\Import\Enums\OnMissingRelation;
+use Laraplate\Core\Import\Exceptions\RowImportException;
+use Laraplate\Core\Import\Support\ImportRowContext;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\Core\Import\Support\RelationValueResolver;
+use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
+use Laraplate\Core\Import\ValueObjects\ImportField;
+use Laraplate\Core\Import\ValueObjects\ImportRelationField;
 use Override;
 use RuntimeException;
 

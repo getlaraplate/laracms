@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import;
+namespace Laraplate\CMS\Import;
 
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\CMS\Import\Contracts\ModelBoundBulkImporterInterface;
-use Modules\CMS\Import\Contracts\RecordMapperInterface;
-use Modules\CMS\Import\Contracts\SourceIteratorInterface;
-use Modules\CMS\Import\Pipeline\ImportPipeline;
-use Modules\CMS\Import\Support\ImportPostProcessor;
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\ModelBoundBulkImporterInterface;
+use Laraplate\CMS\Import\Contracts\RecordMapperInterface;
+use Laraplate\CMS\Import\Contracts\SourceIteratorInterface;
+use Laraplate\CMS\Import\Pipeline\ImportPipeline;
+use Laraplate\CMS\Import\Support\ImportPostProcessor;
+use Laraplate\CMS\Models\Content;
 use Symfony\Component\Console\Output\OutputInterface;
 
 abstract class AbstractBulkImporter implements BulkImporterInterface, ModelBoundBulkImporterInterface

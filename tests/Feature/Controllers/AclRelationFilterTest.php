@@ -5,23 +5,23 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentReference;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\RelationFilter;
-use Modules\Core\Casts\WhereClause;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\RelationFilter;
+use Laraplate\Core\Casts\WhereClause;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -160,7 +160,7 @@ it('keeps the media of the published contents only, through a MorphTo relation f
         'mime_type' => 'application/pdf',
         'disk' => 'public',
         'size' => 1,
-        'model_type' => 'Modules\\SAO\\Models\\Ticket',
+        'model_type' => 'Laraplate\\SAO\\Models\\Ticket',
         'model_id' => $live->id,
         'custom_properties' => [],
         'manipulations' => [],

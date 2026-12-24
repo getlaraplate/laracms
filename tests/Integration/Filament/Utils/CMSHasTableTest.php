@@ -6,12 +6,12 @@ use App\Models\User;
 use Filament\Tables\Contracts\HasTable as HasTableContract;
 use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
-use Modules\CMS\Tests\Unit\Filament\Utils\CMSHasTableTraitHarness;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\CMS\Tests\Unit\Filament\Utils\CMSHasTableTraitHarness;
 
 uses(TestCase::class, RefreshDatabase::class);
 

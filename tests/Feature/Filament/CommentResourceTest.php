@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laraplate\CMS\Filament\Resources\Comments\CommentResource;
+use Laraplate\CMS\Filament\Resources\Comments\Pages\EditComment;
+use Laraplate\CMS\Filament\Resources\Comments\Pages\ListComments;
+use Laraplate\CMS\Filament\Resources\Contents\ContentResource;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 use Livewire\Livewire;
-use Modules\CMS\Filament\Resources\Comments\CommentResource;
-use Modules\CMS\Filament\Resources\Comments\Pages\EditComment;
-use Modules\CMS\Filament\Resources\Comments\Pages\ListComments;
-use Modules\CMS\Filament\Resources\Contents\ContentResource;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 uses(TestCase::class, RefreshDatabase::class)->group('db2');
 
@@ -96,12 +96,12 @@ it('has multimedia trait', function (): void {
 });
 
 it('has dynamic contents trait', function (): void {
-    expect(class_uses_recursive($this->category))->toContain(Modules\Core\Models\Concerns\HasDynamicContents::class);
+    expect(class_uses_recursive($this->category))->toContain(Laraplate\Core\Models\Concerns\HasDynamicContents::class);
     expect(method_exists($this->category, 'getDynamicFields'))->toBeTrue();
 });
 
 it('has approvals trait', function (): void {
-    expect(class_uses_recursive($this->category))->toContain(Modules\Core\Models\Concerns\HasApprovals::class);
+    expect(class_uses_recursive($this->category))->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
 });
 
 it('has validity trait', function (): void {
@@ -122,7 +122,7 @@ it('has soft deletes trait', function (): void {
 });
 
 it('has sortable trait', function (): void {
-    expect(class_uses_recursive($this->category))->toContain(Modules\Core\Models\Concerns\SortableTrait::class);
+    expect(class_uses_recursive($this->category))->toContain(Laraplate\Core\Models\Concerns\SortableTrait::class);
     expect(method_exists($this->category, 'buildSortQuery'))->toBeTrue();
 });
 

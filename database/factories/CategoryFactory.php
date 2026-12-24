@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\Core\Overrides\Factory;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\Core\Overrides\Factory;
 use Override;
 
 /**
- * @extends \Modules\Core\Overrides\Factory<\Modules\CMS\Models\Category>
+ * @extends \Laraplate\Core\Overrides\Factory<\Laraplate\CMS\Models\Category>
  */
 final class CategoryFactory extends Factory
 {

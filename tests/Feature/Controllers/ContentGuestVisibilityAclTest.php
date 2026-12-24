@@ -9,17 +9,17 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentReference;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\Setting;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentReference;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -130,7 +130,7 @@ it('finds an anonymous caller only the media of the published contents in a sear
     // Also in `open` mode: the ACL of the guest is what narrows the hits, the owner mode is only an extra condition.
     config()->set('core.media.search_visibility', $visibility);
     $all = guestvis_contents();
-    $attachment = guestvis_media('Modules\\SAO\\Models\\Ticket', $all['live']->id);
+    $attachment = guestvis_media('Laraplate\\SAO\\Models\\Ticket', $all['live']->id);
 
     $response = $this->getJson('/api/v1/search/core/media?' . http_build_query(['qs' => 'cover']));
 
@@ -151,7 +151,7 @@ it('shows an anonymous caller the references of the published contents only', fu
 
 it('shows an anonymous caller the media of the published contents only, never a ticket attachment', function (): void {
     $all = guestvis_contents();
-    $attachment = guestvis_media('Modules\\SAO\\Models\\Ticket', $all['live']->id);
+    $attachment = guestvis_media('Laraplate\\SAO\\Models\\Ticket', $all['live']->id);
 
     $response = $this->getJson('/api/v1/select/core/media');
 

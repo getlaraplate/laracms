@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Models\Pivot;
+namespace Laraplate\CMS\Models\Pivot;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphPivot;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Models\Concerns\RecordsMembershipOnRoot;
-use Modules\Core\Models\Concerns\TouchesOwnerOnChange;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Models\Concerns\RecordsMembershipOnRoot;
+use Laraplate\Core\Models\Concerns\TouchesOwnerOnChange;
 use Override;
 
 /**

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

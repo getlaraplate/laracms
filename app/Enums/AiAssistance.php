@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Enums;
+namespace Laraplate\CMS\Enums;
 
 enum AiAssistance: string
 {

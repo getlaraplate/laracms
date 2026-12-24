@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Casts\ListRequestData;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Services\Crud\QueryBuilder;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Casts\ListRequestData;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Services\Crud\QueryBuilder;
 
 uses(TestCase::class, RefreshDatabase::class);
 

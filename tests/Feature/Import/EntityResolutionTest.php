@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ImportEntityNames;
-use Modules\CMS\Import\Support\ImportPresetProvisioner;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Services\DynamicContentsService;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ImportEntityNames;
+use Laraplate\CMS\Import\Support\ImportPresetProvisioner;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);
 

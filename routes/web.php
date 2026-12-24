@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Modules\CMS\Http\Controllers\InsightsController;
-use Modules\CMS\Http\Controllers\LocationsController;
-use Modules\CMS\Http\Controllers\TagTypesController;
+use Laraplate\CMS\Http\Controllers\InsightsController;
+use Laraplate\CMS\Http\Controllers\LocationsController;
+use Laraplate\CMS\Http\Controllers\TagTypesController;
 
 /*
 |--------------------------------------------------------------------------

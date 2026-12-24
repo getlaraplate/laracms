@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

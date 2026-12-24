@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contents\Tables;
+namespace Laraplate\CMS\Filament\Resources\Contents\Tables;
 
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Collection as SupportCollection;
-use Modules\CMS\Filament\Utils\HasTable;
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Filament\Utils\HasTable;
+use Laraplate\CMS\Models\Content;
 
 final class ContentsTable
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Casts\FieldType;
+use Laraplate\Core\Casts\FieldType;
 
 it('maps field types to validation rule fragments', function (): void {
     expect(FieldType::Text->getRule())->toBe('string');

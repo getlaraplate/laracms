@@ -7,22 +7,22 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Enums\AiAssistance;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Models\Translations\ContentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Events\ModelRequiresIndexing;
-use Modules\Core\Events\TranslationRequiresReembedding;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Enums\AiAssistance;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Models\Translations\ContentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Events\ModelRequiresIndexing;
+use Laraplate\Core\Events\TranslationRequiresReembedding;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-// The observer fires Modules\Core\Events\TranslationRequiresReembedding, which
-// Modules\AI's HandleTranslationReembeddingListener turns into a real
+// The observer fires Laraplate\Core\Events\TranslationRequiresReembedding, which
+// Laraplate\AI's HandleTranslationReembeddingListener turns into a real
 // GenerateEmbeddingsJob::dispatch() — executed synchronously under the test
 // suite's QUEUE_CONNECTION=sync. Fake the queue for every test in this file up
 // front so that setup helpers (which create/update ContentTranslation rows and

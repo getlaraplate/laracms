@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Jobs;
+namespace Laraplate\CMS\Jobs;
 
 use DateTimeInterface;
 use Illuminate\Bus\Queueable;
@@ -13,9 +13,9 @@ use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\NominatimService;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\NominatimService;
 use Throwable;
 
 /**

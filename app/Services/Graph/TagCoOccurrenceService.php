@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services\Graph;
+namespace Laraplate\CMS\Services\Graph;
 
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Enums\CMSTables;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Cache\CacheManager;
+use Laraplate\CMS\Enums\CMSTables;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Cache\CacheManager;
 
 /**
  * Builds the tag adjacency graph: tags are nodes weighted by how many contents use

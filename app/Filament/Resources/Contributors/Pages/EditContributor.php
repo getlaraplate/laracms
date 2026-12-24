@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Contributors\Pages;
+namespace Laraplate\CMS\Filament\Resources\Contributors\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
-use Modules\CMS\Filament\Resources\Contributors\ContributorResource;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Filament\Utils\UpdatesRecordFromFormState;
+use Laraplate\CMS\Filament\Resources\Contributors\ContributorResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Filament\Utils\UpdatesRecordFromFormState;
 use Override;
 
 final class EditContributor extends EditRecord

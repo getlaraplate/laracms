@@ -71,7 +71,7 @@ Does **not** dispatch events directly — Core emits `ModificationRequiresModera
 
 **Path:** `app/Services/CommentModerationContextBuilder.php`
 
-Implements `Modules\Core\Contracts\ModerationContextBuilder`:
+Implements `Laraplate\Core\Contracts\ModerationContextBuilder`:
 
 ```php
 public function supports(Modification $modification): bool

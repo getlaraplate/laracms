@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Locations\Pages;
+namespace Laraplate\CMS\Filament\Resources\Locations\Pages;
 
 use Filament\Resources\Pages\ListRecords;
-use Modules\CMS\Filament\Resources\Locations\LocationResource;
-use Modules\CMS\Filament\Utils\HasRecords;
+use Laraplate\CMS\Filament\Resources\Locations\LocationResource;
+use Laraplate\CMS\Filament\Utils\HasRecords;
 use Override;
 
 final class ListLocations extends ListRecords

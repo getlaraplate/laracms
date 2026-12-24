@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
+use Laraplate\Core\Database\Factories\Concerns\HasUniqueFactoryValues;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\Core\Database\Factories\Concerns\HasUniqueFactoryValues;
 use Override;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\Modules\CMS\Models\Location>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\Laraplate\CMS\Models\Location>
  */
 final class LocationFactory extends Factory
 {
@@ -21,7 +21,7 @@ final class LocationFactory extends Factory
      * The name of the factory's corresponding model.
      */
     #[Override]
-    protected $model = \Modules\CMS\Models\Location::class;
+    protected $model = \Laraplate\CMS\Models\Location::class;
 
     /**
      * Define the model's default state.

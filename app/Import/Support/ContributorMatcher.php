@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Database\ConnectionInterface;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Translations\ContributorTranslation;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Translations\ContributorTranslation;
 
 /**
  * Cross-source contributor deduplication for import upserts.

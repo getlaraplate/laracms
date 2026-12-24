@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 /**
  * Canonical CMS entity names used by import DTOs and {@see EntityPresetResolver}.

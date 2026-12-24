@@ -9,10 +9,10 @@ Design record: `docs/superpowers/specs/2026-09-17-cms-content-extension-seam-des
 C1–C18) and `docs/superpowers/specs/2026-11-17-extended-entity-search-design.md` (decisions XS1–XS17: search and
 list of extenders, the host side of the seam in Core).
 
-The host side of the seam is generic and lives in Core: `Content` implements `Modules\Core\Contracts\IExtendableModel`
-with the `Modules\Core\Models\Concerns\HasExtensions` trait and declares only its type column. The extender side
+The host side of the seam is generic and lives in Core: `Content` implements `Laraplate\Core\Contracts\IExtendableModel`
+with the `Laraplate\Core\Models\Concerns\HasExtensions` trait and declares only its type column. The extender side
 (`ExtendsContentTrait`, the save bridge, the lifecycle cascade) stays in CMS and implements
-`Modules\Core\Contracts\IExtendsModel`.
+`Laraplate\Core\Contracts\IExtendsModel`.
 
 ## How it works
 
@@ -129,7 +129,7 @@ the same merge to the CRUD API, so a client never has to know the content is a s
   that already use it. The content serializes through its own rules, so a key it hides is not overlaid. Like
   the translation and place overlays, the overlay does not follow the `columns` a client requests. An
   unloaded content adds nothing and never triggers a lazy load.
-- **Filters.** The extender implements `Modules\Core\Contracts\IMountsRelatedAttributes`
+- **Filters.** The extender implements `Laraplate\Core\Contracts\IMountsRelatedAttributes`
   (`mountedRelation()` is `content`, `isMountedAttribute()` is "not a native key"). A plain filter property
   the extender does not own (`title`, `slug`, a dynamic field) becomes the same filter on `content`, which
   resolves it in the locale of the request (see `Modules/Core/docs/CRUD_SYSTEM.md`, "Translated and Dynamic

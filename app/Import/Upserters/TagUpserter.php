@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Upserters;
+namespace Laraplate\CMS\Import\Upserters;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Log;
-use Modules\CMS\Import\Dto\ImportTagDto;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportConnectionContext;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Import\Support\TagMatcher;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\Core\Import\Support\ImportFingerprint;
+use Laraplate\CMS\Import\Dto\ImportTagDto;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportConnectionContext;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Import\Support\TagMatcher;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\Core\Import\Support\ImportFingerprint;
 
 final class TagUpserter
 {
@@ -30,7 +30,7 @@ final class TagUpserter
      */
     public function participantModelClasses(): array
     {
-        return [Tag::class, TagTranslation::class, \Modules\Core\Models\RecordOrigin::class];
+        return [Tag::class, TagTranslation::class, \Laraplate\Core\Models\RecordOrigin::class];
     }
 
     /**

@@ -6,12 +6,12 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Console\ImportCommand;
-use Modules\CMS\Import\Support\SiblingImportersDiscovery;
-use Modules\CMS\Tests\Feature\Import\Stubs\FakeBulkImporter;
-use Modules\CMS\Tests\Feature\Import\Stubs\FakeImportRow;
-use Modules\CMS\Tests\Feature\Import\Stubs\LegacyFakeBulkImporter;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Console\ImportCommand;
+use Laraplate\CMS\Import\Support\SiblingImportersDiscovery;
+use Laraplate\CMS\Tests\Feature\Import\Stubs\FakeBulkImporter;
+use Laraplate\CMS\Tests\Feature\Import\Stubs\FakeImportRow;
+use Laraplate\CMS\Tests\Feature\Import\Stubs\LegacyFakeBulkImporter;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -233,8 +233,8 @@ declare(strict_types=1);
 namespace Demo\Importers;
 
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Import\Contracts\BulkImporterInterface;
-use Modules\CMS\Tests\Feature\Import\Stubs\FakeImportRow;
+use Laraplate\CMS\Import\Contracts\BulkImporterInterface;
+use Laraplate\CMS\Tests\Feature\Import\Stubs\FakeImportRow;
 
 final class SelectableBulkImporter implements BulkImporterInterface
 {

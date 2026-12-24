@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Http\Controllers;
+namespace Laraplate\CMS\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Http\Requests\TagGraphRequest;
-use Modules\CMS\Services\Graph\TagCoOccurrenceService;
-use Modules\Core\Helpers\ResponseBuilder;
+use Laraplate\CMS\Http\Requests\TagGraphRequest;
+use Laraplate\CMS\Services\Graph\TagCoOccurrenceService;
+use Laraplate\Core\Helpers\ResponseBuilder;
 
 /**
  * Read-only endpoint backing the CMS tag-graph surfaces (the tag graph dashboard

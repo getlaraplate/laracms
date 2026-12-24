@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Models\Category;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class);
 

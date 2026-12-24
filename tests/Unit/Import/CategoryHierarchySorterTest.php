@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\CMS\Import\Dto\ImportCategoryDto;
-use Modules\CMS\Import\Support\CategoryHierarchySorter;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Support\CategoryHierarchySorter;
 
 it('sorts parent categories before children', function (): void {
     $sorter = new CategoryHierarchySorter();

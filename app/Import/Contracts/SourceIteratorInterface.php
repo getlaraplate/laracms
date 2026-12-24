@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Contracts;
+namespace Laraplate\CMS\Import\Contracts;
 
 use Iterator;
 

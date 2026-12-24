@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Jobs;
+namespace Laraplate\CMS\Jobs;
 
 use DateTimeInterface;
 use Illuminate\Bus\Queueable;
@@ -13,7 +13,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Models\Preset;
+use Laraplate\CMS\Models\Preset;
 
 /**
  * Moves the contents of a preset to the preset's active presettable version, one `chunkById(1000)` page per

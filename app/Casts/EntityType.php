@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Casts;
+namespace Laraplate\CMS\Casts;
 
-use Modules\Core\Contracts\IDynamicEntityTypable;
+use Laraplate\Core\Contracts\IDynamicEntityTypable;
 
 enum EntityType: string implements IDynamicEntityTypable
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Tests;
+namespace Laraplate\CMS\Tests;
 
 /**
  * CMS tests use the full Laraplate application bootstrap (same as production).

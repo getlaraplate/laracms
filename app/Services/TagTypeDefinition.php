@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
-use Modules\CMS\Models\Tag;
+use Laraplate\CMS\Models\Tag;
 
 /**
  * One registered tag type: its normalized slug, the lang key of its label and the icon of each icon set

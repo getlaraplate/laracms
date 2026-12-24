@@ -6,19 +6,19 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Services\Crud\CrudService;
-use Modules\Core\Services\Crud\DTOs\FacetPage;
-use Modules\Core\Services\Crud\DTOs\FacetQuery;
-use Modules\Core\Services\Crud\DTOs\FacetSort;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Services\Crud\CrudService;
+use Laraplate\Core\Services\Crud\DTOs\FacetPage;
+use Laraplate\Core\Services\Crud\DTOs\FacetQuery;
+use Laraplate\Core\Services\Crud\DTOs\FacetSort;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-function location_facet_list_data(Model $model, Request $request): Modules\Core\Casts\ListRequestData
+function location_facet_list_data(Model $model, Request $request): Laraplate\Core\Casts\ListRequestData
 {
-    $data = new ReflectionClass(Modules\Core\Casts\ListRequestData::class)->newInstanceWithoutConstructor();
+    $data = new ReflectionClass(Laraplate\Core\Casts\ListRequestData::class)->newInstanceWithoutConstructor();
 
     $set = static function (object $obj, string $prop, mixed $value): void {
         new ReflectionProperty($obj, $prop)->setValue($obj, $value);

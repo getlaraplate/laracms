@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Database\Factories;
+namespace Laraplate\CMS\Database\Factories;
 
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Database\Factories\Concerns\HasUniqueFactoryValues;
-use Modules\Core\Overrides\Factory;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Database\Factories\Concerns\HasUniqueFactoryValues;
+use Laraplate\Core\Overrides\Factory;
 use Override;
 
 /**
- * @extends \Modules\Core\Overrides\Factory<\Modules\CMS\Models\Tag>
+ * @extends \Laraplate\Core\Overrides\Factory<\Laraplate\CMS\Models\Tag>
  */
 final class TagFactory extends Factory
 {

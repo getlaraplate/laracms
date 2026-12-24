@@ -6,15 +6,15 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Filament\Resources\Contributors\ContributorResource;
-use Modules\CMS\Filament\Resources\Entities\EntityResource;
-use Modules\CMS\Filament\Resources\Locations\LocationResource;
-use Modules\CMS\Filament\Resources\Tags\TagResource;
-use Modules\CMS\Filament\Resources\Templates\TemplateResource;
-use Modules\CMS\Filament\Widgets\CMSStatsWidget;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
+use Laraplate\CMS\Filament\Resources\Contributors\ContributorResource;
+use Laraplate\CMS\Filament\Resources\Entities\EntityResource;
+use Laraplate\CMS\Filament\Resources\Locations\LocationResource;
+use Laraplate\CMS\Filament\Resources\Tags\TagResource;
+use Laraplate\CMS\Filament\Resources\Templates\TemplateResource;
+use Laraplate\CMS\Filament\Widgets\CMSStatsWidget;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
 
 uses(TestCase::class, RefreshDatabase::class);
 

@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\Stubs\ContentExtension\StubExtendedThing;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Events\ModelRequiresIndexing;
-use Modules\Core\Search\Extensions\ExtensionRegistry;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\Stubs\ContentExtension\StubExtendedThing;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Events\ModelRequiresIndexing;
+use Laraplate\Core\Search\Extensions\ExtensionRegistry;
 
 uses(TestCase::class, RefreshDatabase::class);
 

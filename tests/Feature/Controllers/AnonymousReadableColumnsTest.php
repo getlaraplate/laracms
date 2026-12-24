@@ -7,18 +7,18 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -129,7 +129,7 @@ it('lets a token holding the update permission of media facet on the columns of 
         $role->givePermissionTo(Permission::query()->firstOrCreate(['name' => PermissionName::forClass(Media::class, $operation), 'guard_name' => 'api']));
     }
 
-    $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $user->assignRole($role);
     $abilities = $user->fresh()->getAllPermissions()->where('guard_name', 'api')->pluck('name')->all();
 
@@ -144,7 +144,7 @@ it('lets a token holding the update permission of media facet on the columns of 
 
 it('lets staff on the app facet on the author of a comment', function (): void {
     Comment::factory()->create(['content_id' => readcols_content()->id]);
-    $staff = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $staff = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $staff->assignRole(Role::query()->where(['name' => config('permission.roles.admin'), 'guard_name' => 'web'])->firstOrFail());
 
     $this->actingAs($staff->fresh())
@@ -154,7 +154,7 @@ it('lets staff on the app facet on the author of a comment', function (): void {
 
 it('never returns the embeddings of a content, as a relation explicitly requested', function (): void {
     $content = readcols_content();
-    $embedding = Modules\Core\Models\ModelEmbedding::factory()->make(['embedding' => [0.1234, 0.5678, 0.9012], 'model_key' => 'readcols-model-key']);
+    $embedding = Laraplate\Core\Models\ModelEmbedding::factory()->make(['embedding' => [0.1234, 0.5678, 0.9012], 'model_key' => 'readcols-model-key']);
     $embedding->forceFill(['model_type' => $content->getMorphClass(), 'model_id' => $content->getKey()])->save();
 
     $response = $this->getJson(readcols_url('/api/v1/select/cms/contents', ['relations' => ['embeddings']]));

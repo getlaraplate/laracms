@@ -8,22 +8,22 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\ContentRating;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Database\Seeders\CoreDatabaseSeeder;
-use Modules\Core\Models\Media;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\Core\Support\PermissionName;
-use Modules\Core\Tests\Support\FakeVectorProfile;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\ContentRating;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Media;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -85,7 +85,7 @@ function hiddenattrs_media(Content $content, string $collection): Media
  */
 function hiddenattrs_staff(): User
 {
-    $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+    $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
     $user->assignRole(Role::query()->where(['name' => config('permission.roles.admin'), 'guard_name' => 'web'])->firstOrFail());
 
     return $user->fresh();
@@ -109,7 +109,7 @@ function hiddenattrs_contributor(): Contributor
 {
     $entity = Entity::query()->where('name', 'contributor')->firstOrFail();
     $presettable = Presettable::query()->where('entity_id', $entity->id)->firstOrFail();
-    $user = Modules\Core\Models\User::factory()->create(['name' => 'hiddenattrs_author']);
+    $user = Laraplate\Core\Models\User::factory()->create(['name' => 'hiddenattrs_author']);
     $contributor = Contributor::factory()->create(['name' => 'hiddenattrs_contributor', 'user_id' => $user->id]);
     DB::table($contributor->getTable())->where('id', $contributor->id)->update([
         'entity_id' => $entity->id,
@@ -273,7 +273,7 @@ describe('the media of a content on the api', function (): void {
             }
         }
 
-        $user = User::query()->findOrFail(Modules\Core\Models\User::factory()->create()->getKey());
+        $user = User::query()->findOrFail(Laraplate\Core\Models\User::factory()->create()->getKey());
         $user->assignRole($role);
         $user = $user->fresh();
         $abilities = $user->getAllPermissions()->where('guard_name', 'api')->pluck('name')->all();

@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\Translations\CommentTranslation;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\Translations\CommentTranslation;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Helpers\LocaleContext;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
     $this->content = createMinimalTestContentForComments();
-    $this->user = Modules\Core\Models\User::factory()->create();
+    $this->user = Laraplate\Core\Models\User::factory()->create();
 });
 
 it('resolves content and user relations', function (): void {

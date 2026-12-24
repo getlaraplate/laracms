@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Tags;
+namespace Laraplate\CMS\Filament\Resources\Tags;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -13,13 +13,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Modules\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Modules\CMS\Filament\Resources\Tags\Pages\EditTag;
-use Modules\CMS\Filament\Resources\Tags\Pages\ListTags;
-use Modules\CMS\Filament\Resources\Tags\Schemas\TagForm;
-use Modules\CMS\Filament\Resources\Tags\Tables\TagsTable;
-use Modules\CMS\Models\Tag;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\EditTag;
+use Laraplate\CMS\Filament\Resources\Tags\Pages\ListTags;
+use Laraplate\CMS\Filament\Resources\Tags\Schemas\TagForm;
+use Laraplate\CMS\Filament\Resources\Tags\Tables\TagsTable;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
 

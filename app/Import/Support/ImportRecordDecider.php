@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\CMS\Enums\ImportRecordDecision;
-use Modules\CMS\Enums\ImportUpdateMode;
-use Modules\CMS\Import\Dto\ImportRecordCheck;
-use Modules\Core\Import\Support\ImportFingerprint;
-use Modules\Core\Import\Support\RecordOriginRegistry;
-use Modules\Core\Import\ValueObjects\RecordOriginSnapshot;
+use Laraplate\CMS\Enums\ImportRecordDecision;
+use Laraplate\CMS\Enums\ImportUpdateMode;
+use Laraplate\CMS\Import\Dto\ImportRecordCheck;
+use Laraplate\Core\Import\Support\ImportFingerprint;
+use Laraplate\Core\Import\Support\RecordOriginRegistry;
+use Laraplate\Core\Import\ValueObjects\RecordOriginSnapshot;
 use Throwable;
 
 /**

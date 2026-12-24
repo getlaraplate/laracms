@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Analytics;
+namespace Laraplate\CMS\Analytics;
 
 use Illuminate\Support\Facades\Cache;
 use JsonException;
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Models\Content;
 
 final class ContentAnalytics extends AbstractAnalytics
 {

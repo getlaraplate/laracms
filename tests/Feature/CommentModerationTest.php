@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 use Illuminate\Support\Facades\Event;
-use Modules\CMS\Models\Comment;
-use Modules\CMS\Models\ContentRating;
-use Modules\Core\Events\ModificationApproved;
-use Modules\Core\Events\ModificationRequiresModeration;
-use Modules\Core\Models\Modification;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
+use Laraplate\CMS\Models\Comment;
+use Laraplate\CMS\Models\ContentRating;
+use Laraplate\Core\Events\ModificationApproved;
+use Laraplate\Core\Events\ModificationRequiresModeration;
+use Laraplate\Core\Models\Modification;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
 
 beforeEach(function (): void {
     CrudApiExposure::enable();
     Config::set('app.locale', 'en');
-    Modules\Core\Helpers\LocaleContext::set('en');
+    Laraplate\Core\Helpers\LocaleContext::set('en');
     $this->content = createMinimalTestContentForComments();
     $this->author = User::factory()->create();
     $this->moderator = User::factory()->create();
@@ -183,7 +183,7 @@ it('lets the author delete a comment without approval', function (): void {
         'content_id' => $this->content->id,
         'user_id' => $this->author->id,
     ]);
-    Modules\Core\Tests\Support\HttpContext::pretendHttpRequest();
+    Laraplate\Core\Tests\Support\HttpContext::pretendHttpRequest();
 
     expect($comment->delete())->toBeTrue()
         ->and($comment->pendingModification())->toBeNull()
@@ -197,8 +197,8 @@ it('lets the author delete a comment without approval', function (): void {
  */
 it('moderates a comment end to end through the CRUD API', function (): void {
     foreach (['select', 'insert'] as $action) {
-        $permission = Modules\Core\Support\PermissionName::forModel(new Comment, $action);
-        Modules\Core\Models\Permission::findOrCreate($permission, 'web');
+        $permission = Laraplate\Core\Support\PermissionName::forModel(new Comment, $action);
+        Laraplate\Core\Models\Permission::findOrCreate($permission, 'web');
         $this->author->givePermissionTo($permission);
     }
 
@@ -226,8 +226,8 @@ it('moderates a comment end to end through the CRUD API', function (): void {
 });
 
 it('refuses a comment the rules reject before it reaches moderation', function (array $override): void {
-    $permission = Modules\Core\Support\PermissionName::forModel(new Comment, 'insert');
-    Modules\Core\Models\Permission::findOrCreate($permission, 'web');
+    $permission = Laraplate\Core\Support\PermissionName::forModel(new Comment, 'insert');
+    Laraplate\Core\Models\Permission::findOrCreate($permission, 'web');
     $this->author->givePermissionTo($permission);
 
     $payload = array_filter(

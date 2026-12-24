@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Contracts;
+namespace Laraplate\CMS\Contracts;
 
 use ArrayAccess;
-use Modules\CMS\Models\Tag;
+use Laraplate\CMS\Models\Tag;
 
 /**
- * Implemented by models using {@see \Modules\CMS\Helpers\HasTags} so lifecycle callbacks are typed.
+ * Implemented by models using {@see \Laraplate\CMS\Helpers\HasTags} so lifecycle callbacks are typed.
  *
  * @property list<string|Tag> $queuedTags
  */

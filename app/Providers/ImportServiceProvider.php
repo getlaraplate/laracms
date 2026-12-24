@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Providers;
+namespace Laraplate\CMS\Providers;
 
-use Modules\CMS\Import\Support\CategoryHierarchySorter;
-use Modules\CMS\Import\Support\ContributorDefaults;
-use Modules\CMS\Import\Support\ContributorMatcher;
-use Modules\CMS\Import\Support\DefaultContributorProvisioner;
-use Modules\CMS\Import\Support\EntityPresetResolver;
-use Modules\CMS\Import\Support\ExternalReferenceLocator;
-use Modules\CMS\Import\Support\ImportIdMap;
-use Modules\CMS\Import\Support\ImportPostProcessor;
-use Modules\CMS\Import\Support\ImportPresetProvisioner;
-use Modules\CMS\Import\Support\ImportReferenceResolver;
-use Modules\CMS\Import\Support\RelatedContentResolver;
-use Modules\CMS\Import\Upserters\CategoryUpserter;
-use Modules\CMS\Import\Upserters\ContentUpserter;
-use Modules\CMS\Import\Upserters\ContributorUpserter;
-use Modules\CMS\Import\Upserters\LocationUpserter;
-use Modules\CMS\Import\Upserters\TagUpserter;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Import\Support\CategoryHierarchySorter;
+use Laraplate\CMS\Import\Support\ContributorDefaults;
+use Laraplate\CMS\Import\Support\ContributorMatcher;
+use Laraplate\CMS\Import\Support\DefaultContributorProvisioner;
+use Laraplate\CMS\Import\Support\EntityPresetResolver;
+use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
+use Laraplate\CMS\Import\Support\ImportIdMap;
+use Laraplate\CMS\Import\Support\ImportPostProcessor;
+use Laraplate\CMS\Import\Support\ImportPresetProvisioner;
+use Laraplate\CMS\Import\Support\ImportReferenceResolver;
+use Laraplate\CMS\Import\Support\RelatedContentResolver;
+use Laraplate\CMS\Import\Upserters\CategoryUpserter;
+use Laraplate\CMS\Import\Upserters\ContentUpserter;
+use Laraplate\CMS\Import\Upserters\ContributorUpserter;
+use Laraplate\CMS\Import\Upserters\LocationUpserter;
+use Laraplate\CMS\Import\Upserters\TagUpserter;
+use Laraplate\Core\Helpers\LocaleContext;
 use Override;
 
 final class ImportServiceProvider extends \Illuminate\Support\ServiceProvider

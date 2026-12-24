@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Services;
+namespace Laraplate\CMS\Services;
 
 use Throwable;
 
 /**
  * Shared re-entrancy guard for the content-extension lifecycle (C10).
  *
- * The extender→content cascade (in {@see \Modules\CMS\Models\Concerns\ExtendsContentTrait}) and the
- * content→extender reverse handler (in {@see \Modules\CMS\Observers\ContentExtensionObserver}) both
+ * The extender→content cascade (in {@see \Laraplate\CMS\Models\Concerns\ExtendsContentTrait}) and the
+ * content→extender reverse handler (in {@see \Laraplate\CMS\Observers\ContentExtensionObserver}) both
  * check this flag so that a deletion travelling one direction does not re-trigger the other and loop.
  */
 final class ContentExtensionCascade

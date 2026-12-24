@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Import\Dto\ImportRelatedContentDto;
-use Modules\CMS\Models\Content;
+use Laraplate\CMS\Import\Dto\ImportRelatedContentDto;
+use Laraplate\CMS\Models\Content;
 
 final class RelatedContentResolver
 {

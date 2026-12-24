@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Contributor;
 
 /**
  * Ensures the canonical default contributor exists for import fallbacks.

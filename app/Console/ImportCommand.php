@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Console;
+namespace Laraplate\CMS\Console;
 
-use Modules\CMS\Import\Support\CmsBulkImporterResolver;
-use Modules\CMS\Import\Support\SiblingImportersDiscovery;
-use Modules\Core\Console\AbstractImportCommand;
-use Modules\Core\Import\Support\BulkImportRunner;
+use Laraplate\CMS\Import\Support\CmsBulkImporterResolver;
+use Laraplate\CMS\Import\Support\SiblingImportersDiscovery;
+use Laraplate\Core\Console\AbstractImportCommand;
+use Laraplate\Core\Import\Support\BulkImportRunner;
 use Override;
 
 final class ImportCommand extends AbstractImportCommand
@@ -16,7 +16,7 @@ final class ImportCommand extends AbstractImportCommand
     protected $name = 'cms:import';
 
     #[Override]
-    protected $description = 'Run a bulk content import through an external importer plugin <fg=cyan>(📰 Modules\\CMS)</fg=cyan>';
+    protected $description = 'Run a bulk content import through an external importer plugin <fg=cyan>(📰 Laraplate\\CMS)</fg=cyan>';
 
     public function __construct(
         BulkImportRunner $runner,

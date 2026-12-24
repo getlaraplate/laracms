@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\Stubs\ContentExtension\StubExtendedThing;
-use Modules\CMS\Tests\TestCase;
-use Modules\Core\Search\Extensions\ExtensionDocumentCheck;
-use Modules\Core\Search\Extensions\ExtensionRegistry;
-use Modules\Core\Search\Schema\FieldType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\Stubs\ContentExtension\StubExtendedThing;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Search\Extensions\ExtensionDocumentCheck;
+use Laraplate\Core\Search\Extensions\ExtensionRegistry;
+use Laraplate\Core\Search\Schema\FieldType;
 
 uses(TestCase::class, RefreshDatabase::class);
 

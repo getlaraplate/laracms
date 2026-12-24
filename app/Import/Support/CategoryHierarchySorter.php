@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
-use Modules\CMS\Import\Dto\ImportCategoryDto;
+use Laraplate\CMS\Import\Dto\ImportCategoryDto;
 
 final class CategoryHierarchySorter
 {

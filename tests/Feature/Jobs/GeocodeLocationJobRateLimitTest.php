@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
-use Modules\CMS\Jobs\GeocodeLocationJob;
-use Modules\CMS\Models\Location;
-use Modules\CMS\Services\NominatimService;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Jobs\GeocodeLocationJob;
+use Laraplate\CMS\Models\Location;
+use Laraplate\CMS\Services\NominatimService;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 

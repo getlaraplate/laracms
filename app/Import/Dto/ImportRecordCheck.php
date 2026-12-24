@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Dto;
+namespace Laraplate\CMS\Import\Dto;
 
-use Modules\CMS\Enums\ImportRecordDecision;
+use Laraplate\CMS\Enums\ImportRecordDecision;
 
 /**
  * The decision for one source record, with what a later fingerprint check needs:

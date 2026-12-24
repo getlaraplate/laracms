@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Log;
-use Modules\CMS\Import\Dto\ImportContentDto;
-use Modules\CMS\Import\Support\ImportProgressLogger;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Import\Dto\ImportContentDto;
+use Laraplate\CMS\Import\Support\ImportProgressLogger;
+use Laraplate\CMS\Tests\TestCase;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 uses(TestCase::class);

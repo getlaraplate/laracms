@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Templates\Tables;
+namespace Laraplate\CMS\Filament\Resources\Templates\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\CMS\Filament\Utils\HasTable;
+use Laraplate\CMS\Filament\Utils\HasTable;
 
 final class TemplatesTable
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Jobs;
+namespace Laraplate\CMS\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Support\Collection;
-use Modules\CMS\Models\Content;
-use Modules\Core\Authorization\RetrievedSelectGuard;
-use Modules\Core\Search\Jobs\CommonSearchJob;
+use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Authorization\RetrievedSelectGuard;
+use Laraplate\Core\Search\Jobs\CommonSearchJob;
 
 /**
  * Re-sends to the search engine every content carrying a tag, because the tag names are part of the content's

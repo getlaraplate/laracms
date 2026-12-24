@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Models\Contributor;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
-use Modules\CMS\Tests\TestCase;
-use Modules\CMS\Tests\Unit\Filament\Utils\CMSHasRecordsEntityHarness;
-use Modules\CMS\Tests\Unit\Filament\Utils\CMSHasRecordsTraitHarness;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Models\Contributor;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\CMS\Tests\TestCase;
+use Laraplate\CMS\Tests\Unit\Filament\Utils\CMSHasRecordsEntityHarness;
+use Laraplate\CMS\Tests\Unit\Filament\Utils\CMSHasRecordsTraitHarness;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function (): void {
-    if (class_exists(Modules\Core\Services\DynamicContentsService::class)) {
-        Modules\Core\Services\DynamicContentsService::reset();
+    if (class_exists(Laraplate\Core\Services\DynamicContentsService::class)) {
+        Laraplate\Core\Services\DynamicContentsService::reset();
     }
 
     Cache::flush();
@@ -51,8 +51,8 @@ it('returns filament tabs with badges when multiple content entities exist and c
 
     $secondaryEntity = createSecondContentsEntityWithPreset();
 
-    if (class_exists(Modules\Core\Services\DynamicContentsService::class)) {
-        Modules\Core\Services\DynamicContentsService::reset();
+    if (class_exists(Laraplate\Core\Services\DynamicContentsService::class)) {
+        Laraplate\Core\Services\DynamicContentsService::reset();
     }
 
     $primaryPresettable = Presettable::query()
@@ -83,8 +83,8 @@ it('shows a tab for each entity holding contents, with its own count and the tot
 
     $secondary = createSecondContentsEntityWithPreset();
 
-    if (class_exists(Modules\Core\Services\DynamicContentsService::class)) {
-        Modules\Core\Services\DynamicContentsService::reset();
+    if (class_exists(Laraplate\Core\Services\DynamicContentsService::class)) {
+        Laraplate\Core\Services\DynamicContentsService::reset();
     }
 
     Content::query()->withoutGlobalScopes()->whereKey($contents->last()->id)->update(['entity_id' => $secondary->id]);

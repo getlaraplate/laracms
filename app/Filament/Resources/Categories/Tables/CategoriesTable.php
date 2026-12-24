@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Categories\Tables;
+namespace Laraplate\CMS\Filament\Resources\Categories\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use Modules\CMS\Filament\Utils\HasTable;
-use Modules\CMS\Models\Category;
+use Laraplate\CMS\Filament\Utils\HasTable;
+use Laraplate\CMS\Models\Category;
 
 final class CategoriesTable
 {

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Filament\Resources\Tags\Tables;
+namespace Laraplate\CMS\Filament\Resources\Tags\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
-use Modules\CMS\Models\Tag;
-use Modules\CMS\Models\Translations\TagTranslation;
-use Modules\CMS\Services\TagTypeRegistry;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\Core\Helpers\LocaleContext;
+use Laraplate\CMS\Models\Tag;
+use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\CMS\Services\TagTypeRegistry;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\Core\Helpers\LocaleContext;
 
 final class TagsTable
 {

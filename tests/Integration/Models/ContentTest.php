@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Category;
-use Modules\CMS\Models\Content;
-use Modules\CMS\Tests\TestCase;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Category;
+use Laraplate\CMS\Models\Content;
+use Laraplate\CMS\Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -22,18 +22,18 @@ it('content model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Content::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasTranslatedDynamicContents::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasMultimedia::class);
-    expect($traits)->toContain(Modules\CMS\Helpers\HasTags::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasApprovals::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidations::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasValidity::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\HasVersions::class);
-    expect($traits)->toContain(Modules\Core\SoftDeletes\SoftDeletes::class);
-    expect($traits)->toContain(Modules\Core\Models\Concerns\SortableTrait::class);
-    expect($traits)->toContain(Modules\Core\Locking\Traits\HasOptimisticLocking::class);
-    expect($traits)->toContain(Modules\Core\Locking\Traits\HasLocks::class);
-    expect($traits)->toContain(Modules\Core\Search\Traits\Searchable::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
+    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidity::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasVersions::class);
+    expect($traits)->toContain(Laraplate\Core\SoftDeletes\SoftDeletes::class);
+    expect($traits)->toContain(Laraplate\Core\Models\Concerns\SortableTrait::class);
+    expect($traits)->toContain(Laraplate\Core\Locking\Traits\HasOptimisticLocking::class);
+    expect($traits)->toContain(Laraplate\Core\Locking\Traits\HasLocks::class);
+    expect($traits)->toContain(Laraplate\Core\Search\Traits\Searchable::class);
 });
 
 it('content model has required methods', function (): void {
@@ -159,9 +159,9 @@ it('toSearchableArray does not trigger lazy loading when all relations are eager
 
         // Attach at least one of each relation
         $category = Category::factory()->create();
-        $contributor = Modules\CMS\Models\Contributor::factory()->create();
-        $tag = Modules\CMS\Models\Tag::factory()->create();
-        $location = Modules\CMS\Models\Location::factory()->create();
+        $contributor = Laraplate\CMS\Models\Contributor::factory()->create();
+        $tag = Laraplate\CMS\Models\Tag::factory()->create();
+        $location = Laraplate\CMS\Models\Location::factory()->create();
 
         $content->categories()->attach($category);
         $content->contributors()->attach($contributor);

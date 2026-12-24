@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\CMS\Import\Support;
+namespace Laraplate\CMS\Import\Support;
 
 use Illuminate\Database\ConnectionInterface;
-use Modules\CMS\Models\Location;
+use Laraplate\CMS\Models\Location;
 
 /**
  * Cross-source location deduplication for import upserts.

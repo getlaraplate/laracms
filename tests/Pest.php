@@ -7,15 +7,15 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/Import/helpers.php';
 
 use Illuminate\Support\Str;
+use Laraplate\CMS\Casts\EntityType;
+use Laraplate\CMS\Models\Entity;
+use Laraplate\CMS\Models\Pivot\Presettable;
+use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Casts\FieldType as CoreFieldType;
+use Laraplate\Core\Models\Field;
+use Laraplate\Core\Services\DynamicContentsService;
+use Laraplate\Core\Services\PresetVersioningService;
 use MatanYadaev\EloquentSpatial\Objects\Point;
-use Modules\CMS\Casts\EntityType;
-use Modules\CMS\Models\Entity;
-use Modules\CMS\Models\Pivot\Presettable;
-use Modules\CMS\Models\Preset;
-use Modules\Core\Casts\FieldType as CoreFieldType;
-use Modules\Core\Models\Field;
-use Modules\Core\Services\DynamicContentsService;
-use Modules\Core\Services\PresetVersioningService;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,7 +91,7 @@ function setupCMSEntities(array $entityTypes = [EntityType::Contents, EntityType
 /**
  * Create a minimal content row for comment tests (avoids full dynamic factory).
  */
-function createMinimalTestContentForComments(): Modules\CMS\Models\Content
+function createMinimalTestContentForComments(): Laraplate\CMS\Models\Content
 {
     $entity = Entity::query()->firstOrCreate(
         ['name' => 'contents'],
@@ -136,13 +136,13 @@ function createMinimalTestContentForComments(): Modules\CMS\Models\Content
         ->latest('version')
         ->firstOrFail();
 
-    $content = Modules\CMS\Models\Content::query()->create([
+    $content = Laraplate\CMS\Models\Content::query()->create([
         'entity_id' => $entity->id,
         'presettable_id' => $presettable->id,
         'valid_from' => now(),
     ]);
 
-    Modules\CMS\Models\Translations\ContentTranslation::query()->create([
+    Laraplate\CMS\Models\Translations\ContentTranslation::query()->create([
         'content_id' => $content->id,
         'locale' => 'en',
         'title' => 'Comment test content',
@@ -156,19 +156,19 @@ function createMinimalTestContentForComments(): Modules\CMS\Models\Content
 /**
  * Create a test content with all required relationships.
  */
-function createTestContent(array $attributes = []): Modules\CMS\Models\Content
+function createTestContent(array $attributes = []): Laraplate\CMS\Models\Content
 {
     setupCMSEntities([EntityType::Contents, EntityType::Contributors]);
 
-    $content = Modules\CMS\Models\Content::factory()->create($attributes);
+    $content = Laraplate\CMS\Models\Content::factory()->create($attributes);
 
     if (! isset($attributes['category_id'])) {
-        $category = Modules\CMS\Models\Category::factory()->create();
+        $category = Laraplate\CMS\Models\Category::factory()->create();
         $content->categories()->attach($category);
     }
 
     if (! isset($attributes['contributor_id'])) {
-        $contributor = Modules\CMS\Models\Contributor::factory()->create();
+        $contributor = Laraplate\CMS\Models\Contributor::factory()->create();
         $content->contributors()->attach($contributor);
     }
 
@@ -178,7 +178,7 @@ function createTestContent(array $attributes = []): Modules\CMS\Models\Content
 /**
  * Create a test location with coordinates.
  */
-function createTestLocation(array $attributes = []): Modules\CMS\Models\Location
+function createTestLocation(array $attributes = []): Laraplate\CMS\Models\Location
 {
     $defaults = [
         'address' => 'Milan, Italy',
@@ -188,7 +188,7 @@ function createTestLocation(array $attributes = []): Modules\CMS\Models\Location
         $defaults['geolocation'] = new Point(45.4642, 9.1900);
     }
 
-    return Modules\CMS\Models\Location::factory()->create(array_merge($defaults, $attributes));
+    return Laraplate\CMS\Models\Location::factory()->create(array_merge($defaults, $attributes));
 }
 
 /**
