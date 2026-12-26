@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-12-26
+
+### 🚀 Features
+
+- *(cms)* Rewrite stored module class names on upgrade
+
+### 🐛 Bug Fixes
+
+- *(cms)* Test that content relations load old morph names after the upgrade
+
+### 💼 Other
+
+- *(cms)* Declare dependencies and the library type
+- *(cms)* Declare the packages CMS uses directly
+- *(cms)* Declare spatie/laravel-permission and laravel/scout, which the seeders import (bootstrap Task 2, follow-up)
+- Require the new majors of the Laraplate modules
+
+### 🚜 Refactor
+
+- [**breaking**] Move the module namespace to Laraplate\CMS
+
+### 📚 Documentation
+
+- *(models)* Tag the Db2 live_key column on TagTranslation
+- *(cms)* Document installing into an application
+- Say the install enables the module in the modules table too (bootstrap global review, DOCS-I7)
+
+### 🧪 Testing
+
+- *(cms)* Pin the live unique key of tag translations in the db2 group
+- *(db2)* Pin the set null comment parent on both Db2 variants
+- *(cms)* Read a category's parent and position as integers from string columns
+- *(cms)* Run the stored class name rewrite in the engines group (bootstrap global review, RENAME-M3)
+
 ## [1.54.0] - 2026-12-14
 
 ### 🚀 Features
