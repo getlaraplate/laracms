@@ -19,6 +19,7 @@ use Laraplate\CMS\Import\TagImporter;
 use Laraplate\CMS\Models\Comment;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\ContentReference;
+use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Translations\ContentTranslation;
 use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Observers\ContentExtensionObserver;
@@ -38,6 +39,9 @@ use Laraplate\Core\Models\Place;
 use Laraplate\Core\Models\User;
 use Laraplate\Core\Observers\HierarchyOwnerObserver;
 use Laraplate\Core\Overrides\ModuleServiceProvider;
+use Laraplate\Core\Privacy\PersonalDataMap;
+use Laraplate\Core\Privacy\PersonalDataRegistry;
+use Laraplate\Core\Privacy\PersonalDataStrategy;
 use Laraplate\Core\Search\OwnerAuthorizerRegistry;
 use Laraplate\Core\Services\ModerationAdapterRegistry;
 use Laraplate\Core\Support\Hierarchy\ClosureTableMaintainer;
@@ -79,6 +83,8 @@ final class CMSServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        $this->registerPersonalData();
 
         $this->app
             ->make(GraphProviderRegistryInterface::class)
@@ -139,6 +145,17 @@ final class CMSServiceProvider extends ModuleServiceProvider
         $importers->register($this->app->make(ContributorImporter::class));
         $importers->register($this->app->make(CategoryImporter::class));
         $importers->register($this->app->make(ContentImporter::class));
+    }
+
+    /**
+     * What is personal data in the CMS, for the export of a subject: the name of a contributor, the person credited
+     * for a content. A contributor is reached from the contents that credit them; it is not a subject of its own.
+     */
+    private function registerPersonalData(): void
+    {
+        $this->app->make(PersonalDataRegistry::class)->registerModel(Contributor::class, new PersonalDataMap(
+            columns: ['name' => ['strategy' => PersonalDataStrategy::Replace]],
+        ));
     }
 
     /**
