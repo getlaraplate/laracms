@@ -12,7 +12,6 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Laraplate\CMS\Filament\Resources\Contents\Pages\CreateContent;
 use Laraplate\CMS\Filament\Resources\Contents\Pages\EditContent;
 use Laraplate\CMS\Filament\Resources\Contents\Pages\ListContents;
@@ -21,12 +20,14 @@ use Laraplate\CMS\Filament\Resources\Contents\Tables\ContentsTable;
 use Laraplate\CMS\Models\Content;
 use Laraplate\Core\Filament\RelationManagers\MediaRelationManager;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;
 use UnitEnum;
 
 final class ContentResource extends Resource
 {
     use HasTranslatedResourceLabels;
+    use OpensDeletedRecords;
 
     #[Override]
     protected static ?string $model = Content::class;
@@ -78,13 +79,5 @@ final class ContentResource extends Resource
             'create' => CreateContent::route('/create'),
             'edit' => EditContent::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }

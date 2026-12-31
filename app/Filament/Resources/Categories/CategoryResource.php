@@ -12,7 +12,6 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Laraplate\CMS\Filament\Resources\Categories\Pages\CreateCategory;
 use Laraplate\CMS\Filament\Resources\Categories\Pages\EditCategory;
 use Laraplate\CMS\Filament\Resources\Categories\Pages\ListCategories;
@@ -20,12 +19,14 @@ use Laraplate\CMS\Filament\Resources\Categories\Schemas\CategoryForm;
 use Laraplate\CMS\Filament\Resources\Categories\Tables\CategoriesTable;
 use Laraplate\CMS\Models\Category;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;
 use UnitEnum;
 
 final class CategoryResource extends Resource
 {
     use HasTranslatedResourceLabels;
+    use OpensDeletedRecords;
 
     #[Override]
     protected static ?string $model = Category::class;
@@ -83,13 +84,5 @@ final class CategoryResource extends Resource
             'create' => CreateCategory::route('/create'),
             'edit' => EditCategory::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }
