@@ -42,10 +42,6 @@ return [
             'plural' => 'Prednastavitve',
             'singular' => 'Prednastavitev',
         ],
-        'tags' => [
-            'plural' => 'Oznake',
-            'singular' => 'Oznaka',
-        ],
     ],
     'fields' => [
         'address' => 'Naslov',

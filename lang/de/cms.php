@@ -42,10 +42,6 @@ return [
             'plural' => 'Vorlagen',
             'singular' => 'Vorlage',
         ],
-        'tags' => [
-            'plural' => 'Tags',
-            'singular' => 'Tag',
-        ],
     ],
     'fields' => [
         'address' => 'Adresse',

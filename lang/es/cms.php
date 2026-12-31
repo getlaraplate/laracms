@@ -42,10 +42,6 @@ return [
             'plural' => 'Preajustes',
             'singular' => 'Preajuste',
         ],
-        'tags' => [
-            'plural' => 'Etiquetas',
-            'singular' => 'Etiqueta',
-        ],
     ],
     'fields' => [
         'address' => 'Dirección',

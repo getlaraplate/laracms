@@ -42,10 +42,6 @@ return [
             'plural' => 'Preset',
             'singular' => 'Preset',
         ],
-        'tags' => [
-            'plural' => 'Tag',
-            'singular' => 'Tag',
-        ],
     ],
     'fields' => [
         'address' => 'Indirizzo',
