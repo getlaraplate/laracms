@@ -3,17 +3,17 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laraplate\CMS\Enums\CMSTables;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
 use Laraplate\CMS\Models\Pivot\Presettable;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Models\Translations\ContentTranslation;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Casts\FieldType as CoreFieldType;
+use Laraplate\Core\Enums\CoreTables;
 use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Services\DynamicContentsService;
 use Laraplate\Core\Services\PresetVersioningService;
 
@@ -190,7 +190,7 @@ it('detaches its tags when it is force deleted', function (): void {
 
     $this->content->forceDelete();
 
-    $this->assertDatabaseCount(CMSTables::Taggables->value, 0);
+    $this->assertDatabaseCount(CoreTables::Taggables->value, 0);
 });
 
 it('belongs to many locations', function (): void {

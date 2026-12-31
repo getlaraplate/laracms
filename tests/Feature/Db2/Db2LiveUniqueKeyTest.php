@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laraplate\CMS\Models\Tag;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 
 uses(TestCase::class, RefreshDatabase::class);
 

@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Services\Graph\TagCoOccurrenceService;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 

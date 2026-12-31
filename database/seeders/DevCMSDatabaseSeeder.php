@@ -10,9 +10,9 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\Core\Concurrency\BatchTask;
 use Laraplate\Core\Helpers\BatchSeeder;
+use Laraplate\Core\Models\Tag;
 use Laravel\Scout\ModelObserver;
 
 final class DevCMSDatabaseSeeder extends BatchSeeder

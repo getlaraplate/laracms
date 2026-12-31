@@ -60,7 +60,6 @@ return [
         'entity' => 'Entidad',
         'location' => 'Ubicación',
         'media_images' => 'Imágenes',
-        'no_type' => 'Sin tipo',
         'order_column' => 'Posición',
         'parent' => 'Padre',
         'postcode' => 'Código postal',
@@ -76,7 +75,6 @@ return [
     'help' => [
         'categoryPosition' => 'Posición en la lista; en caso de empate va primero la categoría más antigua. Arrastrar las filas de la lista reescribe las posiciones.',
         'contentPosition' => 'Posición en la lista; en caso de empate va primero el contenido más antiguo. Arrastrar las filas de la lista reescribe las posiciones.',
-        'tagPosition' => 'Posición en la lista; en caso de empate va primero la etiqueta más antigua. Arrastrar las filas de la lista reescribe las posiciones.',
     ],
     'messages' => [
         'approveFailed' => 'La aprobación ha fallado.',

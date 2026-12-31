@@ -21,7 +21,6 @@ use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\ContentReference;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Translations\ContentTranslation;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Observers\ContentExtensionObserver;
 use Laraplate\CMS\Observers\ContentReferenceObserver;
 use Laraplate\CMS\Observers\ContentTranslationObserver;
@@ -29,13 +28,13 @@ use Laraplate\CMS\Observers\PlaceObserver;
 use Laraplate\CMS\Observers\TagTranslationObserver;
 use Laraplate\CMS\Services\CommentModerationAdapter;
 use Laraplate\CMS\Services\ContentOwnerAuthorizer;
-use Laraplate\CMS\Services\TagTypeDefinition;
-use Laraplate\CMS\Services\TagTypeRegistry;
+use Laraplate\CMS\Support\ClassesMovedToCore;
 use Laraplate\Core\ApplicationContent\Contracts\ApplicationContentRetrievalProviderRegistryInterface;
 use Laraplate\Core\Enums\CoreTables;
 use Laraplate\Core\Graph\Contracts\GraphProviderRegistryInterface;
 use Laraplate\Core\Import\Support\EntityImporterRegistry;
 use Laraplate\Core\Models\Place;
+use Laraplate\Core\Models\Translations\TagTranslation;
 use Laraplate\Core\Models\User;
 use Laraplate\Core\Observers\HierarchyOwnerObserver;
 use Laraplate\Core\Overrides\ModuleServiceProvider;
@@ -44,6 +43,8 @@ use Laraplate\Core\Privacy\PersonalDataRegistry;
 use Laraplate\Core\Privacy\PersonalDataStrategy;
 use Laraplate\Core\Search\OwnerAuthorizerRegistry;
 use Laraplate\Core\Services\ModerationAdapterRegistry;
+use Laraplate\Core\Services\TagTypeDefinition;
+use Laraplate\Core\Services\TagTypeRegistry;
 use Laraplate\Core\Support\Hierarchy\ClosureTableMaintainer;
 use Laraplate\Core\Support\Hierarchy\DynamicEntityCascade;
 use Laraplate\Core\Support\Hierarchy\OwnerCascade;
@@ -71,7 +72,13 @@ final class CMSServiceProvider extends ModuleServiceProvider
     {
         parent::register();
 
-        $this->app->singleton(TagTypeRegistry::class);
+        ClassesMovedToCore::register();
+
+        // The container knows a class by the name it is asked for: without this, the old name of the registry would get a
+        // registry of its own.
+        foreach (ClassesMovedToCore::MAP as $old_name => $class) {
+            $this->app->alias($class, $old_name);
+        }
 
         $this->app->register(ImportServiceProvider::class);
     }
@@ -86,9 +93,10 @@ final class CMSServiceProvider extends ModuleServiceProvider
 
         $this->registerPersonalData();
 
-        $this->app
-            ->make(GraphProviderRegistryInterface::class)
-            ->register($this->app->make(CmsGraphProvider::class), 'cms');
+        $graphs = $this->app->make(GraphProviderRegistryInterface::class);
+        $graphs->register($this->app->make(CmsGraphProvider::class), 'cms');
+        // The node of a tag is `core:tags` wherever the graph starts: without this it would lose what the CMS says of it.
+        $graphs->register($this->app->make(CmsGraphProvider::class), 'core', 'tags');
 
         $this->app
             ->make(ApplicationContentRetrievalProviderRegistryInterface::class)

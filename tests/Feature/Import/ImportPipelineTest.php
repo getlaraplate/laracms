@@ -15,9 +15,9 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Pivot\Presettable;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Models\Field;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Search\DeferredSearchIndexing;
 use Laraplate\Core\Services\DynamicContentsService;
 
@@ -345,7 +345,7 @@ it('does not rewrite categories, contributors and tags already written with the 
     $pipeline->import($first);
     $shared_writes = [];
     DB::listen(static function ($query) use (&$shared_writes): void {
-        $shared_tables = '"(cms_tags|cms_tags_translations|cms_contributors|cms_contributors_translations|core_taxonomies|core_taxonomies_translations)"';
+        $shared_tables = '"(core_tags|core_tags_translations|cms_contributors|cms_contributors_translations|core_taxonomies|core_taxonomies_translations)"';
 
         if (preg_match('/^(insert|update|delete)\b[^(]*' . $shared_tables . '/i', $query->sql) === 1) {
             $shared_writes[] = $query->sql;

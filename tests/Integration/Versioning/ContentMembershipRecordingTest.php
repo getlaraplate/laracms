@@ -9,11 +9,11 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Casts\SettingTypeEnum;
 use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
 use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Models\Version;
 use Laraplate\Core\Services\PerModelSettingResolver;
 

@@ -17,7 +17,6 @@ use Laraplate\CMS\Models\Entity;
 use Laraplate\CMS\Models\Location;
 use Laraplate\CMS\Models\Pivot\Presettable;
 use Laraplate\CMS\Models\Preset;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Casts\Filter;
 use Laraplate\Core\Casts\FilterOperator;
@@ -31,6 +30,7 @@ use Laraplate\Core\Models\Media;
 use Laraplate\Core\Models\Permission;
 use Laraplate\Core\Models\Role;
 use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Support\PermissionName;
 
 uses(TestCase::class, RefreshDatabase::class);

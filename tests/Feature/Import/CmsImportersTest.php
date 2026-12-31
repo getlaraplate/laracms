@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Storage;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Import\Enums\ImportSourceFormat;
 use Laraplate\Core\Import\Support\ImportRunner;
 use Laraplate\Core\Models\ImportSession;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -152,5 +152,5 @@ test('the tag importer stores the slug a row gives as a slug and finds it again'
 
     expect($again->fresh()->updated_rows)->toBe(1)
         ->and(Tag::query()->count())->toBe(1)
-        ->and(Laraplate\CMS\Models\Translations\TagTranslation::query()->value('slug'))->toBe('jazz-music');
+        ->and(Laraplate\Core\Models\Translations\TagTranslation::query()->value('slug'))->toBe('jazz-music');
 });

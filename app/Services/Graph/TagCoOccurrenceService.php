@@ -8,10 +8,10 @@ use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Laraplate\CMS\Enums\CMSTables;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\Core\Cache\CacheManager;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Tag;
 
 /**
  * Builds the tag adjacency graph: tags are nodes weighted by how many contents use
@@ -106,7 +106,7 @@ final class TagCoOccurrenceService
      */
     private function nodes(int $limit): array
     {
-        $taggables = CMSTables::Taggables->value;
+        $taggables = CoreTables::Taggables->value;
 
         /** @var Collection<int, object{tag_id: int|string, weight: int|string}> $rows */
         $rows = (new Tag)->getConnection()->query()
@@ -139,7 +139,7 @@ final class TagCoOccurrenceService
      */
     private function edges(array $allowedTagIds, int $minCoOccurrence, int $limit): array
     {
-        $taggables = CMSTables::Taggables->value;
+        $taggables = CoreTables::Taggables->value;
 
         /** @var Collection<int, object{source: int|string, target: int|string, weight: int|string}> $rows */
         $rows = (new Tag)->getConnection()->query()
@@ -185,7 +185,7 @@ final class TagCoOccurrenceService
             return [];
         }
 
-        $translations = CMSTables::TagsTranslations->value;
+        $translations = CoreTables::TagsTranslations->value;
         $locale = (string) app()->getLocale();
         $fallback = (string) config('app.fallback_locale', 'en');
 

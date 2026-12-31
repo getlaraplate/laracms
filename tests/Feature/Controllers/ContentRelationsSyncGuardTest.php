@@ -8,12 +8,12 @@ use Illuminate\Support\Facades\App;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Locking\Locked;
 use Laraplate\Core\Models\Modification;
 use Laraplate\Core\Models\Permission;
 use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Support\PermissionName;
 use Symfony\Component\HttpFoundation\Response;
 

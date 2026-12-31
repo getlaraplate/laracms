@@ -8,10 +8,9 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Laraplate\CMS\Enums\CMSTables;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -51,7 +50,7 @@ it('loads the media and tags stored under the old class name once the data migra
         'created_at' => now(),
         'updated_at' => now(),
     ]);
-    DB::table(CMSTables::Taggables->value)->insert([
+    DB::table(CoreTables::Taggables->value)->insert([
         'tag_id' => $tag->id,
         'taggable_type' => POLYMORPHIC_UPGRADE_OLD_CONTENT_CLASS,
         'taggable_id' => $content->id,

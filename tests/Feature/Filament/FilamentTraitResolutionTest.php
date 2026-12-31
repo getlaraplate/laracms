@@ -11,10 +11,10 @@ use Laraplate\Core\Filament\Utils\HasForm as CoreHasForm;
 uses(TestCase::class);
 
 it('gives generated CMS classes the CMS traits, and Core\'s where CMS defines none', function (): void {
-    expect(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Tags\\Tables\\TagsTable', 'HasTable'))
+    expect(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Contributors\\Tables\\ContributorsTable', 'HasTable'))
         ->toBe(CmsHasTable::class)
-        ->and(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Tags\\Pages\\ListTags', 'HasRecords'))
+        ->and(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Contributors\\Pages\\ListContributors', 'HasRecords'))
         ->toBe(CmsHasRecords::class)
-        ->and(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Tags\\Schemas\\TagForm', 'HasForm'))
+        ->and(FilamentTraitResolver::resolve('Laraplate\\CMS\\Filament\\Resources\\Contributors\\Schemas\\ContributorForm', 'HasForm'))
         ->toBe(CoreHasForm::class);
 });

@@ -60,7 +60,6 @@ return [
         'entity' => 'Entiteta',
         'location' => 'Lokacija',
         'media_images' => 'Slike',
-        'no_type' => 'Brez vrste',
         'order_column' => 'Položaj',
         'parent' => 'Nadrejeno',
         'postcode' => 'Poštna številka',
@@ -76,7 +75,6 @@ return [
     'help' => [
         'categoryPosition' => 'Položaj na seznamu; pri enakosti je prva starejša kategorija. Vlečenje vrstic seznama prepiše položaje.',
         'contentPosition' => 'Položaj na seznamu; pri enakosti je prva starejša vsebina. Vlečenje vrstic seznama prepiše položaje.',
-        'tagPosition' => 'Položaj na seznamu; pri enakosti je prva starejša oznaka. Vlečenje vrstic seznama prepiše položaje.',
     ],
     'messages' => [
         'approveFailed' => 'Odobritev ni uspela.',

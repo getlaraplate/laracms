@@ -6,11 +6,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Import\Enums\ImportSourceFormat;
 use Laraplate\Core\Import\Support\ImportRunner;
 use Laraplate\Core\Models\ImportSession;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 

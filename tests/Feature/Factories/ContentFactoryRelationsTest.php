@@ -9,8 +9,8 @@ use Laraplate\CMS\Database\Factories\ContentFactory;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 

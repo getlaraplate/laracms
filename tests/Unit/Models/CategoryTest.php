@@ -32,7 +32,7 @@ it('category model uses correct traits', function (): void {
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
     expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasClosureTable::class);
-    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Helpers\HasTags::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidity::class);

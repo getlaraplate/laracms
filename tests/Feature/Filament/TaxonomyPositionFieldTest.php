@@ -5,11 +5,11 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\CMS\Filament\Resources\Categories\Pages\CreateCategory;
 use Laraplate\CMS\Filament\Resources\Categories\Pages\EditCategory;
-use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Laraplate\CMS\Filament\Resources\Tags\Pages\EditTag;
 use Laraplate\CMS\Models\Category;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\Core\Filament\Resources\Tags\Pages\EditTag;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
 

@@ -6,16 +6,16 @@ namespace Laraplate\CMS\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Laraplate\CMS\Casts\EntityType;
-use Laraplate\CMS\Contracts\Taggable;
 use Laraplate\CMS\Database\Factories\CategoryFactory;
 use Laraplate\CMS\Enums\CMSTables;
 use Laraplate\CMS\Helpers\HasMultimedia;
-use Laraplate\CMS\Helpers\HasTags;
 use Laraplate\CMS\Models\Pivot\Categorizable;
 use Laraplate\CMS\Models\Pivot\Presettable;
 use Laraplate\Core\Contracts\IDynamicEntityTypable;
 use Laraplate\Core\Contracts\IPreloadsAppendedRelations;
 use Laraplate\Core\Contracts\ProvidesFacetLabelSources;
+use Laraplate\Core\Contracts\Taggable;
+use Laraplate\Core\Helpers\HasTags;
 use Laraplate\Core\Models\Taxonomy;
 use Laraplate\Core\Services\Crud\DTOs\FacetLabelSource;
 use Override;

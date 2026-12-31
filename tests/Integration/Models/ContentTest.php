@@ -24,7 +24,7 @@ it('content model uses correct traits', function (): void {
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents::class);
     expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
-    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Helpers\HasTags::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasApprovals::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidity::class);
@@ -160,7 +160,7 @@ it('toSearchableArray does not trigger lazy loading when all relations are eager
         // Attach at least one of each relation
         $category = Category::factory()->create();
         $contributor = Laraplate\CMS\Models\Contributor::factory()->create();
-        $tag = Laraplate\CMS\Models\Tag::factory()->create();
+        $tag = Laraplate\Core\Models\Tag::factory()->create();
         $location = Laraplate\CMS\Models\Location::factory()->create();
 
         $content->categories()->attach($category);

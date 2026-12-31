@@ -9,8 +9,8 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Tag;
 
 /*
  * Laraplate stays headless (decision 2026-11-24): the search document of a content carries no hierarchy path, on

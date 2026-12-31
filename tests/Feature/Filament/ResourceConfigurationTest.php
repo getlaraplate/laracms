@@ -9,10 +9,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\CMS\Filament\Resources\Contributors\ContributorResource;
 use Laraplate\CMS\Filament\Resources\Entities\EntityResource;
 use Laraplate\CMS\Filament\Resources\Locations\LocationResource;
-use Laraplate\CMS\Filament\Resources\Tags\TagResource;
 use Laraplate\CMS\Filament\Resources\Templates\TemplateResource;
 use Laraplate\CMS\Filament\Widgets\CMSStatsWidget;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Filament\Resources\Tags\TagResource;
 use Laraplate\Core\Models\Role;
 use Laraplate\Core\Models\User;
 

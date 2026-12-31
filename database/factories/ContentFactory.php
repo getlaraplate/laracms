@@ -11,7 +11,7 @@ use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Overrides\Factory;
 use Override;
 

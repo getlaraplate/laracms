@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Laraplate\CMS\Enums\CMSTables;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Enums\CoreTables;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -23,7 +24,7 @@ it('creates the contents list index on creation time and id', function (): void 
 it('serves the tag translation lookup by locale and slug', function (): void {
     $indexed_columns = array_map(
         static fn (array $definition): array => $definition['columns'],
-        Schema::getIndexes(CMSTables::TagsTranslations->value),
+        Schema::getIndexes(CoreTables::TagsTranslations->value),
     );
 
     expect($indexed_columns)->toContain(['locale', 'slug']);

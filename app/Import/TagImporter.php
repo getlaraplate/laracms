@@ -7,8 +7,6 @@ namespace Laraplate\CMS\Import;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
-use Laraplate\CMS\Models\Tag;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\Core\Helpers\LocaleContext;
 use Laraplate\Core\Import\Contracts\EntityImporterInterface;
 use Laraplate\Core\Import\Enums\ImportRowOutcome;
@@ -17,6 +15,8 @@ use Laraplate\Core\Import\Support\ImportRowContext;
 use Laraplate\Core\Import\Support\RecordOriginRegistry;
 use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
 use Laraplate\Core\Import\ValueObjects\ImportField;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 use Override;
 
 /**

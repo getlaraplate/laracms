@@ -60,7 +60,6 @@ return [
         'entity' => 'Entità',
         'location' => 'Luogo',
         'media_images' => 'Immagini',
-        'no_type' => 'Nessun tipo',
         'order_column' => 'Posizione',
         'parent' => 'Padre',
         'postcode' => 'CAP',
@@ -76,7 +75,6 @@ return [
     'help' => [
         'categoryPosition' => 'Posizione nell\'elenco; a parità viene prima la categoria più vecchia. Trascinare le righe dell\'elenco riscrive le posizioni.',
         'contentPosition' => 'Posizione nell\'elenco; a parità viene prima il contenuto più vecchio. Trascinare le righe dell\'elenco riscrive le posizioni.',
-        'tagPosition' => 'Posizione nell\'elenco; a parità viene prima il tag più vecchio. Trascinare le righe dell\'elenco riscrive le posizioni.',
     ],
     'messages' => [
         'approveFailed' => 'Approvazione non riuscita.',

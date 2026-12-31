@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Casts\SettingTypeEnum;
 use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
 use Laraplate\Core\Enums\RelationCoverage;
 use Laraplate\Core\Enums\RelationOwnership;
 use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Models\Version;
 use Laraplate\Core\Services\PerModelSettingResolver;
 

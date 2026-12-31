@@ -60,7 +60,6 @@ return [
         'entity' => 'Entity',
         'location' => 'Location',
         'media_images' => 'Images',
-        'no_type' => 'No type',
         'order_column' => 'Position',
         'parent' => 'Parent',
         'postcode' => 'Postcode',
@@ -76,7 +75,6 @@ return [
     'help' => [
         'categoryPosition' => 'Position in the list; on a tie the older category comes first. Dragging the rows of the list rewrites the positions.',
         'contentPosition' => 'Position in the list; on a tie the older content comes first. Dragging the rows of the list rewrites the positions.',
-        'tagPosition' => 'Position in the list; on a tie the older tag comes first. Dragging the rows of the list rewrites the positions.',
     ],
     'messages' => [
         'approveFailed' => 'Approval failed.',
