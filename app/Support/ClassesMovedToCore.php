@@ -18,8 +18,8 @@ use Laraplate\Core\Services\TagTypeRegistry;
  * Loads the tag classes by the names they had in the CMS, as aliases of the classes of Core, for one major version.
  *
  * The old names are kept here and not as classes under `app/Models`, where the model discovery would find a second Tag.
- * A name becomes an alias the first time something loads it. A type declaration and `instanceof` load nothing, so code
- * that names an old class only there does not recognize the one of Core.
+ * They are all loaded when the module registers: a type declaration and `instanceof` load nothing, so with an alias made
+ * on first use, a constructor asking for the old registry would refuse the one of Core.
  */
 final class ClassesMovedToCore
 {
@@ -37,20 +37,30 @@ final class ClassesMovedToCore
     ];
 
     /**
-     * Appends the loader to the autoload stack. PHP keeps one copy of it, however many applications boot.
+     * Appends the loader to the autoload stack, where PHP keeps one copy of it however many applications boot, and
+     * loads every old name.
      */
     public static function register(): void
     {
         spl_autoload_register([self::class, 'load']);
+
+        foreach (array_keys(self::MAP) as $old_name) {
+            self::load($old_name);
+        }
     }
 
     /**
-     * Aliases an old class name to its new one; leaves every other name to the other loaders.
+     * Aliases an old class name to its new one, once; leaves every other name to the other loaders.
      */
     public static function load(string $class): void
     {
-        if (isset(self::MAP[$class])) {
+        if (isset(self::MAP[$class]) && ! self::isLoaded($class)) {
             class_alias(self::MAP[$class], $class);
         }
+    }
+
+    private static function isLoaded(string $name): bool
+    {
+        return class_exists($name, false) || interface_exists($name, false) || trait_exists($name, false);
     }
 }

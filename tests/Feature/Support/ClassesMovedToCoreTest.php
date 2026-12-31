@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Support\ClassesMovedToCore;
+use Laraplate\CMS\Tests\Stubs\OldTagNames\OldNameUses;
 use Laraplate\CMS\Tests\Stubs\OldTagNames\TaggedByOldNames;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Contracts\Taggable as TaggableContract;
@@ -21,6 +22,7 @@ use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Models\Translations\TagTranslation;
 use Laraplate\Core\Services\TagTypeDefinition;
 use Laraplate\Core\Services\TagTypeRegistry;
+use Symfony\Component\Process\Process;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -51,6 +53,28 @@ it('loads each moved class by its old name', function (string $old, string $new)
     expect(class_exists($old) || interface_exists($old) || trait_exists($old))->toBeTrue()
         ->and((new ReflectionClass($old))->getName())->toBe($new);
 })->with(array_map(null, array_keys(CLASSES_MOVED_TO_CORE), array_values(CLASSES_MOVED_TO_CORE)));
+
+it('accepts the class of Core where code still names the old one, with nothing but the boot to load it', function (string $use): void {
+    $script = <<<'PHP'
+        require $argv[1] . '/vendor/autoload.php';
+        $before = Laraplate\CMS\Tests\Stubs\OldTagNames\OldNameUses::loaded();
+        $app = require $argv[1] . '/bootstrap/app.php';
+        $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+        echo json_encode(['before' => $before, 'works' => [Laraplate\CMS\Tests\Stubs\OldTagNames\OldNameUses::class, $argv[2]]()]);
+        PHP;
+    $process = new Process([PHP_BINARY, '-r', $script, base_path(), $use]);
+
+    $process->run();
+
+    expect($process->getOutput())->toBe('{"before":[],"works":true}', $process->getErrorOutput());
+})->with([
+    'constructorInjection',
+    'methodInjection',
+    'tagParameter',
+    'tagInstanceof',
+    'contractParameter',
+    'traitAndContractOfModel',
+]);
 
 it('loads a moved class by the name it had before the modules were renamed', function (): void {
     expect((new ReflectionClass('Modules\CMS\Models\Tag'))->getName())->toBe(Tag::class);
@@ -91,9 +115,7 @@ it('gives the registry of Core to who asks the container for the old name', func
 });
 
 it('discovers one Tag model', function (): void {
-    foreach (array_keys(CLASSES_MOVED_TO_CORE) as $old) {
-        class_exists($old);
-    }
+    expect(OldNameUses::loaded())->toBe(array_keys(CLASSES_MOVED_TO_CORE));
 
     HelpersCache::clearModels();
 
@@ -113,13 +135,15 @@ it('stores the name of Core for a tag made by its old name', function (): void {
     /** @var class-string<Model> $old */
     $old = 'Laraplate\CMS\Models\Tag';
 
-    expect((new $old)->getMorphClass())->toBe(Tag::class)
+    expect(OldNameUses::loaded())->toBe(array_keys(CLASSES_MOVED_TO_CORE))
+        ->and((new $old)->getMorphClass())->toBe(Tag::class)
         ->and((new $old)->getTable())->toBe('core_tags')
         ->and($old::query()->create(['type' => 'genre'])::class)->toBe(Tag::class);
 });
 
 it('registers the permissions of one Tag', function (): void {
-    class_exists('Laraplate\CMS\Models\Tag');
+    expect(OldNameUses::loaded())->toBe(array_keys(CLASSES_MOVED_TO_CORE));
+
     Artisan::call('permission:refresh', ['--quiet' => true]);
 
     $names = Permission::query()->where('guard_name', 'web')->pluck('name')
