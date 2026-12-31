@@ -433,6 +433,8 @@ use it. Full behaviour: `Modules/Core/docs/rag/API_ACCESS_CONTROL.md`.
 
 CMS registers panel resources through `CMSPlugin` (`Modules/CMS/app/Filament/CMSPlugin.php`), which uses `Coolsam\Modules\Concerns\ModuleFilamentPlugin` to auto-discover module Filament classes. Resources cover `Contents`, `Categories`, `Tags`, `Contributors`, `Locations`, `Presets`, `Templates`, and `Entities`, plus shared utilities (`HasRecords`, `HasTable`) and the `CMSStatsWidget`.
 
+The edit page of a deleted content, category, contributor, location or preset opens for who may restore it or delete it for good, each action in its header following its own permission; for anybody else it is not found. Nothing else is written from it: the form is disabled, a save is refused, the media of a content are shown and not edited. After the restore the same page works as for a live record. The rule is Core's (`OpensDeletedRecords`, `KeepsDeletedRecordsReadOnly`, `IsReadOnlyForDeletedOwner`, see the Core documentation).
+
 ## How to use
 
 1. Define `Entity` rows for each domain (CONTENTS / CONTRIBUTORS / CATEGORIES) and seed presets for the structures you publish.

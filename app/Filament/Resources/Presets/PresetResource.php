@@ -12,7 +12,6 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Filament\Resources\Presets\Pages\CreatePreset;
 use Laraplate\CMS\Filament\Resources\Presets\Pages\EditPreset;
@@ -22,12 +21,14 @@ use Laraplate\CMS\Filament\Resources\Presets\Tables\PresetsTable;
 use Laraplate\CMS\Models\Entity;
 use Laraplate\CMS\Models\Preset;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;
 use UnitEnum;
 
 final class PresetResource extends Resource
 {
     use HasTranslatedResourceLabels;
+    use OpensDeletedRecords;
 
     #[Override]
     protected static ?string $model = Preset::class;
@@ -77,13 +78,5 @@ final class PresetResource extends Resource
             'create' => CreatePreset::route('/create'),
             'edit' => EditPreset::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }

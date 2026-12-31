@@ -11,8 +11,6 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Laraplate\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
 use Laraplate\CMS\Filament\Resources\Contributors\Pages\EditContributor;
 use Laraplate\CMS\Filament\Resources\Contributors\Pages\ListContributors;
@@ -20,12 +18,14 @@ use Laraplate\CMS\Filament\Resources\Contributors\Schemas\ContributorForm;
 use Laraplate\CMS\Filament\Resources\Contributors\Tables\ContributorsTable;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;
 use UnitEnum;
 
 final class ContributorResource extends Resource
 {
     use HasTranslatedResourceLabels;
+    use OpensDeletedRecords;
 
     #[Override]
     protected static ?string $model = Contributor::class;
@@ -68,13 +68,5 @@ final class ContributorResource extends Resource
             'create' => CreateContributor::route('/create'),
             'edit' => EditContributor::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }

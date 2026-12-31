@@ -11,8 +11,6 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Laraplate\CMS\Filament\Resources\Locations\Pages\CreateLocation;
 use Laraplate\CMS\Filament\Resources\Locations\Pages\EditLocation;
 use Laraplate\CMS\Filament\Resources\Locations\Pages\ListLocations;
@@ -20,12 +18,14 @@ use Laraplate\CMS\Filament\Resources\Locations\Schemas\LocationForm;
 use Laraplate\CMS\Filament\Resources\Locations\Tables\LocationsTable;
 use Laraplate\CMS\Models\Location;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;
 use UnitEnum;
 
 final class LocationResource extends Resource
 {
     use HasTranslatedResourceLabels;
+    use OpensDeletedRecords;
 
     #[Override]
     protected static ?string $model = Location::class;
@@ -68,13 +68,5 @@ final class LocationResource extends Resource
             'create' => CreateLocation::route('/create'),
             'edit' => EditLocation::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }
