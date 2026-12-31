@@ -11,15 +11,15 @@ use Laraplate\CMS\Filament\Resources\Categories\Pages\EditCategory;
 use Laraplate\CMS\Filament\Resources\Contents\Pages\EditContent;
 use Laraplate\CMS\Filament\Resources\Contributors\Pages\CreateContributor;
 use Laraplate\CMS\Filament\Resources\Contributors\Pages\EditContributor;
-use Laraplate\CMS\Filament\Resources\Tags\Pages\CreateTag;
-use Laraplate\CMS\Filament\Resources\Tags\Pages\EditTag;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Approvals\Operation;
+use Laraplate\Core\Filament\Resources\Tags\Pages\CreateTag;
+use Laraplate\Core\Filament\Resources\Tags\Pages\EditTag;
 use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
 
@@ -207,7 +207,7 @@ it('opens a record in the backoffice without a translation in the content langua
     $actor->assignRole(Laraplate\Core\Models\Role::findOrCreate(config('permission.roles.superadmin'), 'web'));
 
     $this->actingAs($actor, 'admin')
-        ->get(Laraplate\CMS\Filament\Resources\Tags\TagResource::getUrl('edit', ['record' => $tag]))
+        ->get(Laraplate\Core\Filament\Resources\Tags\TagResource::getUrl('edit', ['record' => $tag]))
         ->assertOk()
         ->assertSee(__('app.form.translationLocale', ['locale' => 'en'], 'de'));
 });

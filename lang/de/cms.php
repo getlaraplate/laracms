@@ -42,10 +42,6 @@ return [
             'plural' => 'Vorlagen',
             'singular' => 'Vorlage',
         ],
-        'tags' => [
-            'plural' => 'Tags',
-            'singular' => 'Tag',
-        ],
     ],
     'fields' => [
         'address' => 'Adresse',
@@ -60,7 +56,6 @@ return [
         'entity' => 'Entität',
         'location' => 'Ort',
         'media_images' => 'Bilder',
-        'no_type' => 'Kein Typ',
         'order_column' => 'Position',
         'parent' => 'Übergeordnet',
         'postcode' => 'PLZ',
@@ -76,7 +71,6 @@ return [
     'help' => [
         'categoryPosition' => 'Position in der Liste; bei Gleichstand kommt die ältere Kategorie zuerst. Das Ziehen der Zeilen in der Liste schreibt die Positionen neu.',
         'contentPosition' => 'Position in der Liste; bei Gleichstand kommt der ältere Inhalt zuerst. Das Ziehen der Zeilen in der Liste schreibt die Positionen neu.',
-        'tagPosition' => 'Position in der Liste; bei Gleichstand kommt das ältere Tag zuerst. Das Ziehen der Zeilen in der Liste schreibt die Positionen neu.',
     ],
     'messages' => [
         'approveFailed' => 'Genehmigung fehlgeschlagen.',

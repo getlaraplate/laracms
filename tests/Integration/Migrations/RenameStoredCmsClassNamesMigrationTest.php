@@ -27,27 +27,27 @@ beforeEach(function (): void {
 });
 
 it('names a column the schema has', function (): void {
-    expect(Schema::hasColumn('cms_taggables', 'taggable_type'))->toBeTrue();
+    expect(Schema::hasColumn('core_taggables', 'taggable_type'))->toBeTrue();
 });
 
 it('rewrites the taggable types, is idempotent and goes back', function (): void {
-    $fixture = StoredClassNamesFixture::open(['cms_taggables' => ['taggable_type']]);
+    $fixture = StoredClassNamesFixture::open(['core_taggables' => ['taggable_type']]);
     $original = ['Modules\\CMS\\Models\\Content', ...StoredClassNamesFixture::FOREIGN_VALUES];
 
     try {
-        $fixture->seed('cms_taggables', 'taggable_type', $original);
+        $fixture->seed('core_taggables', 'taggable_type', $original);
         $migration = cms_stored_class_names_migration();
 
         $migration->up();
-        $forwarded = $fixture->values('cms_taggables', 'taggable_type');
+        $forwarded = $fixture->values('core_taggables', 'taggable_type');
         $migration->up();
 
         expect($forwarded)->toBe(['Laraplate\\CMS\\Models\\Content', ...StoredClassNamesFixture::FOREIGN_VALUES])
-            ->and($fixture->values('cms_taggables', 'taggable_type'))->toBe($forwarded);
+            ->and($fixture->values('core_taggables', 'taggable_type'))->toBe($forwarded);
 
         $migration->down();
 
-        expect($fixture->values('cms_taggables', 'taggable_type'))->toBe($original);
+        expect($fixture->values('core_taggables', 'taggable_type'))->toBe($original);
     } finally {
         $fixture->close();
     }

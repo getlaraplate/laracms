@@ -22,9 +22,9 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\Core\Cache\Labels\CacheLabelInvalidator;
 use Laraplate\Core\Import\Support\ImportFingerprint;
+use Laraplate\Core\Models\Tag;
 use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 

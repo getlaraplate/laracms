@@ -12,7 +12,6 @@ use Laraplate\CMS\Import\Support\ImportEntityNames;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\Core\Helpers\LocaleContext;
 use Laraplate\Core\Import\Contracts\EntityImporterInterface;
 use Laraplate\Core\Import\Enums\ImportRowOutcome;
@@ -24,6 +23,7 @@ use Laraplate\Core\Import\Support\RelationValueResolver;
 use Laraplate\Core\Import\ValueObjects\ExternalRecordIdentity;
 use Laraplate\Core\Import\ValueObjects\ImportField;
 use Laraplate\Core\Import\ValueObjects\ImportRelationField;
+use Laraplate\Core\Models\Tag;
 use Override;
 use RuntimeException;
 

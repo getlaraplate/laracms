@@ -9,8 +9,8 @@ use Laraplate\CMS\Import\Dto\ImportTagDto;
 use Laraplate\CMS\Import\Upserters\CategoryUpserter;
 use Laraplate\CMS\Import\Upserters\TagUpserter;
 use Laraplate\CMS\Models\Category;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);

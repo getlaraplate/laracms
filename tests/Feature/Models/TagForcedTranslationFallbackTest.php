@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Database\Seeders\CoreDatabaseSeeder;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Tests\Support\ForcedModelConfiguration;
 
 uses(TestCase::class, RefreshDatabase::class);

@@ -8,9 +8,9 @@ use Laraplate\CMS\Import\Support\ImportIdMap;
 use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Services\DynamicContentsService;
 
 uses(TestCase::class, RefreshDatabase::class);

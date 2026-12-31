@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Services\Graph\TagCoOccurrenceService;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Cache\CacheManager;
+use Laraplate\Core\Models\Tag;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -61,8 +61,8 @@ it('keys the cache by every parameter that changes the result', function (): voi
 
 it('does not leak labels across locales', function (): void {
     $tag = Tag::factory()->create();
-    $tag->translations()->where('locale', 'en')->update(['name' => 'Cinema']);
-    $tag->translations()->where('locale', 'it')->update(['name' => 'Cinema IT']);
+    $tag->setTranslation('en', ['name' => 'Cinema', 'slug' => 'cinema']);
+    $tag->setTranslation('it', ['name' => 'Cinema IT', 'slug' => 'cinema-it']);
     $content = Content::factory()->create(['valid_from' => now()->subDay(), 'valid_to' => null]);
     $content->tags()->sync([$tag->id]);
     $service = app(TagCoOccurrenceService::class);

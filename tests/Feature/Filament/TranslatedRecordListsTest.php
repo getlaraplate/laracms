@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\HtmlString;
-use Laraplate\CMS\Filament\Resources\Tags\Pages\ListTags;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Filament\Resources\Tags\Pages\ListTags;
 use Laraplate\Core\Helpers\LocaleContext;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Tests\Support\HttpContext;
 use Livewire\Livewire;
 

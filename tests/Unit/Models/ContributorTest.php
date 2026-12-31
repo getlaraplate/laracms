@@ -19,7 +19,7 @@ it('contributor model uses correct traits', function (): void {
     $traits = array_values(class_uses_recursive(Contributor::class));
 
     expect($traits)->toContain(Illuminate\Database\Eloquent\Factories\HasFactory::class);
-    expect($traits)->toContain(Laraplate\CMS\Helpers\HasTags::class);
+    expect($traits)->toContain(Laraplate\Core\Helpers\HasTags::class);
     expect($traits)->toContain(Laraplate\CMS\Helpers\HasMultimedia::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasValidations::class);
     expect($traits)->toContain(Laraplate\Core\Models\Concerns\HasVersions::class);

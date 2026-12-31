@@ -11,8 +11,6 @@ enum CMSTables: string
     use HasModuleTablesUtils;
 
     // cms models
-    case Tags = 'cms_tags';
-    case Taggables = 'cms_taggables';
     case Contributors = 'cms_contributors';
     case Locations = 'cms_locations';
     case Contents = 'cms_contents';
@@ -23,7 +21,6 @@ enum CMSTables: string
     // translations
     case ContentsTranslations = 'cms_contents_translations';
     case ContributorsTranslations = 'cms_contributors_translations';
-    case TagsTranslations = 'cms_tags_translations';
     case CommentsTranslations = 'cms_comments_translations';
 
     // pivots

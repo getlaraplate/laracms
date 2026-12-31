@@ -17,18 +17,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Casts\ReadingStatistics;
-use Laraplate\CMS\Contracts\Taggable;
 use Laraplate\CMS\Database\Factories\ContentFactory;
 use Laraplate\CMS\Enums\CMSTables;
 use Laraplate\CMS\Helpers\HasMultimedia;
-use Laraplate\CMS\Helpers\HasTags;
 use Laraplate\CMS\Models\Pivot\Categorizable;
 use Laraplate\CMS\Models\Pivot\Contributable;
 use Laraplate\CMS\Models\Pivot\Locatable;
 use Laraplate\CMS\Models\Pivot\Relatable;
-use Laraplate\CMS\Models\Pivot\Taggable as TaggablePivot;
 use Laraplate\CMS\Models\Translations\ContentTranslation;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Observers\ContentObserver;
 use Laraplate\Core\Approvals\Operation;
 use Laraplate\Core\Contracts\IDynamicContentModel;
@@ -43,9 +39,11 @@ use Laraplate\Core\Contracts\ITranslatableModel;
 use Laraplate\Core\Contracts\IValidatableModel;
 use Laraplate\Core\Contracts\ProvidesFacetLabelSources;
 use Laraplate\Core\Contracts\ProvidesSyncableRelations;
+use Laraplate\Core\Contracts\Taggable;
 use Laraplate\Core\Enums\CoreTables;
 use Laraplate\Core\Enums\RelationCoverage;
 use Laraplate\Core\Enums\RelationOwnership;
+use Laraplate\Core\Helpers\HasTags;
 use Laraplate\Core\Helpers\LocaleContext;
 use Laraplate\Core\Locking\Traits\HasLocks;
 use Laraplate\Core\Locking\Traits\HasOptimisticLocking;
@@ -55,7 +53,10 @@ use Laraplate\Core\Models\Concerns\HasTranslatedDynamicContents;
 use Laraplate\Core\Models\Concerns\HasValidity;
 use Laraplate\Core\Models\Concerns\HasVersionedRelations;
 use Laraplate\Core\Models\Concerns\SortableTrait;
+use Laraplate\Core\Models\Pivot\Taggable as TaggablePivot;
 use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 use Laraplate\Core\Overrides\LocaleScope;
 use Laraplate\Core\Overrides\Model;
 use Laraplate\Core\Search\Contracts\IProvidesRerankerText;
@@ -310,7 +311,7 @@ final class Content extends Model implements HasMedia, IDynamicContentModel, IEm
     public function tagsAcrossLocales(): MorphToMany
     {
         return $this
-            ->morphToMany(Tag::class, 'taggable', CMSTables::Taggables->value)
+            ->morphToMany(Tag::class, 'taggable', CoreTables::Taggables->value)
             ->using(TaggablePivot::class)
             ->withTimestamps()
             ->withoutGlobalScope(LocaleScope::class)

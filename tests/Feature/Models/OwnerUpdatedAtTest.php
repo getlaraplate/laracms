@@ -9,8 +9,8 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Support\OwnerTimestamp;
 
 uses(TestCase::class, RefreshDatabase::class);

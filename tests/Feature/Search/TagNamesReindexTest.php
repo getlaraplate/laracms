@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Queue;
 use Laraplate\CMS\Casts\EntityType;
 use Laraplate\CMS\Jobs\ReindexTaggedContentsJob;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Events\ModelRequiresIndexing;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 use Laraplate\Core\Tests\Support\FakeVectorProfile;
 
 uses(TestCase::class, RefreshDatabase::class);

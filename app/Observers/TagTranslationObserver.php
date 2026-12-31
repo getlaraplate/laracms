@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Observers;
 
 use Laraplate\CMS\Jobs\ReindexTaggedContentsJob;
-use Laraplate\CMS\Models\Pivot\Taggable;
-use Laraplate\CMS\Models\Translations\TagTranslation;
+use Laraplate\Core\Models\Pivot\Taggable;
+use Laraplate\Core\Models\Translations\TagTranslation;
 
 /**
  * Queues the re-indexing of the contents carrying a tag when one of the tag's names is added, renamed or

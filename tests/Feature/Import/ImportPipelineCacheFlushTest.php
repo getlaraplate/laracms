@@ -9,10 +9,10 @@ use Laraplate\CMS\Models\Category;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Contributor;
 use Laraplate\CMS\Models\Location;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Cache\Labels\CacheLabel;
 use Laraplate\Core\Contracts\ICacheLabelIndex;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Services\DynamicContentsService;
 use Laraplate\Core\Tests\Stubs\Cache\RecordingLabelIndex;
 

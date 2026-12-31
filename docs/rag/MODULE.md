@@ -6,7 +6,7 @@
 
 ### Module boundaries
 
-HTTP/Filament/Artisan entry points talk to CMS Eloquent models (`Content`, `Tag`, `Category`, `Contributor`, `Location`, `Preset`). Models extend Core abstractions (`Core\Models\Entity`, `Core\Models\Taxonomy`, `Core\Models\Preset`) and reuse Core traits (`HasLocks`, `HasApprovals`, `HasValidity`, `HasTranslations`, `HasTranslatedDynamicContents`, `HasPlace`, `Searchable`). Side effects are orchestrated by the `ContentObserver` (auto-assignment of `entity_id` / `presettable_id`), the geocoding action `GeocodeLocationAction` over `IGeocodingService` (default `NominatimService`), the Spatie media library pipeline wired through the CMS `HasMultimedia` helper (which builds on the Core-owned `HasMedia` trait and `Core\Models\Media` / `vend_media` — media is a Core foundation, not CMS-owned), and `CmsGraphProvider` for Core Graph defaults. The `CMSPlugin` registers Filament resources for the panel.
+HTTP/Filament/Artisan entry points talk to CMS Eloquent models (`Content`, `Category`, `Contributor`, `Location`, `Preset`) and to Core's `Tag`. Models extend Core abstractions (`Core\Models\Entity`, `Core\Models\Taxonomy`, `Core\Models\Preset`) and reuse Core traits (`HasLocks`, `HasApprovals`, `HasValidity`, `HasTranslations`, `HasTranslatedDynamicContents`, `HasPlace`, `Searchable`). Side effects are orchestrated by the `ContentObserver` (auto-assignment of `entity_id` / `presettable_id`), the geocoding action `GeocodeLocationAction` over `IGeocodingService` (default `NominatimService`), the Spatie media library pipeline wired through the CMS `HasMultimedia` helper (which builds on the Core-owned `HasMedia` trait and `Core\Models\Media` / `vend_media` — media is a Core foundation, not CMS-owned), and `CmsGraphProvider` for Core Graph defaults. The `CMSPlugin` registers Filament resources for the panel.
 
 ```mermaid
 flowchart TB
@@ -17,7 +17,6 @@ flowchart TB
   end
   subgraph models [CMS Eloquent models]
     Content[Content]
-    Tag[Tag]
     Category[Category]
     Contributor[Contributor]
     Location[Location]
@@ -26,7 +25,6 @@ flowchart TB
   subgraph cmsCore [CMS helpers and observers]
     Observer[ContentObserver]
     Multimedia[HasMultimedia]
-    HasTags[HasTags]
     Geocode[GeocodeLocationAction]
   end
   subgraph coreInfra [Core infrastructure used]
@@ -41,6 +39,7 @@ flowchart TB
     Graph[Core Graph provider]
     Geo[IGeocodingService]
     CoreMedia[Core HasMedia plus Media vend_media]
+    CoreTags[Core HasTags plus Tag core_tags]
   end
   subgraph plug [Plugins and integrations]
     PluginCMS[CMSPlugin]
@@ -52,11 +51,10 @@ flowchart TB
   Http --> Location
   Filament --> Content
   Filament --> Category
-  Filament --> Tag
   Artisan --> Content
   Content --> Observer
   Content --> Multimedia
-  Content --> HasTags
+  Content --> CoreTags
   Location --> Geocode
   Geocode --> Geo
   Geo --> Nominatim
@@ -120,7 +118,7 @@ flowchart LR
 
 #### Content relationships and morph pivots
 
-`Content` is the primary content aggregate for `EntityType::CONTENTS`. It links contributors, categories, locations, related contents, and tags via dedicated pivots: `contributables`, `categorizables` (FK on `taxonomy_id`), `locatables`, `relatables`, and the polymorphic `taggables` (used by `Content`, `Contributor`, `Category`, `Location` through `HasTags`). Translations live in `contents_translations` keyed by `content_id` + `locale` and store the user-facing fields `title`, `slug`, `components`. `Searchable` builds the search mapping declaratively (`FieldDefinition`): contributors/categories/tags/locations are flattened, and `title`, `slug` and the components are objects keyed by locale (`title.it`, `title.en`), with a `locales` list of the translations that exist. `Content` also implements the Core contract `IProvidesRerankerText`: `rerankerTexts()` returns, for the keys of the hits to rerank, the title and the text components of the translation in the language of the search (cut to 2000 characters), because a search hit carries only the content's own columns and the text lives in `contents_translations`.
+`Content` is the primary content aggregate for `EntityType::CONTENTS`. It links contributors, categories, locations, related contents, and tags via dedicated pivots: `contributables`, `categorizables` (FK on `taxonomy_id`), `locatables`, `relatables`, and Core's polymorphic `core_taggables` (used by `Content`, `Contributor`, `Category`, `Location` through `HasTags`). Translations live in `contents_translations` keyed by `content_id` + `locale` and store the user-facing fields `title`, `slug`, `components`. `Searchable` builds the search mapping declaratively (`FieldDefinition`): contributors/categories/tags/locations are flattened, and `title`, `slug` and the components are objects keyed by locale (`title.it`, `title.en`), with a `locales` list of the translations that exist. `Content` also implements the Core contract `IProvidesRerankerText`: `rerankerTexts()` returns, for the keys of the hits to rerank, the title and the text components of the translation in the language of the search (cut to 2000 characters), because a search hit carries only the content's own columns and the text lives in `contents_translations`.
 
 The generic CRUD `update` writes only fillable columns, so it never touches these many-to-many links by default. Reassigning them is done through the same generic `update` (`PATCH /app/crud/update/cms/contents`, `core.crud.replace`) by sending a `relations` map — e.g. `{ "id": 5, "relations": { "categories": [1,2], "tags": [] } }`. `Content` opts in by implementing `Laraplate\Core\Contracts\ProvidesSyncableRelations::syncableRelations()` (returning `tags`, `categories`, `locations`, `contributors`); that whitelist is the authorization boundary — the Core `CrudService::update` `sync`s only whitelisted many-to-many relations, in the same transaction as the column update, and rejects any other relation name (`400`). Each present relation key is synced wholesale (empty array clears it) and omitted keys are left untouched. The `Categorizable` pivot models the composite `(content_id, taxonomy_id)` key through the relation's foreign/related keys — like its `Locatable`/`Contributable` siblings — rather than a model-level array `primaryKey`, which is what lets `sync()` detach existing rows.
 
@@ -132,13 +130,13 @@ flowchart LR
   Contributor[contributors]
   ContributorTr["contributors_translations"]
   Location[locations]
-  Tag[tags]
-  TagTr["tags_translations<br/>name, slug per locale"]
+  Tag[core_tags]
+  TagTr["core_tags_translations<br/>name, slug per locale"]
   Pivot1[categorizables]
   Pivot2[contributables]
   Pivot3[locatables]
   Pivot4[relatables]
-  Pivot5["taggables<br/>polymorphic"]
+  Pivot5["core_taggables<br/>polymorphic"]
   Media["media<br/>morph: model_type and model_id"]
 
   Content --> ContentTr
@@ -159,7 +157,7 @@ flowchart LR
 
 ### Multilocale translations
 
-Translations are first-class for `Content` (`contents_translations`), `Tag` (`tags_translations`), and `Contributor` (`contributors_translations`). The `HasTranslations` trait on the model exposes translatable fields (`title`/`slug`/`components` for content, `name`/`slug` for tags) and merges them into `toArray()` so callers see the active-locale view. `HasTranslatedDynamicContents` adds dynamic component schema and rules per locale on top. The `Searchable` mapping emits `title`, `slug` and the components as objects keyed by each available locale (`LocaleContext::getAvailable()`), not as flat `title_{locale}` / `slug_{locale}` keys.
+Translations are first-class for `Content` (`contents_translations`), Core's `Tag` (`core_tags_translations`), and `Contributor` (`contributors_translations`). The `HasTranslations` trait on the model exposes translatable fields (`title`/`slug`/`components` for content, `name`/`slug` for tags) and merges them into `toArray()` so callers see the active-locale view. `HasTranslatedDynamicContents` adds dynamic component schema and rules per locale on top. The `Searchable` mapping emits `title`, `slug` and the components as objects keyed by each available locale (`LocaleContext::getAvailable()`), not as flat `title_{locale}` / `slug_{locale}` keys.
 
 Through the generic CRUD, `title`, `slug` and the other translatable fields are written with the `translations` payload (`{ locale, field: value }` items) of `insert` and `update`; they are staged and saved with the record, so a live `Content` captures them as a pending modification under the `translations` key and an approver applies them, and a translation-only change still raises `lock_version`. A relation sync (`relations`) of a live content is captured the same way under the `relations` key instead of answering `403`. Moving `valid_from` or `valid_to` through the CRUD needs the `publish` permission, and a `Category` that is live, scheduled or was live is protected from changes to its columns, to its dates and to its parent by the same approval rule as `Content`. See `Modules/Core/docs/CRUD_SYSTEM.md`.
 
@@ -167,12 +165,12 @@ Through the generic CRUD, `title`, `slug` and the other translatable fields are 
 flowchart LR
   subgraph base [Base rows]
     C[contents]
-    T[tags]
+    T[core_tags]
     Co[contributors]
   end
   subgraph trans [Translation rows]
     CT["contents_translations<br/>(content_id, locale)"]
-    TT["tags_translations<br/>(tag_id, locale)"]
+    TT["core_tags_translations<br/>(tag_id, locale)"]
     CoT["contributors_translations<br/>(contributor_id, locale)"]
   end
   subgraph runtime [Runtime helpers]
@@ -262,22 +260,25 @@ flowchart LR
 
 ### Tagging and taxonomy
 
-Tags are polymorphic via the `taggables` morph pivot (`tag_id` + `taggable_id` + `taggable_type`) and translated through `tags_translations`. The `HasTags` trait offers `attachTag`, `detachTag`, `syncTags`, and the scopes `withAllTags`, `withAnyTags`, `withoutTags`, `withAllTagsOfAnyType`, `withAnyTagsOfAnyType`.
+Tags belong to Core: the model, the tables, the backoffice page, the permissions and the way a model becomes taggable are in Core `docs/rag/MODULE.md`, *Tags*. In the CMS `Content`, `Category`, `Location` and `Contributor` carry tags. What the CMS adds:
 
-A tag is one per locale and slug: `cms_tags_translations` carries a unique key on `(locale, slug)` over the translations that are not soft-deleted (`MigrateUtils::liveUniqueIndex()`). `Tag::findByIdentity($name, $locale)` is the lookup every writer goes through: the tag, trashed included, whose live translation in that locale (the default one when omitted) has the slug of the name (`TagTranslation::slugFromName()`). `findOrCreateFromString()` restores a trashed match instead of creating a second tag; `findFromString()` returns only live tags. Saves are validated: the tag form and the model rules of the CRUD API refuse a slug another tag has in the same locale, and the rules check the slug a name generates when no slug is given.
+- six tag types, below;
+- the tag names in the search document of a content: `TagTranslationObserver` watches the translations of Core and queues `ReindexTaggedContentsJob` when a name changes (see *Search indexing*);
+- the tag graph, `GET cms/insights/graph/tags` (`TagCoOccurrenceService`), which counts contents only;
+- the `cms.tag` importer and the tags an import of contents creates;
+- `GET /api/v1/select/cms/tags/{value}/contents`, the contents that carry a tag;
+- `select` on the tags for the default roles that read contents, given by `CMSDatabaseSeeder`.
 
-A tag has an optional free-text `type` that groups it (genre, instrument, ...). The type is one value for every locale, never translated, and is not part of the identity. A lookup that asks for a type gives it to a tag that has none; `findOrCreateFromString()` throws `InvalidArgumentException` when the tag has another type, and `findFromString()` returns null for a tag of another type; no type means any type. The type is stored as a slug (`Tag::normalizeType()`, applied by a mutator on write), and every lookup by type (`findFromString`, `findOrCreateFromString`, `getWithType`, the `withType` scope, and the `HasTags` methods that take a `$type`) slugs the argument the same way, so "Musical Instrument", "musical_instrument" and "musical-instrument" name one type. A type with nothing left to slug is no type (`null`). In the backoffice the type field suggests the types already in use while it is typed, and the tag list is sorted by the slug each row shows (the content locale's, or the default locale's where it is missing), then by id.
+`cms/tags` lists the tags that the records of the CMS carry and refuses every write; a tag is created and changed on `core/tags`. Both ask for the same permission, `default.core_tags.select`: see Core `docs/CRUD_SYSTEM.md`, *The tags of one module*. The contents of a tag are read from the content (`Content::query()->whereHas('tags', ...)`), because a tag has no `contents` relation.
 
 Categories are CMS-specific taxonomies: `Category` extends `Core\Models\Taxonomy` with table `taxonomies`, sets `EntityType::CATEGORIES`, uses `HasMultimedia`, and connects to `Content` via the `categorizables` pivot keyed on `(content_id, taxonomy_id)`.
 
 ```mermaid
 flowchart LR
-  subgraph tagging [Tagging morph]
-    Tag[tags]
-    TagTr[tags_translations]
-    Tg[taggables]
+  subgraph tagging [Tags of Core]
+    Tag[core_tags]
+    Tg[core_taggables]
     Models["Content / Contributor / Category / Location"]
-    Tag --> TagTr
     Models -.->|morph taggable| Tg --> Tag
   end
   subgraph taxonomy [Taxonomy]
@@ -291,15 +292,9 @@ flowchart LR
 
 ### Tag types
 
-The free-text tag `type` has an extensible registry, `Laraplate\CMS\Services\TagTypeRegistry` (singleton, like `ContentExtenderRegistry`), holding `TagTypeDefinition` objects: the normalized type slug, the lang key of its label, a Heroicon (Filament backoffice) and a Lucide icon name (Vue frontend). `all()` returns the definitions in registration order; `find()`, `heroiconFor()` and `letterFor()` normalize the type with `Tag::normalizeType()` first. `heroiconFor(null)` is `heroicon-o-tag` (a tag with no type keeps its meaning: any type); `heroiconFor()` is null for a type that is not registered, and `letterFor()` then gives its upper-case first letter as a fallback glyph (null for a registered type or no type). A type that is not registered stays valid.
+`CMSServiceProvider::boot()` registers six types in Core's `TagTypeRegistry`: `search` (`heroicon-o-magnifying-glass`, Lucide `Search`), `people` (`heroicon-o-users`, `Users`), `locations` (`heroicon-o-map-pin`, `MapPin`), `organizations` (`heroicon-o-building-office`, `Building2`), `topics` (`heroicon-o-hashtag`, `Hash`) and `events` (`heroicon-o-calendar`, `Calendar`). Labels live in `cms.tag_types.<type>` in every CMS lang file.
 
-`CMSServiceProvider::boot()` registers the six CMS types: `search` (`heroicon-o-magnifying-glass`, Lucide `Search`), `people` (`heroicon-o-users`, `Users`), `locations` (`heroicon-o-map-pin`, `MapPin`), `organizations` (`heroicon-o-building-office`, `Building2`), `topics` (`heroicon-o-hashtag`, `Hash`) and `events` (`heroicon-o-calendar`, `Calendar`). Labels live in `cms.tag_types.<type>` in every CMS lang file.
-
-In the Filament tags table the `type` column shows the registered Heroicon before the type slug, the upper-case first letter before a type that is not registered (`G genre`), and the generic `heroicon-o-tag` with the translated label `cms.fields.no_type` for a tag with no type.
-
-A module adds a type from its own service provider boot: `app(TagTypeRegistry::class)->register(new TagTypeDefinition('brands', 'mymodule.tag_types.brands', 'heroicon-o-star', 'Star'))`. Registering the same type again replaces the earlier definition in place.
-
-`GET cms/tag-types` (route `cms.tag-types.index`, `auth` middleware) returns, through `ResponseBuilder`, `data` as a list of `{type, label, heroicon, lucide}` with `label` translated in the request locale.
+`GET cms/tag-types` (`cms.tag-types.index`) is the old address of `GET core/tag-types` and gives the same answer, the types of every module. It goes away in the next major version.
 
 `people` and `locations` tags are labels that classify content; they are not `Contributor` or `Location` records, which carry their own data and relations. `search` tags are search aids: the API returns them with their type, and a site that does not want to show them filters them out by type.
 
@@ -362,7 +357,7 @@ stateDiagram-v2
 
 ### CMS graph provider
 
-CMS is the first module provider for the Core Graph framework. It registers `CmsGraphProvider`, but Core owns `/crud/graph/expand`, `/crud/graph/search`, `/crud/graph/stats`, traversal, ACL filtering, provider rule enforcement, and response serialization. CMS contributes default content relations and presentation metadata only.
+CMS is the first module provider for the Core Graph framework. It registers `CmsGraphProvider`, but Core owns `/crud/graph/expand`, `/crud/graph/search`, `/crud/graph/stats`, traversal, ACL filtering, provider rule enforcement, and response serialization. CMS contributes default content relations and presentation metadata only. It registers the same provider for the `tags` of `core` too: a tag is the node `core:tags:{id}` wherever the walk starts, and keeps the label, the summary fields and the `tagged_as` edge the CMS gives it.
 
 For `contents`, provider defaults expand `tags`, `categories`, `contributors`, and `locations` when the caller omits `relations[]`. Explicit `relations[]` still win. CMS summary fields include content identifiers (`title`, `slug`, `status`, `type`, timestamps; tags, categories, contributors and locations give `name`, `slug`, `type`), no hierarchy `path`, and edge labels map relation names to content semantics such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`. Relations that expose implementation internals (`translations`, `history`, `modifications`, `locks`, `media`) are excluded from graph traversal.
 
@@ -384,7 +379,7 @@ The reproducible record-level baseline uses 30 synthetic cases in `tests/Fixture
 
 CMS models implementing `Searchable` build their search mapping declaratively (translated per engine) through `FieldDefinition` + `IndexType`. `Content::getSearchMapping()` emits flattened arrays for contributors/categories/tags/locations, locale-keyed `title`/`slug`/`tag_names` objects, and a nested `embeddings` vector field. `Content::toSearchableArray()` reads translations through `HasTranslations`, hydrates pivot data, and projects `valid_from` / `valid_to` so filters can mirror the content availability window. `Content` sets `$searchDateField = 'valid_from'`, the column a date named in the query filters on (`Searchable::searchDateField()`; widening and `meta['date_filter']` are described in Core `SEARCH_RETRIEVAL_PIPELINE.md`). `tag_names` holds the tag names per locale (`{it: [...], en: [...]}`, one key per locale with at least one name): only explicit tag translations count, so a tag with no translation in a language adds nothing to it and a search in a language never matches a name written in another. It is declared as a locale-keyed text object (`Searchable`, `FullText`), like the components, so it is reached by the keyword query only; tag names are not part of the embedding header or the embedding. The tags are read without the `LocaleScope` that narrows the `tags` relation to the active language. When a tag translation is created, deleted or renamed (a slug-only change does not count), `TagTranslationObserver` queues `ReindexTaggedContentsJob` after the commit, on the search indexing queue, when at least one content carries the tag; the job re-sends those contents through Scout `searchable()` on the query (chunked by id, past the locale and extended-content scopes), so `tag_names` follows the tag's names. The mapping comparator flags the new field, so an index created before this change must be rebuilt (`scout:delete-index`, `scout:index`, `scout:import`). Component values are keyed by locale; an Editor.js component (a value with `blocks`) is indexed as its plain text (`ReadingStatistics::plainText()`: text, captions, list items, table cells, raw html, tags stripped), never as the raw block JSON, whose per-block `data` shapes conflict in the engine mapping. An index created before this change maps those fields as objects and must be recreated (`scout:delete-index`, `scout:index`, `scout:import`). `Content::embedHeader()` prefixes the embedding of every chunk with `type | title | valid_from (Y-m-d)` on one line of at most 300 characters (`EMBED_HEADER_LIMIT`), the title being the one of the locale embedded. It reads only the presettable and the translations, which every embedding path loads (the per-model job, the bulk import and the embedding model switch), so the header and the content hash are the same on every path; categories, tags and contributors are left out because only the bulk path loads them. The header is embedding input, not part of the indexed document. It changes the content hash of all contents, so they are re-embedded on their next embedding pass after deploy: reindex `Content` (`scout:reindex`) to do it at once, since `ai:embeddings:repair` never compares hashes. `Location::getSearchMapping()` adds geo + address keyword fields and reuses Core `Place::searchDocumentGeographyFields()` when `place_id` is set. The categories, tags, contributors and locations of a content are indexed with their `id`, `name` and `slug` (locations with their address fields too) and no `path`: Laraplate stays headless and computes no hierarchy path, so preparing a chunk for the engine reads no category ancestor. The `path` field left the document and the mapping on 2026-11-24: an index built before carries it in its stored documents and in its mapping, and a search filter on `categories.path`, `tags.path` or `contributors.path` is rejected: the field is no longer declared in the schema, so the filter is an unknown filter and the request fails with an invalid search constraints error instead of returning an empty page. After upgrading, rewrite the stored documents with `php artisan scout:reindex "Laraplate\CMS\Models\Content"` (it queues a job, run by a queue worker, that sends every content to the engine again, so the documents lose `path`; the mapping keeps an unused `path` field). To drop the field from the mapping too, recreate the index: `php artisan scout:delete-index "Laraplate\CMS\Models\Content"`, then `scout:index "Laraplate\CMS\Models\Content"` (it creates the index from `getSearchMapping()`), then `scout:import "Laraplate\CMS\Models\Content"`; content search returns nothing from the delete until the import ends. `scout:rebuild` does not apply: it skips an index whose declared fields are all present, and a field the model no longer declares is not counted as drift
 
-Database migrations use Core `MigrateUtils` instead of embedding driver-specific search DDL. Fuzzy intent is declared for `cms_locations.name`, `cms_contents_translations.title`, `cms_tags_translations.name`, and `cms_contributors.name`; PostgreSQL receives trigram GIN indexes and Oracle receives `CONTEXT` indexes, while unsupported engines degrade safely. Slugs keep their existing B-tree indexes and are marked as prefix fields in search schemas. Dynamic component fields are full-text fields for external search engines, but their JSON storage deliberately receives no database full-text index until CMS owns a normalized physical `search_text` projection.
+Database migrations use Core `MigrateUtils` instead of embedding driver-specific search DDL. Fuzzy intent is declared for `cms_locations.name`, `cms_contents_translations.title`, and `cms_contributors.name` (the tag names are Core's, `core_tags_translations.name`); PostgreSQL receives trigram GIN indexes and Oracle receives `CONTEXT` indexes, while unsupported engines degrade safely. Slugs keep their existing B-tree indexes and are marked as prefix fields in search schemas. Dynamic component fields are full-text fields for external search engines, but their JSON storage deliberately receives no database full-text index until CMS owns a normalized physical `search_text` projection.
 
 ```mermaid
 flowchart LR
@@ -431,7 +426,7 @@ use it. Full behaviour: `Modules/Core/docs/rag/API_ACCESS_CONTROL.md`.
 
 ### Filament module integration
 
-CMS registers panel resources through `CMSPlugin` (`Modules/CMS/app/Filament/CMSPlugin.php`), which uses `Coolsam\Modules\Concerns\ModuleFilamentPlugin` to auto-discover module Filament classes. Resources cover `Contents`, `Categories`, `Tags`, `Contributors`, `Locations`, `Presets`, `Templates`, and `Entities`, plus shared utilities (`HasRecords`, `HasTable`) and the `CMSStatsWidget`.
+CMS registers panel resources through `CMSPlugin` (`Modules/CMS/app/Filament/CMSPlugin.php`), which uses `Coolsam\Modules\Concerns\ModuleFilamentPlugin` to auto-discover module Filament classes. Resources cover `Contents`, `Categories`, `Contributors`, `Locations`, `Presets`, `Templates`, and `Entities`, plus shared utilities (`HasRecords`, `HasTable`) and the `CMSStatsWidget`.
 
 The edit page of a deleted content, category, contributor, location or preset opens for who may restore it or delete it for good, each action in its header following its own permission; for anybody else it is not found. Nothing else is written from it: the form is disabled, a save is refused, the media of a content are shown and not edited. After the restore the same page works as for a live record. The rule is Core's (`OpensDeletedRecords`, `KeepsDeletedRecordsReadOnly`, `IsReadOnlyForDeletedOwner`, see the Core documentation).
 
@@ -457,14 +452,14 @@ The edit page of a deleted content, category, contributor, location or preset op
 
 - Depends on `Core` for identity, permissions, lifecycle traits, dynamic entities/presets/translations, and shared CRUD infrastructure.
 - Should not duplicate cross-cutting capabilities already provided by `Core` (approvals, locking, versioning, ACL mechanics).
-- `Tag` and `Media` are CMS-owned but conceptually cross-cutting: see the Shop module design spec (`docs/superpowers/specs/2026-09-17-shop-module-design.md`) for the long-term ownership decision (`Product` as anchor with FKs to `Content` and ERP `Item`, no duplication of fields).
+- `Tag` and `Media` are Core's: the CMS uses them on its own models and adds no copy of them. A module that needs either depends on Core, not on the CMS.
 
 ## Common pitfalls
 
 - Migrating legacy content without first aligning `Entity`/`Presettable` causes inconsistent structures and search-mapping drift.
 - Treating CMS as a plain WYSIWYG underuses the dynamic schema, translations, and approvals already in place.
 - Skipping the preset migration (the Filament "migrate" action, which queues `MigratePresetContentsJob`, or `Preset::migrateContentsToLastVersion()`) after schema changes leaves rows tied to outdated `presettable.version`; the action returns at once, the contents move when a queue worker runs the job.
-- Querying tags by `name` directly skips translations: use `Tag::findFromString()` / scopes that JOIN `tags_translations`.
+- Querying tags by `name` directly skips translations: use `Tag::findFromString()` / scopes that JOIN `core_tags_translations`.
 - Calling Nominatim without the User-Agent or above its rate limits is a fast way to get blocked.
 
 ## Releases
@@ -473,7 +468,7 @@ Releases are cut by the maintainers with private tooling; do not bump versions o
 
 ## FAQ prompts for RAG
 
-- Which content features are still owned by CMS versus moved to Core?
+- Which content features are owned by CMS and which by Core, tags and media included?
 - How do `Entity`, `Preset`, and `Presettable` interact when I add a new content type?
 - How is locale resolved for `Content`, `Tag`, and `Contributor` translations?
 - How should taxonomy be modeled for multi-locale content?

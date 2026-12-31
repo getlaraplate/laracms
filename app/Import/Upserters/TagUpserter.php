@@ -12,9 +12,9 @@ use Laraplate\CMS\Import\Support\ExternalReferenceLocator;
 use Laraplate\CMS\Import\Support\ImportConnectionContext;
 use Laraplate\CMS\Import\Support\ImportReferenceResolver;
 use Laraplate\CMS\Import\Support\TagMatcher;
-use Laraplate\CMS\Models\Tag;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\Core\Import\Support\ImportFingerprint;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 
 final class TagUpserter
 {

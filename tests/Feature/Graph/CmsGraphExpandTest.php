@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laraplate\CMS\Models\Comment;
 use Laraplate\CMS\Models\Content;
-use Laraplate\CMS\Models\Tag;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\Tag;
 use Laraplate\Core\Models\User;
 use Laraplate\Core\Support\CrudApiExposure;
 
@@ -32,8 +32,8 @@ it('expands cms content tags when the relation is requested', function (): void 
         ->assertJsonPath('data.center', 'cms:contents:' . $content->getKey())
         ->assertJsonPath('data.graphMeta.requestedRelations.0', 'tags')
         ->assertJsonFragment([
-            'id' => 'cms:tags:' . $tag->getKey(),
-            'module' => 'cms',
+            'id' => 'core:tags:' . $tag->getKey(),
+            'module' => 'core',
             'entity' => 'tags',
         ]);
 });
@@ -51,8 +51,24 @@ it('uses provider defaults when relations are absent', function (): void {
         ->assertOk()
         ->assertJsonPath('data.graphMeta.requestedRelations.0', 'tags')
         ->assertJsonFragment([
-            'id' => 'cms:tags:' . $tag->getKey(),
+            'id' => 'core:tags:' . $tag->getKey(),
         ]);
+});
+
+it('describes a tag with its own summary fields and keeps its translations out, as when tags were of the CMS', function (): void {
+    $user = User::factory()->create();
+    $user->assignRole(Role::findOrCreate('superadmin', 'web'));
+
+    $content = Content::factory()->create(['title' => 'Summary Content', 'valid_from' => now()->subDay(), 'valid_to' => null]);
+    $tag = Tag::factory()->create(['type' => 'genre']);
+    $content->tags()->attach($tag->getKey());
+    $url = '/api/v1/crud/graph/expand/CMS/contents/' . $content->getKey();
+
+    $nodes = $this->actingAs($user)->getJson($url . '?relations[]=tags&node_detail=summary')->assertOk()->json('data.nodes');
+
+    expect(collect($nodes)->firstWhere('id', 'core:tags:' . $tag->getKey())['attributes'])->toBe(['type' => 'genre']);
+
+    $this->actingAs($user)->getJson($url . '?relations[]=tags.translations&depth=2')->assertUnprocessable();
 });
 
 it('expands cross module relations using the target module identity', function (): void {

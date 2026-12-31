@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Laraplate\CMS\Import\Dto\ImportTagDto;
 use Laraplate\CMS\Import\Upserters\TagUpserter;
-use Laraplate\CMS\Models\Tag;
-use Laraplate\CMS\Models\Translations\TagTranslation;
 use Laraplate\CMS\Tests\TestCase;
 use Laraplate\Core\Models\RecordOrigin;
+use Laraplate\Core\Models\Tag;
+use Laraplate\Core\Models\Translations\TagTranslation;
 
 uses(TestCase::class, RefreshDatabase::class);
 
