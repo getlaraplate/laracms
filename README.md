@@ -26,6 +26,8 @@ Content management: entities, presets, contents, categories, comments, media, an
 | **Cross-module event bus** (moderation + search indexing overview) | [Modules/Core/docs/EVENT_ORCHESTRATION.md](../Core/docs/EVENT_ORCHESTRATION.md) |
 | **AI moderation** (listener, job, config) | [Modules/AI/docs/MODERATION.md](../AI/docs/MODERATION.md) |
 | **CMS graph provider** (content graph defaults and edge labels) | [Modules/Core/docs/GRAPH_SYSTEM.md](../Core/docs/GRAPH_SYSTEM.md) |
+| **Tags** (model, taggable models, tag types, addresses) | [Modules/Core/docs/rag/MODULE.md](../Core/docs/rag/MODULE.md), *Tags* |
+| **Upgrading an installation that has tags in the CMS** | [Modules/Core/docs/UPGRADING_TAGS_TO_CORE.md](../Core/docs/UPGRADING_TAGS_TO_CORE.md) |
 | **Bulk imports** (`cms:import`, external plugins, dry-run boundary) | [docs/IMPORTS.md](docs/IMPORTS.md) |
 
 ## Installation
@@ -97,7 +99,7 @@ The CMS `/api/v1` surface is read-only for the anonymous user once the Core `exp
 | `cms_contents_references` | relation filter: the owner content is published | |
 | `vend_media` | relation filter: the owner is a CMS content that is published (morph type `Content`), so media of unpublished contents and other modules' attachments are never public | returned in the safe media projection |
 | `core_taxonomies` (categories) | model scopes `valid` (the published window) and `active` (`is_active`), plus a relation filter on the entity type (`presettable` then `entity`, `type` in the CMS entity types: the table is shared with other modules, so only the CMS categories are public) | |
-| `cms_tags`, `cms_locations` | none | |
+| `core_tags`, `cms_locations` | none | |
 | `cms_contributors` | none | `user_id`, `user`, `shared_components` |
 | `cms_comments` | none (only approved comments exist as rows) | `user_id` |
 | `cms_contents_ratings` | none | `user_id` |
@@ -112,7 +114,7 @@ A content's `cover` (the first media of the `cover` collection) is an appended a
 
 ## Graph provider
 
-CMS registers `Laraplate\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested; summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.
+CMS registers `Laraplate\CMS\Graph\CmsGraphProvider` as a Core Graph provider. Core still owns graph routes, traversal, authorization, request validation, and response shape. CMS only contributes content-oriented defaults: `contents` expand to `tags`, `categories`, `contributors`, and `locations` when no `relations[]` are requested (the tags belong to Core, so their node ids are `core:tags:{id}`); summary fields prefer editorial identifiers such as title, slug, path, status, type, and timestamps; edge labels map CMS relations to names such as `tagged_as`, `categorized_as`, `contributed_by`, and `located_at`.
 
 Graph relation loading follows Core rules: explicit `relations[]` win, provider defaults apply only when relations are omitted, and excluded CMS implementation relations such as translations, history, modifications, locks, and media are not graph-traversable.
 
@@ -122,7 +124,7 @@ The map and tag-graph surfaces (dashboard widgets and the facet alternative-sele
 
 **Map — generic CRUD select, no bespoke endpoint.** The locations map is served by the ordinary list endpoint (`POST app/crud/select/cms/locations`) with a `contents` count aggregate: a column `{ "name": "contents", "type": "count" }` yields a `contents_count` on each row (via Core's dotless main-model relation-count aggregate), and the place-derived `latitude`/`longitude` accessors give the coordinates. The viewport is a `between` filter on `place.latitude`/`place.longitude`; "used" locations are those with a non-zero `contents_count` (filtered client-side). The count honours the related entity's read ACL, so it never counts contents the viewer cannot see. This is why there is no `insights/map/*` route — the CRUD layer already does it.
 
-**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Laraplate\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `cms_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` per locale behind a lock (`cms.graph.lock_wait_seconds`, default `10`; a request that times out builds uncached), so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `cms_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
+**Tag graph — a real endpoint.** `GET cms/insights/graph/tags` (`cms.insights.tag-graph`) returns the tag co-occurrence adjacency graph as `{ nodes, edges }`: nodes are tags weighted by how many contents use them; edges join two tags (undirected, `source < target`) weighted by how many contents they share (`Laraplate\CMS\Services\Graph\TagCoOccurrenceService`). This cannot be a select — the edges are a self-join over the `core_taggables` pivot producing tag pairs, not a per-row relation count. Optional query params `minCoOccurrence` (default `1`) drops weak edges and `maxNodes` (default `200`, at most `200`) caps the busiest tags. The result is cached for `cms.graph.cache_ttl_seconds` (default `600`, `0` disables) per `(minCoOccurrence, maxNodes)` per locale behind a lock (`cms.graph.lock_wait_seconds`, default `10`; a request that times out builds uncached), so tag changes show up after at most that long; edges are capped at `cms.graph.max_edges` (default `2000`, heaviest first) and the response carries `truncated: true` when the cap cut some off. Labels resolve from `core_tags_translations`, preferring the active locale then the fallback locale, so a tag hidden by the model locale scope still gets a name.
 
 ## Graph runtime benchmark
 

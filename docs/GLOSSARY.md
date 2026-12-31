@@ -20,7 +20,7 @@ Canonical English names for CMS entities in this module. Use these terms in code
 | Term | Meaning |
 |------|---------|
 | **Category** | Hierarchical taxonomy node (`Core\Models\Taxonomy` subclass). |
-| **Tag** | Flat label attached to contents via `HasTags`. |
+| **Tag** | Core's flat label (`Core\Models\Tag`), attached to contents, categories, locations and contributors via `HasTags`. |
 | **Author** | Contributor profile for bylines and attribution. |
 | **Indexed CMS relation field** | Contributor/category/tag/location data copied into the content search document and filterable through schema-declared dot paths. |
 
