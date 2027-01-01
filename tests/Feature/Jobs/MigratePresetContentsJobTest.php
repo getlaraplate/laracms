@@ -76,7 +76,7 @@ function sign_in_preset_admin(): void
         'email' => 'cms-presets-migrate-' . uniqid() . '@example.com',
         'password' => 'Aa1!FilamentAdminPass',
     ]));
-    $admin->roles()->attach(Role::factory()->create(['name' => 'cms-presets-migrate-' . uniqid()]));
+    $admin->assignRole(Role::findOrCreate((string) config('permission.roles.superadmin'), 'web'));
     test()->actingAs($admin);
 }
 

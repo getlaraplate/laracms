@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Locations;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
-// use Filament\Resources\Resource;
 use Filament\Panel;
+// use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -17,6 +16,7 @@ use Laraplate\CMS\Filament\Resources\Locations\Pages\ListLocations;
 use Laraplate\CMS\Filament\Resources\Locations\Schemas\LocationForm;
 use Laraplate\CMS\Filament\Resources\Locations\Tables\LocationsTable;
 use Laraplate\CMS\Models\Location;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;

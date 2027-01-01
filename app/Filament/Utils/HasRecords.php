@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Filament\Utils\HasRecords as BaseHasRecords;
 use Laraplate\Core\Models\Concerns\HasDynamicContents;
 use Laraplate\Core\Models\Entity;
@@ -36,10 +37,10 @@ trait HasRecords
             return [];
         }
 
-        $cache_key = 'filament_cms_tabs_' . $model . '_' . $entities->pluck('id')->sort()->values()->implode(',');
+        $cache_key = 'filament_cms_tabs_' . $model . '_' . $entities->pluck('id')->sort()->values()->implode(',') . PanelAbilities::keyOfTheReader();
 
         /** @var array<int|string, int> $counts */
-        $counts = Cache::remember($cache_key, $this->tabsCountsTtl(), fn (): array => $this->fetchEntityTabCounts($model));
+        $counts = Cache::remember($cache_key, $this->tabsCountsTtl(), fn (): array => $this->fetchEntityTabCounts(self::getResource()::getEloquentQuery()));
 
         if (count($counts) < 2) {
             return [];
@@ -83,12 +84,12 @@ trait HasRecords
     }
 
     /**
-     * @param  class-string<Model>  $model
+     * @param  Builder<Model>  $query  The rows the list shows
      * @return array<int|string, int>
      */
-    private function fetchEntityTabCounts(string $model): array
+    private function fetchEntityTabCounts(Builder $query): array
     {
-        $rows = $model::query()
+        $rows = $query
             ->withoutGlobalScopes(['global_ordered'])
             ->withoutEagerLoads()
             ->selectRaw('entity_id, count(*) as aggregate_count')

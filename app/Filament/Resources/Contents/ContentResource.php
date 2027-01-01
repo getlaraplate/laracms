@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Contents;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
-// use Filament\Resources\Resource;
 use Filament\Panel;
+// use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -19,6 +18,7 @@ use Laraplate\CMS\Filament\Resources\Contents\Schemas\ContentForm;
 use Laraplate\CMS\Filament\Resources\Contents\Tables\ContentsTable;
 use Laraplate\CMS\Models\Content;
 use Laraplate\Core\Filament\RelationManagers\MediaRelationManager;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;

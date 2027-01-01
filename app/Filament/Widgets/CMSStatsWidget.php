@@ -9,6 +9,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Cache;
 use Laraplate\CMS\Models\Comment;
 use Laraplate\CMS\Models\Content;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\Core\Models\Modification;
 use Override;
 
@@ -29,6 +31,13 @@ final class CMSStatsWidget extends BaseWidget
 
     #[Override]
     protected ?string $pollingInterval = null;
+
+    #[Override]
+    public static function canView(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Select, Content::class)
+            && PanelAbilities::may(ActionEnum::Select, Comment::class);
+    }
 
     public function getColumns(): array
     {

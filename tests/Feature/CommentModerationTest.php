@@ -17,6 +17,7 @@ use Laraplate\Core\Models\Modification;
 use Laraplate\Core\Models\Role;
 use Laraplate\Core\Models\User;
 use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\Core\Tests\Support\Unattended;
 
 beforeEach(function (): void {
     CrudApiExposure::enable();
@@ -199,7 +200,7 @@ it('moderates a comment end to end through the CRUD API', function (): void {
     foreach (['select', 'insert'] as $action) {
         $permission = Laraplate\Core\Support\PermissionName::forModel(new Comment, $action);
         Laraplate\Core\Models\Permission::findOrCreate($permission, 'web');
-        $this->author->givePermissionTo($permission);
+        Unattended::run(fn () => $this->author->givePermissionTo($permission));
     }
 
     $pending = $this->postJson(route('core.crud.insert', ['module' => 'cms', 'entity' => 'comments']), [
@@ -228,7 +229,7 @@ it('moderates a comment end to end through the CRUD API', function (): void {
 it('refuses a comment the rules reject before it reaches moderation', function (array $override): void {
     $permission = Laraplate\Core\Support\PermissionName::forModel(new Comment, 'insert');
     Laraplate\Core\Models\Permission::findOrCreate($permission, 'web');
-    $this->author->givePermissionTo($permission);
+    Unattended::run(fn () => $this->author->givePermissionTo($permission));
 
     $payload = array_filter(
         [...['content_id' => $this->content->id, 'body' => 'Hello'], ...$override],

@@ -19,6 +19,8 @@ use Laraplate\CMS\Jobs\MigratePresetContentsJob;
 use Laraplate\CMS\Models\Content;
 use Laraplate\CMS\Models\Pivot\Presettable;
 use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 
 final class PresetsTable
 {
@@ -65,6 +67,8 @@ final class PresetsTable
                             Notification::make()->title(__('cms.messages.migrateContentsQueued'))->success()->send();
                         })
                         ->icon(Heroicon::ArrowPath)
+                        ->authorize(static fn (Preset $record): bool => PanelAbilities::may(ActionEnum::Update, $record)
+                            && PanelAbilities::may(ActionEnum::Update, Content::class))
                         ->visible(static function (Preset $record, HasTable $livewire) use (&$outdated_preset_ids): bool {
                             $outdated_preset_ids ??= self::outdatedPresetIds($livewire->getTableRecords());
 
