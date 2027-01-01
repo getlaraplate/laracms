@@ -428,6 +428,14 @@ use it. Full behaviour: `Modules/Core/docs/rag/API_ACCESS_CONTROL.md`.
 
 CMS registers panel resources through `CMSPlugin` (`Modules/CMS/app/Filament/CMSPlugin.php`), which uses `Coolsam\Modules\Concerns\ModuleFilamentPlugin` to auto-discover module Filament classes. Resources cover `Contents`, `Categories`, `Contributors`, `Locations`, `Presets`, `Templates`, and `Entities`, plus shared utilities (`HasRecords`, `HasTable`) and the `CMSStatsWidget`.
 
+The resources extend `Laraplate\Core\Filament\Resource`: a list opens to who holds `select` on its table, its buttons to who
+holds the permission of what they write, on the guard `web` (Core `docs/rag/MODULE.md`, *Permissions of the backoffice*). The superadmin passes everywhere. This
+needs the Core that has that class: update the two together.
+`CMSStatsWidget` asks `select` on `Content` and `Comment`; the button that migrates the contents of a preset asks `update` on the
+preset and on `Content`. The list of the presets names their entities, so it asks `select` on `Entity` too.
+The badges of the tabs count the rows the list shows to who reads it. The figures of the widget count every row: the ACLs narrow
+the lists, not these.
+
 The edit page of a deleted content, category, contributor, location or preset opens for who may restore it or delete it for good, each action in its header following its own permission; for anybody else it is not found. Nothing else is written from it: the form is disabled, a save is refused, the media of a content are shown and not edited. After the restore the same page works as for a live record. The rule is Core's (`OpensDeletedRecords`, `KeepsDeletedRecordsReadOnly`, `IsReadOnlyForDeletedOwner`, see the Core documentation).
 
 ## How to use
