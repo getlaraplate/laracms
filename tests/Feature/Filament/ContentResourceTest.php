@@ -16,6 +16,7 @@ use Laraplate\Core\Filament\RelationManagers\MediaRelationManager;
 use Laraplate\Core\Filament\Utils\HasTable as HasTableTrait;
 use Laraplate\Core\Models\Role;
 use Laraplate\Core\Models\User;
+use Laraplate\Core\Tests\Support\Unattended;
 use Livewire\Livewire;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -123,9 +124,11 @@ it('registers the media curation relation manager', function (): void {
 });
 
 it('renders the contents list with a query count that does not grow with the rows', function (): void {
-    $superadmin_role = Role::query()->firstOrCreate(['name' => config('permission.roles.superadmin'), 'guard_name' => 'web']);
-    auth()->user()->roles()->attach($superadmin_role);
-    auth()->user()->load('roles');
+    $user = auth()->user();
+    Unattended::run(static function () use ($user): void {
+        $user->roles()->attach(Role::query()->firstOrCreate(['name' => config('permission.roles.superadmin'), 'guard_name' => 'web']));
+    });
+    $user->load('roles');
 
     $connection = (new Content)->getConnection();
     $count_list_queries = static function (int $expected_rows) use ($connection): int {

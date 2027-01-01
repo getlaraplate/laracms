@@ -141,7 +141,7 @@ it('lets a colleague restore a record deleted from its page, and says when a loc
         ->and($row()?->locked_user_id)->toBeNull();
 
     $holder = BackofficeBrowser::signIn($record);
-    BackofficeBrowser::signIn($record, 'restore', 'forceDelete');
+    BackofficeBrowser::signIn($record, 'select', 'restore', 'forceDelete');
     DB::table($record->getTable())->where('id', $record->getKey())->update(['locked_at' => now(), 'locked_user_id' => $holder->getKey(), 'locked_until' => now()->addHour()]);
 
     foreach (['restore', 'forceDelete'] as $action) {
