@@ -127,7 +127,7 @@ it('aggregates entity tab counts without hydrating eager-loaded presettable rela
     $method = new ReflectionMethod(CMSHasRecordsTraitHarness::class, 'fetchEntityTabCounts');
     $method->setAccessible(true);
 
-    $counts = $method->invoke(new CMSHasRecordsTraitHarness, Contributor::class);
+    $counts = $method->invoke(new CMSHasRecordsTraitHarness, Contributor::query());
 
     expect($counts)->toHaveKey('all')
         ->and($counts['all'])->toBeGreaterThan(0);

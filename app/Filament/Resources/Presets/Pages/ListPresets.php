@@ -27,7 +27,7 @@ final class ListPresets extends ListRecords
         $entities = Entity::query()->get()->keyBy('id');
 
         $counts_by_entity = [];
-        $rows = Preset::query()
+        $rows = PresetResource::getEloquentQuery()
             ->selectRaw('entity_id, count(*) as aggregate_count')
             ->whereIn('entity_id', $entities->keys()->all())
             ->groupBy('entity_id')

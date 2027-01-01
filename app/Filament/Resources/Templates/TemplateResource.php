@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Templates;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -15,6 +14,7 @@ use Laraplate\CMS\Filament\Resources\Templates\Pages\EditTemplate;
 use Laraplate\CMS\Filament\Resources\Templates\Pages\ListTemplates;
 use Laraplate\CMS\Filament\Resources\Templates\Schemas\TemplateForm;
 use Laraplate\CMS\Filament\Resources\Templates\Tables\TemplatesTable;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Core\Models\Template;
 use Override;

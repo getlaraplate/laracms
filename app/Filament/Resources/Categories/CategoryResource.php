@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Categories;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
-// use Filament\Resources\Resource;
 use Filament\Panel;
+// use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -18,6 +17,7 @@ use Laraplate\CMS\Filament\Resources\Categories\Pages\ListCategories;
 use Laraplate\CMS\Filament\Resources\Categories\Schemas\CategoryForm;
 use Laraplate\CMS\Filament\Resources\Categories\Tables\CategoriesTable;
 use Laraplate\CMS\Models\Category;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;

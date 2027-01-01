@@ -25,16 +25,14 @@ final class ListEntities extends ListRecords
     public function getTabs(): array
     {
         $counts_by_type = [];
-        $rows = Entity::query()
+        $rows = EntityResource::getEloquentQuery()
+            ->toBase()
             ->select('type')
             ->selectRaw('count(*) as aggregate_count')
             ->groupBy('type')
-            ->get();
+            ->pluck('aggregate_count', 'type');
 
-        foreach ($rows as $row) {
-            $type = $row->getAttribute('type');
-            $count = $row->getAttribute('aggregate_count');
-
+        foreach ($rows as $type => $count) {
             if (! is_string($type) || ! is_numeric($count)) {
                 continue;
             }

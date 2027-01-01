@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Comments;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -15,6 +14,7 @@ use Laraplate\CMS\Filament\Resources\Comments\Pages\ListComments;
 use Laraplate\CMS\Filament\Resources\Comments\Schemas\CommentForm;
 use Laraplate\CMS\Filament\Resources\Comments\Tables\CommentsTable;
 use Laraplate\CMS\Models\Comment;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;

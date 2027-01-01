@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Presets;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
-// use Filament\Resources\Resource;
 use Filament\Panel;
+// use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -20,6 +19,7 @@ use Laraplate\CMS\Filament\Resources\Presets\Schemas\PresetForm;
 use Laraplate\CMS\Filament\Resources\Presets\Tables\PresetsTable;
 use Laraplate\CMS\Models\Entity;
 use Laraplate\CMS\Models\Preset;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\Core\Filament\Utils\OpensDeletedRecords;
 use Override;

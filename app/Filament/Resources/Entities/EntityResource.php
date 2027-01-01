@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Laraplate\CMS\Filament\Resources\Entities;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
-// use Filament\Resources\Resource;
 use Filament\Panel;
+// use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -17,6 +16,7 @@ use Laraplate\CMS\Filament\Resources\Entities\Pages\ListEntities;
 use Laraplate\CMS\Filament\Resources\Entities\Schemas\EntityForm;
 use Laraplate\CMS\Filament\Resources\Entities\Tables\EntitiesTable;
 use Laraplate\CMS\Models\Entity;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Override;
 use UnitEnum;
